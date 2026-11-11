@@ -55,13 +55,19 @@ p {
 }
 
 .inicio {
-    background-image: linear-gradient(to right, rgba(4, 15, 17, 0.92), rgba(4, 15, 17, 0.3)), url('../assets/vigilia-bg.png');
+    background-image: linear-gradient(to right, rgba(4, 15, 17, 0.85), rgba(4, 15, 17, 0.15)), url('../assets/vigilia-bg.png');
     background-size: cover;
     background-position: center;
-    min-height: 560px;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     background-color: rgba(5, 17, 19, 0.9);
     min-height: 75px;
     padding: 20px 5%;
@@ -111,8 +117,13 @@ p {
 }
 
 .inicio-texto {
-    padding: 105px 5%;
+    padding: 55px 5%;
     max-width: 790px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
 }
 
 .inicio-texto h1 {
@@ -504,5 +515,162 @@ footer {
     }
     .texto-criador, .destaque-criador {
         width: 100%;
+    }
+}
+
+/* Telas de login e cadastro */
+.pagina-acesso {
+    min-height: 670px;
+    display: flex;
+    background-color: #0c191c;
+}
+
+.acesso-imagem {
+    width: 50%;
+    padding: 85px 7%;
+    background-image: linear-gradient(to right, rgba(4, 15, 17, 0.86), rgba(4, 15, 17, 0.44)), url('../assets/vigilia-bg.png');
+    background-position: center;
+    background-size: cover;
+}
+
+.acesso-imagem h1 {
+    font-size: 62px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.acesso-imagem > p:not(.legenda) {
+    color: #d0dedc;
+    max-width: 400px;
+}
+
+.acesso-imagem .acesso-frase {
+    color: #a7dcd5;
+    border-left: 2px solid #9bd2cb;
+    padding-left: 15px;
+    margin-top: 55px;
+}
+
+.acesso-area-formulario {
+    width: 50%;
+    padding: 60px 7%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.acesso-formulario {
+    width: 100%;
+    max-width: 440px;
+}
+
+.acesso-formulario h1 {
+    font-size: 55px;
+    margin-bottom: 8px;
+}
+
+.acesso-descricao {
+    color: #aabfbd;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+.acesso-campo {
+    margin-bottom: 18px;
+}
+
+.acesso-campo label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #dbe9e7;
+    margin-bottom: 9px;
+}
+
+.acesso-campo input {
+    width: 100%;
+    padding: 14px;
+    background-color: #153034;
+    border: 1px solid #477579;
+    color: #e5efee;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 14px;
+}
+
+.acesso-campo input:focus {
+    outline: 1px solid #9bd2cb;
+    border-color: #9bd2cb;
+}
+
+.acesso-campo input::placeholder {
+    color: #9bb3b1;
+}
+
+.acesso-botao {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', Arial, sans-serif;
+    margin-top: 10px;
+}
+
+.acesso-mensagem {
+    color: #b9e1dd;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.acesso-alternativa {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #c2d2d0;
+}
+
+.acesso-alternativa a {
+    color: #a4dbd5;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.acesso-aviso {
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #142c30;
+    border-left: 2px solid #82b9b3;
+    font-size: 12px;
+    color: #b8d3d0;
+}
+
+.rodape-acesso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.rodape-acesso a {
+    color: #9bd2cb;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+@media (max-width: 800px) {
+    .pagina-acesso {
+        flex-direction: column;
+    }
+
+    .acesso-imagem,
+    .acesso-area-formulario {
+        width: 100%;
+        padding: 45px 7%;
+    }
+
+    .acesso-imagem h1 {
+        font-size: 48px;
+    }
+
+    .rodape-acesso {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
