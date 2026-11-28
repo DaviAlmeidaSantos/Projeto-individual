@@ -46,6 +46,6 @@ HTML, CSS, JavaScript, Node.js, Express, MySQL2, MySQL e Chart.js 4.4.7. O backe
 - `docs/FONTES.md`: referências de conteúdo, limites das capas e licença.
 
 ## Situação da entrega
-O escopo final não inclui Dat-acqu-ino ou Arduino. A VM, o teste de persistência com MySQL, a exportação nativa `.mwb`, a revisão da licença e a publicação final precisam de validação no ambiente do autor. O Sobre mim contém um texto inicial baseado na justificativa do projeto e um avatar com iniciais, sem foto pessoal. O Diário reúne prompts e resumos, não a transcrição integral das conversas.
+A VM, o teste de persistência com MySQL, a exportação nativa `.mwb`, a revisão da licença e a publicação final precisam de validação no ambiente do autor. O Sobre mim contém um texto inicial baseado na justificativa do projeto e um avatar com iniciais, sem foto pessoal. O Diário reúne prompts e resumos, não a transcrição integral das conversas.
 
 A publicação em GitHub Pages é adequada apenas à parte estática; a API precisa de um servidor Node.js e o MySQL precisa ficar em rede protegida. Nunca exponha `.env`, o banco ou credenciais.

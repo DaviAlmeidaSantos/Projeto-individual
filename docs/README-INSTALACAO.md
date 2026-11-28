@@ -55,7 +55,6 @@ O `for` está presente na própria dashboard para percorrer os 84 episódios, ca
 
 ## Limites atuais
 
-- **Dat-acqu-ino:** não integra o escopo final definido para este projeto.
 - As capas das campanhas foram fornecidas pelo autor. As capas individuais dos episódios são editoriais e os resumos são breves; ainda precisam de revisão das referências.
 - As informações dos três KPIs começam vazias em contas recém-criadas, o que é correto: não há progresso inventado.
 - Não há MySQL em execução neste ambiente de geração: a sintaxe JavaScript, rotas e arquivos foram verificados, mas **é necessário executar o script SQL e realizar testes de integração no MySQL do usuário**.
