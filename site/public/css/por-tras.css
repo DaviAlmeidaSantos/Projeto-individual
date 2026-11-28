@@ -110,3 +110,18 @@
 .foto-jogador-card img { display:block; width:100%; height:270px; object-fit:contain; background:#102427; }
 .foto-jogador-card figcaption { margin-top:12px; color:var(--p-accent); font-weight:700; }
 .criador-foto img { object-position:center 25%; }
+
+
+/* Frase de abertura na apresentação do criador. */
+.criador-frase {
+    margin: 0 0 24px;
+    padding: 18px 20px;
+    border-left: 3px solid var(--p-accent);
+    background: #0c191c;
+    color: var(--p-accent);
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: clamp(23px, 3vw, 34px);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.2;
+}
