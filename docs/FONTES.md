@@ -14,3 +14,17 @@ Revisar licença, selo e direito de uso dos materiais visuais antigos do site an
 - As dez capas de campanhas foram fornecidas pelo autor para uso no projeto.
 - As dez fotos para os espaços de Cellbit e dos jogadores foram fornecidas pelo autor, associadas pela sequência de envio e pela ordem dos cards existentes. Confirmar associação e créditos de origem antes de publicação pública.
 - Capas individuais de episódios continuam sendo artes editoriais do projeto, não thumbnails oficiais.
+
+## Protagonistas das campanhas
+- Elencos e descrições introdutórias: https://ordemparanormal.fandom.com/wiki/A_Ordem_Paranormal_(campanha)
+- https://ordemparanormal.fandom.com/wiki/O_Segredo_na_Floresta
+- https://ordemparanormal.fandom.com/wiki/Ordem_Paranormal:_Desconjura%C3%A7%C3%A3o
+- https://ordemparanormal.fandom.com/wiki/Ordem_Paranormal:_Calamidade
+- https://ordemparanormal.fandom.com/wiki/O_Segredo_na_Ilha
+- https://ordemparanormal.fandom.com/wiki/Sinais_do_Outro_Lado
+- https://ordemparanormal.fandom.com/wiki/Ordem_Paranormal:_Quarentena
+- https://ordemparanormal.fandom.com/wiki/Ordem_Paranormal:_Natal_Macabro
+- https://ordemparanormal.fandom.com/wiki/Hexatombe
+- A Vigília: https://erpg.app/pt/blog/a-vigilia-personagens-jogadores/
+- Joui Jouki e contexto da frase: https://ordemparanormal.fandom.com/wiki/Joui_Jouki
+- Retrato de Joui fornecido pelo autor do projeto; crédito original a confirmar. A versão em italiano é uma tradução editorial.
