@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #091719; color: #e5f2f0; font-family: 'DM Sans', Arial, sans-serif; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .35; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4 { font-family: 'Barlow Condensed', Arial, sans-serif; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+/* Cabeçalho da dashboard. */
+.cabecalho { min-height: 83px; padding: 13px 5%; display: flex; align-items: center; justify-content: space-between; gap: 25px; background: #0b1e20; border-bottom: 1px solid #335456; position: sticky; top: 0; z-index: 10; }
+.marca { display: flex; align-items: center; gap: 13px; font: 800 25px 'Barlow Condensed', Arial, sans-serif; white-space: nowrap; }
+.marca strong { color: #96c9c3; }
+.estrela { display: inline-flex; justify-content: center; align-items: center; color: #96c9c3; font-size: 32px; }
+.navegacao { display: flex; align-items: center; justify-content: center; gap: 9px; flex-wrap: wrap; }
+.navegacao button { border: 0; border-bottom: 2px solid transparent; color: #a2bdb9; background: transparent; padding: 15px 10px; font-size: 11px; font-weight: 700; }
+.navegacao button:hover, .navegacao button.ativo { color: #c5eee9; border-bottom-color: #96c9c3; }
+.perfil { display: flex; align-items: center; gap: 11px; font-weight: bold; font-size: 13px; }
+.foto-perfil { position: relative; overflow: hidden; width: 36px; height: 36px; flex-shrink: 0; background: #234548; border: 1px solid #96c9c3; border-radius: 50%; }
+.cabeca-avatar, .corpo-avatar { position: absolute; display: block; background: #c0deda; }
+.cabeca-avatar { width: 12px; height: 12px; left: 11px; top: 7px; border-radius: 50%; }
+.corpo-avatar { width: 23px; height: 15px; left: 5px; top: 22px; border-radius: 45% 45% 0 0; }
+
+.principal { width: 90%; max-width: 1400px; margin: 0 auto; min-height: calc(100vh - 180px); }
+.aviso-demonstracao { margin-top: 20px; padding: 10px 14px; border-left: 3px solid #7bacaa; color: #afc6c2; background: #112426; font-size: 12px; line-height: 1.65; }
+.tela { padding: 37px 0 76px; }
+.etiqueta, .rotulo { font-size: 11px; letter-spacing: 1px; font-weight: 700; color: #96c9c3; }
+.tela > h1 { font-size: clamp(36px,4vw,52px); line-height: 1.08; letter-spacing: .5px; margin: 9px 0 8px; }
+.subtitulo { font-size: 14px; color: #9db7b4; line-height: 1.7; margin-bottom: 32px; }
+.titulo-secao { font-size: 28px; color: #9ccdc7; margin: 32px 0 15px; }
+.cartao { border: 1px solid #335456; background: #14282b; border-radius: 9px; }
+.divisor { height: 1px; background: #355456; margin: 23px 0; }
+.observacao { margin-top: 20px; color: #91aca8; font-size: 12px; }
+
+/* Visão geral com três cards funcionais. */
+.grade-resumo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.cartao-resumo { display: flex; flex-direction: column; min-height: 430px; padding: 25px 25px 21px; border-top: 4px solid #96c9c3; }
+.cabeca-cartao { display: flex; align-items: center; gap: 15px; }
+.cabeca-cartao h2 { font: 800 22px 'Barlow Condensed', Arial, sans-serif; color: #a5d6d0; }
+.icone-cartao { display: flex; align-items: center; justify-content: center; border: 1px solid #335456; background: #223e3e; color: #96c9c3; width: 46px; height: 46px; border-radius: 50%; font-size: 23px; }
+.cartao-resumo .rotulo { color: #7eaca6; font-size: 10px; margin-bottom: 8px; }
+.cartao-resumo h3 { font-size: 28px; line-height: 1.05; margin-bottom: 24px; min-height: 56px; }
+.valor-destaque { font: 700 25px 'Barlow Condensed', Arial, sans-serif; margin-bottom: 23px; }
+.valor-menor { color: #96c9c3; font-weight: 700; font-size: 18px; margin-bottom: 23px; }
+.botao-acao { border: 1px solid #47726f; background: #223e3e; color: #e5f2f0; font-size: 12px; font-weight: bold; padding: 13px 15px; margin-top: auto; width: 100%; }
+.botao-acao:hover { background: #315c58; }
+
+/* Cards das quatro campanhas e seis extras. */
+.grade-campanhas { display: grid; gap: 18px; }
+.grade-campanhas.principais { grid-template-columns: repeat(2, 1fr); }
+.grade-campanhas.extras { grid-template-columns: repeat(3, 1fr); }
+.cartao-campanha { padding: 22px 22px 20px; }
+.cabecalho-campanha { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.cabecalho-campanha h3 { font-size: 24px; line-height: 1.12; }
+.cabecalho-campanha strong { font-size: 19px; color: #a5d6d0; white-space: nowrap; }
+.cartao-campanha .rotulo { color: #8cafaa; font-size: 10px; margin: 10px 0 17px; }
+.barra { width: 100%; height: 8px; background: #304a4b; overflow: hidden; border-radius: 12px; }
+.barra > div { height: 100%; background: #8cc5bd; border-radius: 12px; transition: width .15s; }
+.acoes-campanha { margin-top: 22px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.controle { display: flex; align-items: center; gap: 12px; white-space: nowrap; color: #bddbd7; font-size: 12px; }
+.controle button { width: 37px; height: 34px; border: 1px solid #456865; color: #e8f4f2; background: #203c3d; font-size: 19px; }
+.controle button:hover { background: #386461; }
+.botao-detalhes { border: 1px solid #436865; background: #203c3d; color: #ccebe6; font-size: 11px; font-weight: 700; padding: 10px 12px; white-space: nowrap; }
+.botao-detalhes:hover { background: #386461; }
+
+/* Biblioteca e fila de desejos. */
+.grade-livros { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.cartao-livro { padding: 21px; min-width: 0; }
+.linha-livro { display: flex; align-items: center; gap: 17px; }
+.icone-livro { width: 66px; height: 80px; border: 1px solid #476e68; background: #223e3e; flex-shrink: 0; display: flex; justify-content: center; align-items: center; font-size: 33px; color: #a0d2cb; border-radius: 5px; }
+.dados-livro h3 { font-size: 24px; line-height: 1.13; margin-bottom: 7px; }
+.dados-livro .rotulo { color: #9db7b4; font-size: 10px; margin-bottom: 8px; }
+.status { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #9cd5c1; }
+.status.lendo { color: #dac994; }
+.status.desejado { color: #a8b6df; }
+.acoes-livro { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.acoes-livro button, .adicionar-desejo button { border: 1px solid #47726f; background: #223e3e; color: #e5f2f0; padding: 10px 12px; font-size: 11px; font-weight: bold; }
+.acoes-livro button:hover:not(:disabled), .adicionar-desejo button:hover { background: #315c58; }
+.pagina-livro { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pagina-livro label { font-size: 12px; color: #bcd5d1; }
+.pagina-livro input { width: 88px; padding: 10px; border: 1px solid #456865; color: #e5f2f0; background: #091719; }
+.posicao-desejo { color: #96c9c3; font-size: 12px; font-weight: bold; margin-right: auto; }
+.titulo-com-botao { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; margin-top: 30px; }
+.titulo-com-botao .titulo-secao { margin: 0; }
+.adicionar-desejo { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.adicionar-desejo label { font-size: 12px; color: #bdd1ce; }
+.adicionar-desejo select { max-width: 250px; background: #0e2022; border: 1px solid #456865; color: #e5f2f0; padding: 10px; }
+.titulo-com-botao + .grade-livros { margin-top: 16px; }
+.vazio { border: 1px dashed #42625e; background: #102326; padding: 30px; color: #a9c3be; }
+.mensagem { color: #96c9c3; font-size: 13px; margin-top: 18px; min-height: 20px; }
+
+/* Tela de episódios: menu lateral e conteúdo expansível (um episódio por vez). */
+.layout-detalhes { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 20px; align-items: start; }
+.painel-lateral { padding: 20px 13px; }
+.painel-lateral h2 { color: #96c9c3; font-size: 20px; padding: 0 8px 13px; }
+.lista-campanhas { display: flex; flex-direction: column; gap: 3px; }
+.lista-campanhas button { text-align: left; padding: 12px 10px; border: 0; border-left: 3px solid transparent; background: transparent; color: #a5bdb9; font-size: 12px; }
+.lista-campanhas button:hover { background: #223e3e; }
+.lista-campanhas button.selecionado { color: #d3f0eb; border-left-color: #96c9c3; background: #223e3e; font-weight: 700; }
+.painel-episodios { padding: 23px; }
+.cabecalho-episodios { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.cabecalho-episodios h2 { font-size: 32px; margin: 7px 0 6px; }
+.cabecalho-episodios p:not(.etiqueta) { color: #b4d3ce; font-size: 13px; }
+.botao-voltar { border: 1px solid #416662; padding: 9px 12px; background: #203b3d; color: #c4e7df; font-weight: bold; font-size: 10px; white-space: nowrap; }
+.legenda-lista { font-size: 12px; color: #94b1ac; line-height: 1.65; margin: 20px 0; }
+.cabecalho-lista-episodios { display: flex; justify-content: space-between; color: #96c9c3; font-weight: bold; font-size: 11px; padding: 10px 14px; background: #20383a; }
+.item-episodio { border-bottom: 1px solid #2e4c4d; }
+.linha-episodio { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 6px 11px; }
+.checkbox-episodio input { width: 17px; height: 17px; accent-color: #96c9c3; cursor: pointer; }
+.titulo-episodio { display: flex; flex-direction: column; text-align: left; gap: 3px; flex: 1; min-width: 0; background: transparent; border: none; color: #eff8f6; font-size: 14px; font-weight: 700; padding: 7px 0; }
+.titulo-episodio:hover { color: #96c9c3; }
+.titulo-episodio small { color: #8fb1aa; font-size: 11px; font-weight: normal; }
+.avaliacao-episodio { display: flex; align-items: center; flex-shrink: 0; }
+.estrela-avaliar, .favorito { border: 0; background: transparent; font-size: 20px; color: #52716d; padding: 3px; }
+.estrela-avaliar.marcada { color: #dbbe78; }
+.estrela-avaliar:hover:not(:disabled) { color: #e1ce9d; }
+.favorito { margin-left: 10px; font-size: 26px; color: #96c9c3; }
+.favorito.favoritado { color: #d68f93; }
+.detalhes-expandidos { background: #102326; border-top: 1px solid #335456; padding: 18px; }
+.conteudo-expandido { display: grid; grid-template-columns: minmax(160px, 32%) minmax(0, 1fr); gap: 20px; }
+.imagem-episodio { min-width: 0; }
+.imagem-episodio img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #091719; border: 1px solid #2f5050; border-radius: 5px; padding: 8px; }
+.imagem-episodio p { font-size: 10px; color: #7fa7a0; margin-top: 7px; line-height: 1.5; }
+.informacoes-episodio h4 { font-size: 26px; margin-bottom: 6px; }
+.informacoes-episodio > p { color: #a9c4bf; font-size: 12px; line-height: 1.6; margin-bottom: 13px; }
+.informacoes-episodio label { display: block; color: #96c9c3; font-size: 10px; font-weight: bold; margin-bottom: 8px; }
+.campo-progresso { display: flex; gap: 8px; flex-wrap: wrap; }
+.campo-progresso input { width: 145px; padding: 9px 10px; background: #091719; color: #f1faf8; border: 1px solid #4e706c; }
+.campo-progresso button, .botao-assistido { background: #2d5652; border: 1px solid #4f8078; color: #f0faf8; padding: 10px 13px; font-size: 11px; font-weight: bold; }
+.botao-assistido { margin-top: 13px; background: transparent; }
+.campo-progresso button:hover, .botao-assistido:hover { background: #386e67; }
+
+.rodape { border-top: 1px solid #335456; width: 90%; max-width: 1400px; margin: 15px auto 0; padding: 25px 0 35px; display: flex; gap: 20px; justify-content: space-between; font-size: 11px; color: #7fa49e; }
+.rodape a { color: #b5dcd5; font-weight: bold; }
+.rodape a:hover { color: white; }
+
+@media (max-width: 1100px) {
+    .cabecalho { flex-wrap: wrap; }
+    .navegacao { order: 3; width: 100%; justify-content: flex-start; }
+    .grade-resumo { gap: 13px; }
+    .cartao-resumo { padding: 18px; }
+    .grade-campanhas.extras { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 780px) {
+    .grade-resumo, .grade-campanhas.principais, .grade-campanhas.extras, .grade-livros { grid-template-columns: 1fr; }
+    .layout-detalhes { grid-template-columns: 1fr; }
+    .lista-campanhas { flex-direction: row; flex-wrap: wrap; }
+    .lista-campanhas button { border-left: 0; border-bottom: 2px solid transparent; }
+    .lista-campanhas button.selecionado { border-bottom-color: #96c9c3; border-left-color: transparent; }
+    .tela { padding-top: 25px; }
+    .cartao-resumo { min-height: 370px; }
+    .cabecalho-campanha h3 { font-size: 22px; }
+}
+@media (max-width: 500px) {
+    .marca { font-size: 21px; }
+    .perfil { font-size: 12px; }
+    .navegacao button { padding: 9px 5px; font-size: 10px; }
+    .principal { width: 93%; }
+    .cabecalho { padding: 12px 3%; }
+    .cabecalho-episodios { flex-wrap: wrap; }
+    .painel-episodios { padding: 15px 9px; }
+    .linha-episodio { gap: 5px; }
+    .acoes-campanha { flex-wrap: wrap; }
+    .estrela-avaliar { font-size: 16px; padding: 1px; }
+    .favorito { margin-left: 3px; font-size: 20px; }
+    .conteudo-expandido { grid-template-columns: 1fr; }
+    .adicionar-desejo select { max-width: 190px; }
+    .rodape { flex-direction: column; }
+}
+
+.botao-sair {background:transparent;color:#96c9c3;border:1px solid #335456;border-radius:5px;padding:6px 9px;cursor:pointer;font:inherit;font-size:11px;}
+
+.grade-graficos{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(340px,1.4fr);gap:18px;margin:20px 0 30px}.grade-graficos[hidden]{display:none}.grafico-cartao{padding:20px;min-width:0}.grafico-cartao h2{font-size:20px}.grafico-rosca{height:290px}.grafico-barras{height:365px}.imagem-episodio img{aspect-ratio:16/9;object-fit:contain;width:100%}@media(max-width:850px){.grade-graficos{grid-template-columns:1fr}}
+
+.capa-campanha { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; margin-bottom:14px; border:1px solid #38595b; border-radius:4px; }

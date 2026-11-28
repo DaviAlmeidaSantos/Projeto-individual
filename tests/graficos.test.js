@@ -1,0 +1,9 @@
+const test=require('node:test'), assert=require('node:assert/strict'), fs=require('node:fs'), path=require('node:path'),vm=require('node:vm');
+const root=path.join(__dirname,'..');
+const html=fs.readFileSync(path.join(root,'site','dashboard.html'),'utf8');
+const js=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1].replace(/iniciarDashboard\(\);\s*$/,'');
+function contexto(){const c=vm.createContext({sessionStorage:{getItem:()=> 'teste'}});vm.runInContext(js,c);return c;}
+test('gráficos usam contagem por campanha, sem dados fixos',()=>{let c=contexto();let r=vm.runInContext(`campanhas=[{nome:'A',total:3},{nome:'B',total:2}]; episodios=[{campanha:0,assistido:true},{campanha:0,assistido:false},{campanha:1,assistido:true}]; JSON.stringify(calcularGraficos())`,c);assert.deepEqual(JSON.parse(r),{nomes:['A','B'],vistos:[1,1],restantes:[2,1],total:5,concluidos:2});});
+test('gráfico mantém zero para conta sem progresso',()=>{let c=contexto();let r=vm.runInContext(`campanhas=[{nome:'A',total:3}]; episodios=[]; JSON.stringify(calcularGraficos())`,c);assert.equal(JSON.parse(r).concluidos,0);assert.equal(JSON.parse(r).restantes[0],3);});
+test('84 capas editoriais existem e catálogo não contém descrição provisória antiga',()=>{let sql=fs.readFileSync(path.join(root,'src/database/script-tabelas.sql'),'utf8');let capas=[...sql.matchAll(/public\/assets\/episodios\/\d+\.svg/g)];assert.equal(capas.length,84);for(let capa of capas)assert.ok(fs.existsSync(path.join(root,'site',capa[0])));assert.ok(!sql.includes('Resumo oficial ainda não cadastrado'));});
+test('páginas informativas não são mais placeholders',()=>{for(let p of ['temporadas.html','universo.html','conheca.html','diario-do-arnaldo.html']){let t=fs.readFileSync(path.join(root,'site',p),'utf8');assert.ok(!t.includes('pagina-em-construcao'));assert.match(t,/wiki-card/);}});

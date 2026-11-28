@@ -1,0 +1,680 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0c191c;
+    color: #e5efee;
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1, h2, h3 {
+    font-family: 'Barlow Condensed', Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 46px;
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.legenda {
+    color: #9bd2cb;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.inicio {
+    background-image: linear-gradient(to right, rgba(4, 15, 17, 0.85), rgba(4, 15, 17, 0.15)), url('../assets/vigilia-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(5, 17, 19, 0.9);
+    min-height: 75px;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo {
+    font-family: 'Barlow Condensed', Arial, sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #9bd2cb;
+}
+
+.menu {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.menu a {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.menu a:hover, .link:hover {
+    color: white;
+}
+
+.botao-login {
+    background-color: #9bd2cb;
+    color: #071315;
+    padding: 11px 21px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.botao-login:hover {
+    background-color: #c6ebe6;
+}
+
+.inicio-texto {
+    padding: 55px 5%;
+    max-width: 790px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.inicio-texto h1 {
+    font-size: 68px;
+    line-height: 1.1;
+}
+
+.inicio-texto p {
+    max-width: 580px;
+}
+
+.botao {
+    display: inline-block;
+    margin-top: 24px;
+    background-color: #9bd2cb;
+    color: #071315;
+    padding: 14px 22px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.botao:hover {
+    background-color: #c6ebe6;
+}
+
+.universo, .conheca, .temporadas, .links, .progresso {
+    padding: 75px 0;
+}
+
+.universo {
+    background-color: #0c191c;
+}
+
+.posicao-universo {
+    display: flex;
+    gap: 50px;
+    margin-top: 20px;
+}
+
+.texto-universo {
+    width: 60%;
+}
+
+.texto-universo p {
+    margin-bottom: 18px;
+}
+
+.texto-universo b, .link {
+    color: #a4dbd5;
+}
+
+.link {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.conceitos {
+    width: 40%;
+    background-color: #17373b;
+    padding: 12px 25px;
+}
+
+.conceitos div {
+    padding: 15px 0;
+    border-bottom: 1px solid #3d6769;
+}
+
+.conceitos p {
+    font-size: 13px;
+}
+
+.conheca {
+    background-color: #13292d;
+}
+
+.posicao-cartoes {
+    display: flex;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.cartao, .cartao-link {
+    width: 33.33%;
+    min-height: 245px;
+    background-color: #1c3b3f;
+    padding: 25px;
+    border: 1px solid #467579;
+}
+
+.cartao p, .cartao-link p {
+    font-size: 13px;
+}
+
+.cartao h2, .cartao-link h2 {
+    margin-top: 20px;
+}
+
+.cartao:hover, .cartao-link:hover {
+    background-color: #295056;
+}
+
+.posicao-temporadas {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.cartao-temporada {
+    width: 25%;
+    background-color: #132b2f;
+    border: 1px solid #3b6366;
+    padding: 16px;
+}
+
+.cartao-temporada img {
+    width: 100%;
+    height: 105px;
+    object-fit: contain;
+    background-color: #09191c;
+    padding: 9px;
+    margin-bottom: 15px;
+}
+
+.cartao-temporada p {
+    font-size: 13px;
+    min-height: 70px;
+}
+
+.cartao-temporada span {
+    display: block;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #34595b;
+    color: #a5d9d3;
+    font-size: 12px;
+}
+
+.links {
+    background-color: #17373b;
+}
+
+.cartao-link {
+    background-color: #0e2529;
+}
+
+.progresso {
+    padding: 55px 0;
+    background-color: #091619;
+}
+
+.progresso h1 {
+    font-size: 36px;
+}
+
+.posicao-progresso {
+    display: flex;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.contadores {
+    width: 65%;
+}
+
+.linha-contador {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #355357;
+}
+
+.botoes-contador {
+    white-space: nowrap;
+}
+
+.botoes-contador button {
+    background-color: #285057;
+    color: white;
+    border: 1px solid #648a8c;
+    width: 32px;
+    height: 32px;
+    margin: 0 7px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.resumo {
+    width: 35%;
+    background-color: #153034;
+    padding: 22px;
+}
+
+.resumo p {
+    font-size: 13px;
+}
+
+.resumo h3 {
+    font-size: 28px;
+    color: #a4dbd5;
+    margin-bottom: 12px;
+}
+
+.aviso {
+    font-size: 12px;
+    color: #a9c1be;
+    margin-top: 14px;
+}
+
+.aviso a {
+    color: #a4dbd5;
+    text-decoration: underline;
+}
+
+footer {
+    background-color: #061113;
+    padding: 45px 0 20px;
+    font-size: 12px;
+    color: #b1c7c5;
+}
+
+.posicao-footer {
+    display: flex;
+    gap: 50px;
+    justify-content: space-between;
+    padding-bottom: 35px;
+}
+
+.coluna-footer {
+    width: 33%;
+}
+
+.coluna-footer h2 {
+    font-size: 24px;
+    color: #e5efee;
+}
+
+.coluna-footer h2 span {
+    color: #9bd2cb;
+}
+
+.coluna-footer a {
+    display: block;
+    margin: 10px 0;
+}
+
+.coluna-footer a:hover, .footer-final a:hover {
+    color: #a4dbd5;
+}
+
+.footer-final {
+    border-top: 1px solid #315257;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-final a {
+    white-space: nowrap;
+}
+
+.pagina-em-construcao {
+    min-height: 70vh;
+    padding: 110px 5%;
+    background-color: #0c191c;
+}
+
+.pagina-em-construcao p {
+    max-width: 560px;
+}
+
+.pagina-em-construcao h1 {
+    font-size: 55px;
+}
+
+@media (max-width: 800px) {
+    .header, .posicao-universo, .posicao-progresso, .posicao-footer, .footer-final {
+        flex-direction: column;
+    }
+
+    .coluna-footer {
+        width: 100%;
+    }
+
+    .footer-final a {
+        white-space: normal;
+    }
+
+    .texto-universo, .conceitos, .contadores, .resumo {
+        width: 100%;
+    }
+
+    .posicao-cartoes, .posicao-temporadas {
+        flex-wrap: wrap;
+    }
+
+    .cartao, .cartao-link, .cartao-temporada {
+        width: 47%;
+    }
+
+    .inicio-texto h1 {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 540px) {
+    .cartao, .cartao-link, .cartao-temporada {
+        width: 100%;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+    .linha-contador {
+        font-size: 12px;
+    }
+}
+
+
+.posicao-criador {
+    display: flex;
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.texto-criador {
+    width: 60%;
+}
+
+.texto-criador p {
+    margin-bottom: 17px;
+}
+
+.texto-criador b {
+    color: #b4e0da;
+}
+
+.destaque-criador {
+    width: 40%;
+    background-color: #0e2529;
+    border: 1px solid #467579;
+    padding: 25px;
+}
+
+.destaque-criador h2 {
+    margin-bottom: 15px;
+}
+
+.pagina-interna {
+    min-height: 70vh;
+    padding: 80px 0;
+}
+
+.pagina-interna > .container > p {
+    max-width: 770px;
+    margin-bottom: 15px;
+}
+
+.bloco-diario {
+    background-color: #143034;
+    border: 1px solid #3b6366;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.bloco-diario p {
+    margin-top: 10px;
+}
+
+@media (max-width: 1150px) {
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+    .menu {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 800px) {
+    .posicao-criador {
+        flex-direction: column;
+    }
+    .texto-criador, .destaque-criador {
+        width: 100%;
+    }
+}
+
+/* Telas de login e cadastro */
+.pagina-acesso {
+    min-height: 670px;
+    display: flex;
+    background-color: #0c191c;
+}
+
+.acesso-imagem {
+    width: 50%;
+    padding: 85px 7%;
+    background-image: linear-gradient(to right, rgba(4, 15, 17, 0.86), rgba(4, 15, 17, 0.44)), url('../assets/vigilia-bg.png');
+    background-position: center;
+    background-size: cover;
+}
+
+.acesso-imagem h1 {
+    font-size: 62px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.acesso-imagem > p:not(.legenda) {
+    color: #d0dedc;
+    max-width: 400px;
+}
+
+.acesso-imagem .acesso-frase {
+    color: #a7dcd5;
+    border-left: 2px solid #9bd2cb;
+    padding-left: 15px;
+    margin-top: 55px;
+}
+
+.acesso-area-formulario {
+    width: 50%;
+    padding: 60px 7%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.acesso-formulario {
+    width: 100%;
+    max-width: 440px;
+}
+
+.acesso-formulario h1 {
+    font-size: 55px;
+    margin-bottom: 8px;
+}
+
+.acesso-descricao {
+    color: #aabfbd;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+.acesso-campo {
+    margin-bottom: 18px;
+}
+
+.acesso-campo label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #dbe9e7;
+    margin-bottom: 9px;
+}
+
+.acesso-campo input {
+    width: 100%;
+    padding: 14px;
+    background-color: #153034;
+    border: 1px solid #477579;
+    color: #e5efee;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 14px;
+}
+
+.acesso-campo input:focus {
+    outline: 1px solid #9bd2cb;
+    border-color: #9bd2cb;
+}
+
+.acesso-campo input::placeholder {
+    color: #9bb3b1;
+}
+
+.acesso-botao {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', Arial, sans-serif;
+    margin-top: 10px;
+}
+
+.acesso-mensagem {
+    color: #b9e1dd;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.acesso-alternativa {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #c2d2d0;
+}
+
+.acesso-alternativa a {
+    color: #a4dbd5;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.acesso-aviso {
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #142c30;
+    border-left: 2px solid #82b9b3;
+    font-size: 12px;
+    color: #b8d3d0;
+}
+
+.rodape-acesso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.rodape-acesso a {
+    color: #9bd2cb;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+@media (max-width: 800px) {
+    .pagina-acesso {
+        flex-direction: column;
+    }
+
+    .acesso-imagem,
+    .acesso-area-formulario {
+        width: 100%;
+        padding: 45px 7%;
+    }
+
+    .acesso-imagem h1 {
+        font-size: 48px;
+    }
+
+    .rodape-acesso {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* Ajustes desta revisão: capas das temporadas mais próximas das artes enviadas. */
+.cartao-temporada img { width: 100%; height: 120px; object-fit: cover; display: block; border: 1px solid rgba(155, 210, 203, 0.18); background: #102024; }

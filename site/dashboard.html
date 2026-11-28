@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Arquivo Paranormal</title>
+    <link rel="stylesheet" href="./public/css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <header class="cabecalho">
+        <a class="marca" href="index.html" aria-label="Voltar ao início do Arquivo Paranormal">
+            <span class="estrela">★</span>
+            <span>ARQUIVO <strong>PARANORMAL</strong></span>
+        </a>
+
+        <nav class="navegacao" aria-label="Navegação da dashboard">
+            <button id="nav_visao" onclick="mostrarTela('visao')">VISÃO GERAL</button>
+            <button id="nav_campanhas" onclick="mostrarTela('campanhas')">EPISÓDIOS</button>
+            <button id="nav_biblioteca" onclick="mostrarTela('biblioteca')">BIBLIOTECA</button>
+            <button id="nav_detalhes" onclick="mostrarTela('detalhes')">VER EPISÓDIOS</button>
+        </nav>
+
+        <div class="perfil">
+            <div class="foto-perfil" aria-label="Avatar ilustrativo do usuário">
+                <span class="cabeca-avatar"></span>
+                <span class="corpo-avatar"></span>
+            </div>
+            <span id="nome_usuario">Usuário</span><button type="button" class="botao-sair" onclick="sair()">SAIR</button>
+        </div>
+    </header>
+
+    <main class="principal">
+        <p class="aviso-demonstracao">CARREGANDO SEU PROGRESSO...</p>
+
+        <!-- TELA 1: VISÃO GERAL -->
+        <section class="tela" id="tela_visao">
+            <p class="etiqueta">VISÃO GERAL / ACOMPANHAMENTO PESSOAL</p>
+            <h1>MEU ARQUIVO PARANORMAL</h1>
+            <p class="subtitulo">Veja onde você parou, o que está lendo e qual é o próximo item da sua lista.</p>
+
+            <div class="grade-resumo">
+                <article class="cartao cartao-resumo">
+                    <div class="cabeca-cartao"><span class="icone-cartao">▶</span><h2>EPISÓDIO ATUAL</h2></div>
+                    <div class="divisor"></div>
+                    <p class="rotulo">CAMPANHA</p>
+                    <h3 id="kpi_campanha">Nenhum episódio em andamento</h3>
+                    <p class="rotulo">EPISÓDIO</p>
+                    <p id="kpi_episodio" class="valor-destaque">Escolha um episódio</p>
+                    <p class="rotulo">ONDE PAROU</p>
+                    <p id="kpi_tempo" class="valor-menor">—</p>
+                    <button class="botao-acao" onclick="continuarEpisodio()">CONTINUAR ASSISTINDO</button>
+                </article>
+
+                <article class="cartao cartao-resumo">
+                    <div class="cabeca-cartao"><span class="icone-cartao">▤</span><h2>LENDO AGORA</h2></div>
+                    <div class="divisor"></div>
+                    <p class="rotulo">LIVRO</p>
+                    <h3 id="kpi_livro">Nenhum material em andamento</h3>
+                    <p class="rotulo">LEITURA EM ANDAMENTO</p>
+                    <p id="kpi_pagina" class="valor-destaque">—</p>
+                    <p class="rotulo">STATUS</p>
+                    <p id="kpi_leitura_status" class="valor-menor">Escolha uma leitura</p>
+                    <button class="botao-acao" onclick="mostrarTela('biblioteca')">ABRIR BIBLIOTECA</button>
+                </article>
+
+                <article class="cartao cartao-resumo">
+                    <div class="cabeca-cartao"><span class="icone-cartao">☆</span><h2>LISTA DE DESEJOS</h2></div>
+                    <div class="divisor"></div>
+                    <p class="rotulo">PRÓXIMO MATERIAL</p>
+                    <h3 id="kpi_desejo">Sua lista está vazia</h3>
+                    <p class="rotulo">TIPO DE MATERIAL</p>
+                    <p id="kpi_desejo_tipo" class="valor-destaque">—</p>
+                    <p class="rotulo">POSIÇÃO NA LISTA</p>
+                    <p id="kpi_desejo_posicao" class="valor-menor">Adicione um material</p>
+                    <button class="botao-acao" onclick="mostrarTela('biblioteca')">VER LISTA DE DESEJOS</button>
+                </article>
+            </div>
+            <p class="observacao">Os cards são atualizados conforme você marca seus episódios, leituras e desejos.</p>
+        </section>
+
+        <!-- TELA 2: CAMPANHAS -->
+        <section class="tela" id="tela_campanhas" hidden>
+            <p class="etiqueta">EPISÓDIOS / CAMPANHAS</p>
+            <h1>ACOMPANHAMENTO DE EPISÓDIOS</h1>
+            <p class="subtitulo">Marque os episódios que já assistiu e veja quanto falta para terminar cada campanha.</p>
+
+            <div class="grade-graficos" id="graficos_progresso" hidden>
+                <article class="cartao grafico-cartao"><h2>PROGRESSO GERAL</h2><p id="texto_grafico_geral" class="observacao"></p><div class="grafico-rosca"><canvas id="grafico_geral" aria-label="Episódios assistidos e restantes" role="img"></canvas></div></article>
+                <article class="cartao grafico-cartao"><h2>PROGRESSO POR CAMPANHA</h2><p class="observacao">Veja quantos episódios você já assistiu e quantos ainda faltam.</p><div class="grafico-barras"><canvas id="grafico_campanhas" aria-label="Progresso por campanha" role="img"></canvas></div></article>
+            </div><p id="aviso_graficos" class="observacao" role="status"></p>
+            <h2 class="titulo-secao">CAMPANHAS PRINCIPAIS</h2>
+            <div id="grade_principais" class="grade-campanhas principais"></div>
+
+            <h2 class="titulo-secao">SPIN-OFFS E ESPECIAIS</h2>
+            <div id="grade_extras" class="grade-campanhas extras"></div>
+        </section>
+
+        <!-- TELA 3: BIBLIOTECA -->
+        <section class="tela" id="tela_biblioteca" hidden>
+            <p class="etiqueta">BIBLIOTECA / MINHAS LEITURAS</p>
+            <h1>MINHA BIBLIOTECA PARANORMAL</h1>
+            <p class="subtitulo">Organize seus livros, HQs e os materiais que ainda quer conhecer.</p>
+
+            <h2 class="titulo-secao">LIDOS</h2>
+            <div id="lista_lidos" class="grade-livros"></div>
+
+            <h2 class="titulo-secao">LENDO AGORA</h2>
+            <div id="lista_lendo" class="grade-livros"></div>
+
+            <div class="titulo-com-botao">
+                <h2 class="titulo-secao">LISTA DE DESEJOS</h2>
+                <div class="adicionar-desejo">
+                    <label for="material_novo">Adicionar material:</label>
+                    <select id="material_novo" aria-label="Material para adicionar à lista de desejos"></select>
+                    <button onclick="adicionarDesejo()">+ ADICIONAR</button>
+                </div>
+            </div>
+            <div id="lista_desejos" class="grade-livros"></div>
+            <p id="msg_biblioteca" class="mensagem" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- TELA 4: VER EPISÓDIOS -->
+        <section class="tela" id="tela_detalhes" hidden>
+            <p class="etiqueta">EPISÓDIOS / REGISTRO INDIVIDUAL</p>
+            <h1>VER MAIS EPISÓDIOS</h1>
+            <p class="subtitulo">Escolha uma campanha, veja seus episódios, avalie e salve onde parou.</p>
+            <div class="layout-detalhes">
+                <aside class="painel-lateral cartao">
+                    <h2>ESCOLHA UMA CAMPANHA</h2>
+                    <div id="lista_campanhas" class="lista-campanhas"></div>
+                </aside>
+                <div class="painel-episodios cartao">
+                    <div class="cabecalho-episodios">
+                        <div>
+                            <p id="detalhes_tipo" class="etiqueta">TEMPORADA / PROGRESSO PESSOAL</p>
+                            <h2 id="detalhes_campanha">O Segredo na Floresta</h2>
+                            <p id="detalhes_progresso">5 / 16 vistos</p>
+                        </div>
+                        <button class="botao-voltar" onclick="mostrarTela('campanhas')">← CAMPANHAS</button>
+                    </div>
+                    <p class="legenda-lista">Clique no nome de um episódio para abrir sua capa, descrição e campo “Onde parei”. Só um fica aberto por vez.</p>
+                    <div class="cabecalho-lista-episodios"><span>EPISÓDIOS</span><span>AVALIAÇÃO / FAVORITO</span></div>
+                    <div id="lista_episodios"></div>
+                    <p id="msg_episodio" class="mensagem" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <span>ARQUIVO PARANORMAL / PROJETO ACADÊMICO INDEPENDENTE · DADOS PESSOAIS NO MYSQL</span>
+        <a href="index.html">VOLTAR AO SITE ↑</a>
+    </footer>
+
+    <script>
+        // Catálogos e registros carregados pela API (Web Data Viz + MySQL).
+        let campanhas = [];
+        let capasCampanhas = ['public/assets/temporadas/a-ordem-paranormal-rpg.png', 'public/assets/temporadas/o-segredo-na-floresta-rpg.png', 'public/assets/temporadas/desconjuracao-rpg.png', 'public/assets/temporadas/calamidade-rpg.png', 'public/assets/temporadas/o-segredo-na-ilha-rpg.png', 'public/assets/temporadas/sinais-do-outro-lado-rpg.png', 'public/assets/temporadas/quarentena-rpg.png', 'public/assets/temporadas/natal-macabro-rpg.png', 'public/assets/temporadas/hexatomb-rpg.png', 'public/assets/temporadas/vigilia-rpg.png'];
+        let episodios = [];
+        let materiais = [];
+        let listaDesejos = [];
+        let campanhaSelecionada = 0;
+        let episodioAberto = -1;
+        let ultimoEpisodio = -1;
+        let abaAtual = 'visao';
+        let token = sessionStorage.getItem('arquivo_token');
+        let salvandoDados = false;
+        let graficoGeral = null;
+        let graficoCampanhas = null;
+        let dadosCarregados = false;
+
+        function sair() {
+            sessionStorage.removeItem('arquivo_token');
+            window.location.href = 'login.html';
+        }
+
+        async function consultarApi(caminho, metodo, dados) {
+            let opcoes = {
+                method: metodo || 'GET',
+                headers: { 'Authorization': 'Bearer ' + token }
+            };
+            if (dados != undefined) {
+                opcoes.headers['Content-Type'] = 'application/json';
+                opcoes.body = JSON.stringify(dados);
+            }
+            let resposta = await fetch(caminho, opcoes);
+            if (resposta.status == 401) {
+                sair();
+                throw new Error('Sua sessão expirou.');
+            }
+            let resultado = await resposta.json();
+            if (!resposta.ok) throw new Error(resultado.mensagem || 'Falha ao acessar os dados.');
+            return resultado;
+        }
+
+        // Salva alterações do episódio no banco e associa ao usuário autenticado.
+        async function salvarEpisodioBanco(indice) {
+            let ep = episodios[indice];
+            salvandoDados = true;
+            try {
+                await consultarApi('/api/episodios/' + ep.id, 'PUT', {
+                    assistido: ep.assistido,
+                    nota: ep.nota,
+                    favorito: ep.favorito,
+                    tempo: ep.tempo
+                });
+            } catch (erro) {
+                alert('Não foi possível salvar o episódio: ' + erro.message);
+                location.reload();
+            } finally {
+                salvandoDados = false;
+            }
+        }
+
+        async function salvarMaterialBanco(indice) {
+            let mat = materiais[indice];
+            salvandoDados = true;
+            try {
+                await consultarApi('/api/materiais/' + mat.id, 'PUT', {
+                    status: mat.status,
+                    pagina: mat.pagina
+                });
+            } catch (erro) {
+                alert('Não foi possível salvar o material: ' + erro.message);
+                location.reload();
+            } finally {
+                salvandoDados = false;
+            }
+        }
+
+        async function salvarOrdemBanco() {
+            salvandoDados = true;
+            let ordem = [];
+            for (let i = 0; i < listaDesejos.length; i++) ordem.push(materiais[listaDesejos[i]].id);
+            try {
+                await consultarApi('/api/desejos/ordenar', 'PUT', { ordem: ordem });
+            } catch (erro) {
+                alert('Não foi possível salvar a lista de desejos: ' + erro.message);
+                location.reload();
+            } finally {
+                salvandoDados = false;
+            }
+        }
+
+        async function iniciarDashboard() {
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+            try {
+                let perfil = await consultarApi('/usuarios/perfil');
+                document.getElementById('nome_usuario').innerText = perfil.nome;
+                let catalogo = await consultarApi('/api/catalogo');
+                let registros = await consultarApi('/api/meus-dados');
+                campanhas = catalogo.campanhas;
+
+                for (let i = 0; i < catalogo.episodios.length; i++) {
+                    let original = catalogo.episodios[i];
+                    let campanhaIndice = -1;
+                    for (let j = 0; j < campanhas.length; j++) {
+                        if (campanhas[j].id == original.campanhaId) campanhaIndice = j;
+                    }
+                    episodios.push({
+                        id: original.id,
+                        campanha: campanhaIndice,
+                        numero: original.numero,
+                        titulo: original.titulo,
+                        descricao: original.descricao || 'Descrição ainda não cadastrada.',
+                        imagem: original.imagem || campanhas[campanhaIndice].imagem,
+                        assistido: false, nota: 0, favorito: false, tempo: ''
+                    });
+                }
+
+                // Recupera apenas os registros deste usuário.
+                for (let i = 0; i < registros.episodios.length; i++) {
+                    let dado = registros.episodios[i];
+                    for (let j = 0; j < episodios.length; j++) {
+                        if (episodios[j].id == dado.episodioId) {
+                            episodios[j].assistido = dado.assistido == 1;
+                            episodios[j].nota = Number(dado.nota);
+                            episodios[j].favorito = dado.favorito == 1;
+                            episodios[j].tempo = dado.tempo || '';
+                            // Os registros chegam do banco do mais recente ao mais antigo.
+                            if (ultimoEpisodio == -1 && !episodios[j].assistido && episodios[j].tempo != '') ultimoEpisodio = j;
+                            break;
+                        }
+                    }
+                }
+
+                for (let i = 0; i < catalogo.materiais.length; i++) {
+                    let original = catalogo.materiais[i];
+                    materiais.push({ id: original.id, nome: original.nome, tipo: original.tipo, status: 'disponivel', pagina: 0 });
+                }
+                let desejos = [];
+                for (let i = 0; i < registros.materiais.length; i++) {
+                    let dado = registros.materiais[i];
+                    for (let j = 0; j < materiais.length; j++) {
+                        if (materiais[j].id == dado.materialId) {
+                            materiais[j].status = dado.status;
+                            materiais[j].pagina = Number(dado.pagina);
+                            if (dado.status == 'desejado') desejos.push({ indice: j, posicao: Number(dado.posicaoDesejo) });
+                            break;
+                        }
+                    }
+                }
+                desejos.sort(function(a,b) { return a.posicao - b.posicao; });
+                for (let i = 0; i < desejos.length; i++) listaDesejos.push(desejos[i].indice);
+
+                dadosCarregados = true;
+                document.querySelector('.aviso-demonstracao').innerText = 'SEU PROGRESSO — Os dados da sua conta foram carregados.';
+                let telaInicial = window.location.hash.replace('#', '');
+                if (telaInicial != 'campanhas' && telaInicial != 'biblioteca' && telaInicial != 'detalhes') telaInicial = 'visao';
+                mostrarTela(telaInicial);
+            } catch (erro) {
+                document.querySelector('.aviso-demonstracao').innerText = 'Erro ao carregar seus dados: ' + erro.message + ' Confira se o MySQL e o servidor Node.js estão ativos.';
+            }
+        }
+
+        function contarVistos(campanha) {
+            let total = 0;
+            for (let i = 0; i < episodios.length; i++) {
+                if (episodios[i].campanha == campanha && episodios[i].assistido) {
+                    total++;
+                }
+            }
+            return total;
+        }
+
+        // Dados reais vindos da API: conta apenas os episódios da conta logada.
+        function calcularGraficos() {
+            let nomes = [], vistos = [], restantes = [], total = 0, concluidos = 0;
+            for (let i = 0; i < campanhas.length; i++) {
+                let quantidade = Number(campanhas[i].total);
+                let assistidos = contarVistos(i);
+                nomes.push(campanhas[i].nome);
+                vistos.push(assistidos);
+                restantes.push(quantidade - assistidos);
+                total += quantidade;
+                concluidos += assistidos;
+            }
+            return {nomes: nomes, vistos: vistos, restantes: restantes, total: total, concluidos: concluidos};
+        }
+        function atualizarGraficos() {
+            if (!dadosCarregados || abaAtual != 'campanhas') return;
+            if (typeof Chart == 'undefined') {
+                document.getElementById('aviso_graficos').textContent = 'Chart.js não carregou. Os contadores continuam disponíveis.';
+                return;
+            }
+            let dados = calcularGraficos();
+            document.getElementById('graficos_progresso').hidden = false;
+            let pct = dados.total > 0 ? dados.concluidos / dados.total * 100 : 0;
+            document.getElementById('texto_grafico_geral').textContent = dados.concluidos + ' de ' + dados.total + ' episódios (' + pct.toFixed(1).replace('.', ',') + '%)';
+            if (graficoGeral) graficoGeral.destroy();
+            if (graficoCampanhas) graficoCampanhas.destroy();
+            graficoGeral = new Chart(document.getElementById('grafico_geral'), {
+                type: 'doughnut', data: {labels: ['Assistidos', 'Restantes'], datasets: [{data: [dados.concluidos, dados.total - dados.concluidos], backgroundColor: ['#91c7bf','#34494c'], borderWidth: 0}]},
+                options: {responsive: true, maintainAspectRatio: false, plugins: {legend: {labels: {color: '#dcebe8'}}}}
+            });
+            graficoCampanhas = new Chart(document.getElementById('grafico_campanhas'), {
+                type: 'bar', data: {labels: dados.nomes, datasets: [{label: 'Assistidos', data: dados.vistos, backgroundColor: '#91c7bf'}, {label: 'Restantes', data: dados.restantes, backgroundColor: '#34494c'}]},
+                options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: {x: {stacked: true, ticks: {color: '#dcebe8', precision: 0}, grid: {color: '#294044'}}, y: {stacked: true, ticks: {color: '#dcebe8', font: {size: 10}}, grid: {display: false}}}, plugins: {legend: {labels: {color: '#dcebe8'}}}}
+            });
+        }
+
+        function mostrarTela(tela) {
+            let nomes = ['visao', 'campanhas', 'biblioteca', 'detalhes'];
+            for (let i = 0; i < nomes.length; i++) {
+                document.getElementById('tela_' + nomes[i]).hidden = nomes[i] != tela;
+                document.getElementById('nav_' + nomes[i]).className = nomes[i] == tela ? 'ativo' : '';
+            }
+            abaAtual = tela;
+            if (tela == 'visao') atualizarVisaoGeral();
+            if (tela == 'campanhas') { renderizarCampanhas(); atualizarGraficos(); }
+            if (tela == 'biblioteca') renderizarBiblioteca();
+            if (tela == 'detalhes') renderizarDetalhes();
+            window.scrollTo(0, 0);
+        }
+
+        function atualizarVisaoGeral() {
+            let indiceAtual = -1;
+            if (ultimoEpisodio >= 0 && !episodios[ultimoEpisodio].assistido && episodios[ultimoEpisodio].tempo != '') {
+                indiceAtual = ultimoEpisodio;
+            } else {
+                // Se o último episódio foi concluído, procura outro episódio em andamento.
+                for (let i = 0; i < episodios.length; i++) {
+                    if (!episodios[i].assistido && episodios[i].tempo != '') indiceAtual = i;
+                }
+            }
+            ultimoEpisodio = indiceAtual;
+            if (indiceAtual >= 0) {
+                let episodio = episodios[indiceAtual];
+                document.getElementById('kpi_campanha').innerText = campanhas[episodio.campanha].nome;
+                document.getElementById('kpi_episodio').innerText = episodio.titulo;
+                document.getElementById('kpi_tempo').innerText = episodio.tempo;
+            } else {
+                document.getElementById('kpi_campanha').innerText = 'Nenhum episódio em andamento';
+                document.getElementById('kpi_episodio').innerText = 'Escolha um episódio';
+                document.getElementById('kpi_tempo').innerText = '—';
+            }
+
+            let lendo = -1;
+            for (let i = 0; i < materiais.length; i++) {
+                if (materiais[i].status == 'lendo' && lendo == -1) lendo = i;
+            }
+            if (lendo >= 0) {
+                document.getElementById('kpi_livro').innerText = materiais[lendo].nome;
+                document.getElementById('kpi_pagina').innerText = 'Página ' + materiais[lendo].pagina;
+                document.getElementById('kpi_leitura_status').innerText = 'Em andamento';
+            } else {
+                document.getElementById('kpi_livro').innerText = 'Nenhum material em andamento';
+                document.getElementById('kpi_pagina').innerText = '—';
+                document.getElementById('kpi_leitura_status').innerText = 'Escolha uma leitura';
+            }
+
+            if (listaDesejos.length > 0) {
+                let proximo = materiais[listaDesejos[0]];
+                document.getElementById('kpi_desejo').innerText = proximo.nome;
+                document.getElementById('kpi_desejo_tipo').innerText = proximo.tipo;
+                document.getElementById('kpi_desejo_posicao').innerText = '1º da lista';
+            } else {
+                document.getElementById('kpi_desejo').innerText = 'Sua lista está vazia';
+                document.getElementById('kpi_desejo_tipo').innerText = '—';
+                document.getElementById('kpi_desejo_posicao').innerText = 'Adicione um material';
+            }
+        }
+
+        function continuarEpisodio() {
+            atualizarVisaoGeral();
+            if (ultimoEpisodio >= 0) {
+                campanhaSelecionada = episodios[ultimoEpisodio].campanha;
+                episodioAberto = ultimoEpisodio;
+                mostrarTela('detalhes');
+            } else {
+                mostrarTela('campanhas');
+            }
+        }
+
+        function renderizarCampanhas() {
+            let principais = '';
+            let extras = '';
+            for (let i = 0; i < campanhas.length; i++) {
+                let vistos = contarVistos(i);
+                let porcentagem = vistos / campanhas[i].total * 100;
+                let html = '<article class="cartao cartao-campanha">' +
+                    '<img class="capa-campanha" src="' + capasCampanhas[campanhas[i].id - 1] + '" alt="Capa da campanha">' +
+                    '<div class="cabecalho-campanha"><h3>' + campanhas[i].nome + '</h3><strong>' + vistos + ' / ' + campanhas[i].total + '</strong></div>' +
+                    '<p class="rotulo">' + campanhas[i].tipo + ' · EPISÓDIOS ASSISTIDOS</p>' +
+                    '<div class="barra" aria-label="' + porcentagem.toFixed(0) + '% assistidos"><div style="width:' + porcentagem + '%"></div></div>' +
+                    '<div class="acoes-campanha">' +
+                    '<div class="controle"><button onclick="ajustarCampanha(' + i + ',-1)" aria-label="Diminuir episódios assistidos">−</button>' +
+                    '<span>' + vistos + ' / ' + campanhas[i].total + '</span>' +
+                    '<button onclick="ajustarCampanha(' + i + ',1)" aria-label="Aumentar episódios assistidos">+</button></div>' +
+                    '<button class="botao-detalhes" onclick="abrirCampanha(' + i + ')">VER EPISÓDIOS →</button></div>' +
+                    '</article>';
+                if (i < 4) principais += html;
+                else extras += html;
+            }
+            document.getElementById('grade_principais').innerHTML = principais;
+            document.getElementById('grade_extras').innerHTML = extras;
+        }
+
+        function ajustarCampanha(campanha, valor) {
+            if (salvandoDados) return;
+            let escolhido = -1;
+            if (valor == 1) {
+                for (let i = 0; i < episodios.length; i++) {
+                    if (episodios[i].campanha == campanha && !episodios[i].assistido) {
+                        escolhido = i;
+                        break;
+                    }
+                }
+            } else {
+                for (let i = episodios.length - 1; i >= 0; i--) {
+                    if (episodios[i].campanha == campanha && episodios[i].assistido) {
+                        escolhido = i;
+                        break;
+                    }
+                }
+            }
+            if (escolhido >= 0) {
+                episodios[escolhido].assistido = valor == 1;
+                if (valor == 1) {
+                    episodios[escolhido].tempo = '';
+                } else {
+                    episodios[escolhido].nota = 0;
+                    episodios[escolhido].favorito = false;
+                }
+            }
+            renderizarCampanhas();
+            atualizarGraficos();
+            atualizarVisaoGeral();
+            if (escolhido >= 0) salvarEpisodioBanco(escolhido);
+        }
+
+        function abrirCampanha(indice) {
+            campanhaSelecionada = indice;
+            episodioAberto = -1;
+            mostrarTela('detalhes');
+        }
+
+        function renderizarDetalhes() {
+            let htmlCampanhas = '';
+            for (let i = 0; i < campanhas.length; i++) {
+                htmlCampanhas += '<button class="' + (i == campanhaSelecionada ? 'selecionado' : '') +
+                    '" onclick="abrirCampanha(' + i + ')">' + campanhas[i].nome + '</button>';
+            }
+            document.getElementById('lista_campanhas').innerHTML = htmlCampanhas;
+            document.getElementById('detalhes_campanha').innerText = campanhas[campanhaSelecionada].nome;
+            document.getElementById('detalhes_tipo').innerText = campanhas[campanhaSelecionada].tipo + ' / PROGRESSO PESSOAL';
+            document.getElementById('detalhes_progresso').innerText = contarVistos(campanhaSelecionada) + ' / ' + campanhas[campanhaSelecionada].total + ' vistos';
+
+            let html = '';
+            for (let i = 0; i < episodios.length; i++) {
+                if (episodios[i].campanha != campanhaSelecionada) continue;
+                let ep = episodios[i];
+                let estrelas = '';
+                for (let n = 1; n <= 5; n++) {
+                    estrelas += '<button class="estrela-avaliar ' + (n <= ep.nota ? 'marcada' : '') +
+                        '" onclick="avaliarEpisodio(' + i + ',' + n + ')" ' +
+                        (ep.assistido ? '' : 'disabled ') + 'title="Avaliar com ' + n + ' estrela(s)" aria-label="' + n + ' estrelas">★</button>';
+                }
+                html += '<div class="item-episodio">' +
+                    '<div class="linha-episodio">' +
+                    '<label class="checkbox-episodio"><input type="checkbox" ' + (ep.assistido ? 'checked ' : '') +
+                    'onchange="marcarAssistido(' + i + ')"><span class="sr-only">Marcar ' + ep.titulo + ' como assistido</span></label>' +
+                    '<button class="titulo-episodio" onclick="expandirEpisodio(' + i + ')">' + ep.titulo +
+                    '<small>' + (ep.tempo != '' && !ep.assistido ? 'Em andamento: ' + ep.tempo : (ep.assistido ? 'Assistido' : 'Ainda não assistido')) + '</small></button>' +
+                    '<div class="avaliacao-episodio">' + estrelas +
+                    '<button class="favorito ' + (ep.favorito ? 'favoritado' : '') + '" onclick="favoritarEpisodio(' + i + ')" ' +
+                    (ep.assistido ? '' : 'disabled ') + 'title="Alternar favorito" aria-label="Favoritar episódio">' +
+                    (ep.favorito ? '♥' : '♡') + '</button></div></div>' +
+                    '<div class="detalhes-expandidos" id="detalhes_' + i + '" style="display:' + (i == episodioAberto ? 'block' : 'none') + '">' +
+                    '<div class="conteudo-expandido"><div class="imagem-episodio"><img src="' + ep.imagem + '" alt="Arte ilustrativa de ' + campanhas[ep.campanha].nome + '"><p>Capa editorial do Arquivo Paranormal; não é a thumbnail oficial.</p></div>' +
+                    '<div class="informacoes-episodio"><h4>' + ep.titulo + '</h4><p>' + ep.descricao + '</p>' +
+                    '<label for="tempo_' + i + '">ONDE PAREI (MM:SS ou HH:MM:SS)</label>' +
+                    '<div class="campo-progresso"><input type="text" id="tempo_' + i + '" value="' + ep.tempo + '" placeholder="Ex.: 01:25:30" maxlength="8">' +
+                    '<button onclick="salvarTempo(' + i + ')">SALVAR</button></div>' +
+                    '<button class="botao-assistido" onclick="marcarAssistido(' + i + ')">' + (ep.assistido ? 'DESMARCAR ASSISTIDO' : 'MARCAR COMO ASSISTIDO') + '</button>' +
+                    '</div></div></div></div>';
+            }
+            document.getElementById('lista_episodios').innerHTML = html;
+        }
+
+        function expandirEpisodio(indice) {
+            if (episodioAberto == indice) episodioAberto = -1;
+            else episodioAberto = indice;
+            // Opção A: fecha todos os outros e mostra somente o episódio clicado.
+            for (let i = 0; i < episodios.length; i++) {
+                let detalhe = document.getElementById('detalhes_' + i);
+                if (detalhe) detalhe.style.display = i == episodioAberto ? 'block' : 'none';
+            }
+        }
+
+        function marcarAssistido(indice) {
+            if (salvandoDados) return;
+            episodios[indice].assistido = !episodios[indice].assistido;
+            if (episodios[indice].assistido) {
+                episodios[indice].tempo = '';
+            } else {
+                episodios[indice].nota = 0;
+                episodios[indice].favorito = false;
+            }
+            renderizarDetalhes();
+            atualizarVisaoGeral();
+            salvarEpisodioBanco(indice);
+        }
+
+        function avaliarEpisodio(indice, nota) {
+            if (salvandoDados) return;
+            if (!episodios[indice].assistido) return;
+            episodios[indice].nota = episodios[indice].nota == nota ? 0 : nota;
+            renderizarDetalhes();
+            salvarEpisodioBanco(indice);
+        }
+
+        function favoritarEpisodio(indice) {
+            if (salvandoDados) return;
+            if (!episodios[indice].assistido) return;
+            episodios[indice].favorito = !episodios[indice].favorito;
+            renderizarDetalhes();
+            salvarEpisodioBanco(indice);
+        }
+
+        function tempoValido(tempo) {
+            let partes = tempo.split(':');
+            if (partes.length != 2 && partes.length != 3) return false;
+            for (let i = 0; i < partes.length; i++) {
+                if (partes[i].length != 2 || isNaN(Number(partes[i])) || partes[i].trim() == '') return false;
+                // Impede letras, espaços, sinais e números decimais.
+                for (let j = 0; j < partes[i].length; j++) {
+                    if (partes[i][j] < '0' || partes[i][j] > '9') return false;
+                }
+            }
+            if (Number(partes[partes.length - 1]) > 59) return false;
+            if (partes.length == 3 && Number(partes[1]) > 59) return false;
+            return true;
+        }
+
+        function salvarTempo(indice) {
+            if (salvandoDados) return;
+            let campo = document.getElementById('tempo_' + indice);
+            let tempo = campo.value.trim();
+            if (!tempoValido(tempo)) {
+                document.getElementById('msg_episodio').innerText = 'Informe o tempo em MM:SS ou HH:MM:SS (ex.: 35:20 ou 01:25:30).';
+                return;
+            }
+            episodios[indice].tempo = tempo;
+            episodios[indice].assistido = false;
+            episodios[indice].nota = 0;
+            episodios[indice].favorito = false;
+            ultimoEpisodio = indice;
+            document.getElementById('msg_episodio').innerText = 'Progresso salvo! Você pode conferir onde parou na Visão geral.';
+            renderizarDetalhes();
+            atualizarVisaoGeral();
+            salvarEpisodioBanco(indice);
+        }
+
+        function alterarStatusMaterial(indice, status) {
+            if (salvandoDados) return;
+            // Remove a entrada anterior da fila de desejos.
+            for (let i = 0; i < listaDesejos.length; i++) {
+                if (listaDesejos[i] == indice) {
+                    listaDesejos.splice(i, 1);
+                    break;
+                }
+            }
+            materiais[indice].status = status;
+            if (status == 'desejado') listaDesejos.push(indice);
+            renderizarBiblioteca();
+            atualizarVisaoGeral();
+            salvarMaterialBanco(indice);
+        }
+
+        function salvarPagina(indice) {
+            if (salvandoDados) return;
+            let valor = document.getElementById('pagina_' + indice).value.trim();
+            let pagina = Number(valor);
+            if (valor == '' || isNaN(pagina) || pagina < 0 || pagina > 100000 || pagina % 1 != 0) {
+                document.getElementById('msg_biblioteca').innerText = 'Informe uma página inteira entre 0 e 100000.';
+                return;
+            }
+            materiais[indice].pagina = pagina;
+            renderizarBiblioteca();
+            atualizarVisaoGeral();
+            document.getElementById('msg_biblioteca').innerText = 'Página salva!';
+            salvarMaterialBanco(indice);
+        }
+
+        function moverDesejo(posicao, direcao) {
+            if (salvandoDados) return;
+            let destino = posicao + direcao;
+            if (destino < 0 || destino >= listaDesejos.length) return;
+            let material = listaDesejos[posicao];
+            listaDesejos[posicao] = listaDesejos[destino];
+            listaDesejos[destino] = material;
+            renderizarBiblioteca();
+            atualizarVisaoGeral();
+            salvarOrdemBanco();
+        }
+
+        function adicionarDesejo() {
+            if (salvandoDados) return;
+            let seletor = document.getElementById('material_novo');
+            if (seletor.value == '') {
+                document.getElementById('msg_biblioteca').innerText = 'Selecione um material para adicionar.';
+                return;
+            }
+            alterarStatusMaterial(Number(seletor.value), 'desejado');
+            document.getElementById('msg_biblioteca').innerText = 'Material adicionado à sua lista de desejos.';
+        }
+
+        function cardMaterial(indice, posicao) {
+            let material = materiais[indice];
+            let html = '<article class="cartao cartao-livro"><div class="linha-livro">' +
+                '<div class="icone-livro">▤</div><div class="dados-livro"><h3>' + material.nome + '</h3>' +
+                '<p class="rotulo">' + material.tipo + '</p><span class="status ' + material.status + '">' +
+                (material.status == 'lido' ? 'LIDO' : material.status == 'lendo' ? 'LENDO' : 'QUERO LER') +
+                '</span></div></div><div class="acoes-livro">';
+            if (material.status == 'lido') {
+                html += '<button onclick="alterarStatusMaterial(' + indice + ',\'lendo\')">LER NOVAMENTE</button>' +
+                    '<button onclick="alterarStatusMaterial(' + indice + ',\'desejado\')">MOVER PARA DESEJOS</button>';
+            } else if (material.status == 'lendo') {
+                html += '<div class="pagina-livro"><label for="pagina_' + indice + '">Página atual</label>' +
+                    '<input id="pagina_' + indice + '" type="number" min="0" step="1" value="' + material.pagina + '">' +
+                    '<button onclick="salvarPagina(' + indice + ')">SALVAR PÁGINA</button></div>' +
+                    '<button onclick="alterarStatusMaterial(' + indice + ',\'lido\')">MARCAR COMO LIDO</button>' +
+                    '<button onclick="alterarStatusMaterial(' + indice + ',\'desejado\')">QUERO LER DEPOIS</button>';
+            } else {
+                html += '<span class="posicao-desejo">' + (posicao + 1) + 'º NA LISTA</span>' +
+                    '<button onclick="moverDesejo(' + posicao + ',-1)" ' + (posicao == 0 ? 'disabled' : '') + '>↑ PRIORIDADE</button>' +
+                    '<button onclick="moverDesejo(' + posicao + ',1)" ' + (posicao == listaDesejos.length - 1 ? 'disabled' : '') + '>↓ PRIORIDADE</button>' +
+                    '<button onclick="alterarStatusMaterial(' + indice + ',\'lendo\')">COMEÇAR LEITURA</button>' +
+                    '<button onclick="alterarStatusMaterial(' + indice + ',\'disponivel\')">REMOVER</button>';
+            }
+            return html + '</div></article>';
+        }
+
+        function renderizarBiblioteca() {
+            let lidos = '';
+            let lendo = '';
+            let desejos = '';
+            let opcoes = '<option value="">Escolha um material...</option>';
+
+            for (let i = 0; i < materiais.length; i++) {
+                if (materiais[i].status == 'lido') lidos += cardMaterial(i, -1);
+                if (materiais[i].status == 'lendo') lendo += cardMaterial(i, -1);
+                if (materiais[i].status == 'disponivel') {
+                    opcoes += '<option value="' + i + '">' + materiais[i].nome + '</option>';
+                }
+            }
+            for (let i = 0; i < listaDesejos.length; i++) {
+                desejos += cardMaterial(listaDesejos[i], i);
+            }
+
+            document.getElementById('lista_lidos').innerHTML = lidos || '<p class="vazio">Ainda não há materiais marcados como lidos.</p>';
+            document.getElementById('lista_lendo').innerHTML = lendo || '<p class="vazio">Nenhuma leitura em andamento.</p>';
+            document.getElementById('lista_desejos').innerHTML = desejos || '<p class="vazio">Sua lista de desejos está vazia.</p>';
+            document.getElementById('material_novo').innerHTML = opcoes;
+        }
+
+        // Aguarda o catálogo, o login e os registros pessoais vindos do MySQL.
+        iniciarDashboard();
+    </script>
+</body>
+</html>

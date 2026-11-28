@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | Arquivo Paranormal</title>
+    <link rel="stylesheet" href="./public/css/index.css">
+</head>
+
+<body>
+    <div class="header">
+        <a href="index.html" class="logo">ARQUIVO <span>PARANORMAL</span></a>
+        <div class="menu">
+            <a href="index.html">INÍCIO</a>
+            <a href="universo.html">UNIVERSO</a>
+            <a href="temporadas.html">TEMPORADAS</a>
+            <a href="por-tras-do-paranormal.html">POR TRÁS DO PARANORMAL</a>
+            <a href="diario-do-arnaldo.html">DIÁRIO DO ARNALDO</a>
+        </div>
+        <a href="cadastro.html" class="botao-login">CADASTRAR</a>
+    </div>
+
+    <section class="pagina-acesso">
+        <div class="acesso-imagem">
+            <p class="legenda">ACESSO AO ARQUIVO</p>
+            <h1>Seu progresso<br>começa aqui.</h1>
+            <p>Entre na sua conta para continuar de onde parou, tanto nos episódios quanto nas leituras.</p>
+            <p class="acesso-frase">"O paranormal não vem para nossa realidade de maneira fácil."</p>
+        </div>
+
+        <div class="acesso-area-formulario">
+            <div class="acesso-formulario">
+                <p class="legenda">IDENTIFICAÇÃO / 01</p>
+                <h1>Entrar</h1>
+                <p class="acesso-descricao">Digite seu e-mail e sua senha para entrar.</p>
+
+                <div class="acesso-campo">
+                    <label for="ipt_email_login">E-mail</label>
+                    <input type="email" id="ipt_email_login" placeholder="Digite seu e-mail">
+                </div>
+
+                <div class="acesso-campo">
+                    <label for="ipt_senha_login">Senha</label>
+                    <input type="password" id="ipt_senha_login" placeholder="Digite sua senha">
+                </div>
+
+                <button type="button" class="botao acesso-botao" onclick="entrar()">ENTRAR NO ARQUIVO</button>
+                <p id="mensagem_login" class="acesso-mensagem" role="status"></p>
+
+                <p class="acesso-alternativa">Ainda não tem uma conta? <a href="cadastro.html">Crie seu cadastro</a></p>
+                <p class="acesso-aviso">Seu progresso fica vinculado à sua conta.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container rodape-acesso">
+            <p>Arquivo Paranormal — Projeto acadêmico independente.</p>
+            <a href="index.html">VOLTAR AO INÍCIO</a>
+        </div>
+    </footer>
+
+    <script>
+        async function entrar() {
+            let email = ipt_email_login.value.trim();
+            let senha = ipt_senha_login.value;
+            mensagem_login.innerText = '';
+            if (email == '' || senha == '') {
+                mensagem_login.innerText = 'Preencha o e-mail e a senha.';
+                return;
+            }
+            try {
+                let resposta = await fetch('/usuarios/autenticar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ emailServer: email, senhaServer: senha })
+                });
+                let dados = await resposta.json();
+                if (!resposta.ok) {
+                    mensagem_login.innerText = dados.mensagem || 'Não foi possível entrar.';
+                    return;
+                }
+                sessionStorage.setItem('arquivo_token', dados.token);
+                window.location.href = 'dashboard.html';
+            } catch (erro) {
+                mensagem_login.innerText = 'Não foi possível conectar ao servidor. Tente novamente.';
+            }
+        }
+
+    </script>
+</body>
+
+</html>

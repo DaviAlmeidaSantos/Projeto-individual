@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça como Ordem Paranormal começou, seu criador Cellbit, alguns dos jogadores e o autor do Arquivo Paranormal.">
+    <title>Por Trás do Paranormal | Arquivo Paranormal</title>
+    <link rel="stylesheet" href="./public/css/index.css">
+    <link rel="stylesheet" href="./public/css/por-tras.css">
+</head>
+<body>
+    <!-- Cabeçalho padrão do Arquivo Paranormal -->
+    <div class="header">
+        <a href="index.html" class="logo">ARQUIVO <span>PARANORMAL</span></a>
+        <nav class="menu" aria-label="Menu principal">
+            <a href="universo.html">UNIVERSO</a>
+            <a href="conheca.html">CONHEÇA MAIS</a>
+            <a href="temporadas.html">TEMPORADAS</a>
+            <a href="por-tras-do-paranormal.html" aria-current="page">POR TRÁS DO PARANORMAL</a>
+            <a href="diario-do-arnaldo.html">DIÁRIO DO ARNALDO</a>
+            <a href="dashboard.html">DASHBOARD</a>
+        </nav>
+        <a href="login.html" class="botao-login">ENTRAR</a>
+    </div>
+
+    <main>
+        <section class="bastidores-hero">
+            <div class="container bastidores-hero-conteudo">
+                <p class="legenda">A HISTÓRIA FORA DA HISTÓRIA</p>
+                <h1>Por trás do <span>Paranormal</span></h1>
+                <p>Antes das criaturas, dos casos e dos agentes, existiam pessoas reunidas para contar uma história. Essa página foi feita para mostrar um pouco desse lado mais humano de Ordem Paranormal.</p>
+                <a class="botao" href="#origem">CONHECER A ORIGEM</a>
+            </div>
+        </section>
+
+        <!-- COMO TUDO COMEÇOU -->
+        <section class="bastidores-secao" id="origem">
+            <div class="container">
+                <p class="legenda">01 / A ORIGEM</p>
+                <h2>Como esse universo começou</h2>
+                <div class="origem-texto">
+                    <p><strong>Ordem Paranormal</strong> começou como uma ideia de RPG de investigação e terror. Aos poucos, o Cellbit foi montando esse universo até ele ganhar a forma que o público conheceu depois.</p>
+                    <p>O que no começo era algo mais fechado entre amigos acabou chegando ao público em <strong>29 de fevereiro de 2020</strong>, com a transmissão da primeira campanha. Dali em diante, o projeto foi crescendo cada vez mais.</p>
+                    <p>Com o interesse do público, vieram novas campanhas, livros, quadrinhos, produtos e também jogos como <strong>Enigma do Medo</strong>. Mesmo com o crescimento da obra, a ideia de construir uma história em conjunto continua sendo uma das partes mais importantes de Ordem Paranormal.</p>
+                </div>
+                <div class="origem-marcos">
+                    <div class="marco">
+                        <span class="marco-data">2019</span>
+                        <h3>A ideia</h3>
+                        <p>Cellbit começa a desenvolver a proposta de um universo de investigação paranormal.</p>
+                    </div>
+                    <div class="marco">
+                        <span class="marco-data">2020</span>
+                        <h3>Primeira campanha</h3>
+                        <p>Em 29 de fevereiro, a primeira sessão de Ordem Paranormal é transmitida ao vivo.</p>
+                    </div>
+                    <div class="marco">
+                        <span class="marco-data">Depois</span>
+                        <h3>Um universo maior</h3>
+                        <p>Novas histórias, livros, quadrinhos e jogos passam a ampliar o mundo de Ordem Paranormal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- O CRIADOR -->
+        <section class="bastidores-secao bastidores-fundo" id="cellbit">
+            <div class="container">
+                <p class="legenda">02 / QUEM CRIOU</p>
+                <div class="criador-area">
+                    <figure class="criador-foto">
+                        <img src="public/assets/jogadores/cellbit.png" alt="Foto do criador" loading="lazy">
+                        <figcaption>Imagem enviada para o projeto. Crédito original a confirmar.</figcaption>
+                    </figure>
+                    <div class="criador-texto">
+                        <h2>Rafael Lange <span>(Cellbit)</span></h2>
+                        <p class="criador-cargo">CRIADOR · ROTEIRISTA · MESTRE DE RPG</p>
+                        <p>Cellbit é um criador de conteúdo brasileiro conhecido por vídeos, transmissões e projetos envolvendo enigmas e narrativa. Muito do jeito como ele trabalha mistério também aparece em Ordem Paranormal.</p>
+                        <p>Dentro das campanhas, ele atua como <strong>mestre</strong>, ou seja, é quem apresenta o mundo, conduz os acontecimentos e reage às decisões dos jogadores.</p>
+                        <p>Além do RPG, ele também participou da expansão da obra para outros formatos, incluindo o jogo <em>Enigma do Medo</em>, no qual atuou como diretor criativo.</p>
+                        <a class="link" href="https://ordemparanormal.com.br/" target="_blank" rel="noopener noreferrer">VISITAR O SITE OFICIAL ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JOGADORES, SEM SPOILERS OU DESCRIÇÃO DOS PERSONAGENS -->
+        <section class="bastidores-secao" id="jogadores">
+            <div class="container">
+                <p class="legenda">03 / AS PESSOAS POR TRÁS DOS PERSONAGENS</p>
+                <h2>Jogadores de Ordem Paranormal</h2>
+                <p class="jogadores-intro">Além do mestre, quem dá vida ao universo são os jogadores. Aqui eu deixei alguns nomes importantes das campanhas, com uma apresentação rápida e sem entrar em spoilers sobre os personagens.</p>
+
+                <div class="abas-jogadores" aria-label="Visualização dos jogadores">
+                    <button type="button" id="btn_jogadores" aria-pressed="true" onclick="mostrarJogadores(false)">JOGADORES E PERSONAGENS</button>
+                    <button type="button" id="btn_fotos" aria-pressed="false" onclick="mostrarJogadores(true)">FOTOS DOS JOGADORES</button>
+                </div>
+                <div class="grade-jogadores" id="perfis-jogadores">
+                    <article class="jogador-card">
+                        <img class="jogador-foto" src="public/assets/jogadores/bagi.png" alt="Foto de Bagi" loading="lazy">
+                        <h3>Bagi</h3>
+                        <p class="jogador-nome">Gabriela Cattuzzo</p>
+                        <p>Streamer e criadora de conteúdo conhecida por transmissões de jogos e pela participação nas campanhas de RPG.</p>
+                        <div class="jogador-personagens"><span>PERSONAGENS</span><p>Elizabeth Webber · Carina Leone</p></div>
+                    </article>
+                    <article class="jogador-card">
+                        <img class="jogador-foto" src="public/assets/jogadores/luba.png" alt="Foto de Luba" loading="lazy">
+                        <h3>Luba</h3>
+                        <p class="jogador-nome">Lucas Feuerschütte</p>
+                        <p>Criador de conteúdo e streamer, participa de Ordem Paranormal desde a primeira campanha.</p>
+                        <div class="jogador-personagens"><span>PERSONAGENS</span><p>Daniel Hartmann · Joui Jouki</p></div>
+                    </article>
+                    <article class="jogador-card">
+                        <img class="jogador-foto" src="public/assets/jogadores/rakin.png" alt="Foto de Rakin" loading="lazy">
+                        <h3>Rakin</h3>
+                        <p class="jogador-nome">Rafael Knittel</p>
+                        <p>Streamer, criador de conteúdo e ex-jogador profissional de League of Legends.</p>
+                        <div class="jogador-personagens"><span>PERSONAGENS</span><p>Thiago Fritz · Dante</p></div>
+                    </article>
+                    <article class="jogador-card">
+                        <img class="jogador-foto" src="public/assets/jogadores/calango.png" alt="Foto de Calango" loading="lazy">
+                        <h3>Calango</h3>
+                        <p class="jogador-nome">Thiago Elias</p>
+                        <p>Streamer e criador de conteúdo que participou das campanhas O Segredo na Floresta e Desconjuração.</p>
+                        <div class="jogador-personagens"><span>PERSONAGEM</span><p>Cesar Oliveira Cohen (Kaiser)</p></div>
+                    </article>
+                    <article class="jogador-card">
+                        <img class="jogador-foto" src="public/assets/jogadores/guaxinim.png" alt="Foto de Guaxinim" loading="lazy">
+                        <h3>Guaxinim</h3>
+                        <p class="jogador-nome">Rafael Montes</p>
+                        <p>Streamer e criador de conteúdo que participou de várias campanhas e especiais da série.</p>
+                        <div class="jogador-personagens"><span>PERSONAGEM</span><p>Arthur Cervero</p></div>
+                    </article>
+                    <article class="jogador-card">
+                        <img class="jogador-foto" src="public/assets/jogadores/ljoga.png" alt="Foto de LJoga" loading="lazy">
+                        <h3>LJoga</h3>
+                        <p class="jogador-nome">Luis Gouveia</p>
+                        <p>Streamer e criador de conteúdo, presente desde as primeiras campanhas de Ordem Paranormal.</p>
+                        <div class="jogador-personagens"><span>PERSONAGENS</span><p>Alexsander Kothe · Fernando Carvalho · Luciano Carvalho</p></div>
+                    </article>
+                    <article class="jogador-card">
+                        <img class="jogador-foto" src="public/assets/jogadores/kalera.png" alt="Foto de Kalera" loading="lazy">
+                        <h3>Kalera</h3>
+                        <p class="jogador-nome">Camila Vieira</p>
+                        <p>Streamer, cantora e criadora de conteúdo que participou de Desconjuração e Calamidade.</p>
+                        <div class="jogador-personagens"><span>PERSONAGENS</span><p>Erin Parker · Yuki Saito</p></div>
+                    </article>
+                    <article class="jogador-card">
+                        <img class="jogador-foto" src="public/assets/jogadores/triz-pariz.png" alt="Foto de Triz Pariz" loading="lazy">
+                        <h3>Triz Pariz</h3>
+                        <p class="jogador-nome">Beatriz Parizotto</p>
+                        <p>Atriz, modelo e criadora de conteúdo, também conhecida por seu trabalho em transmissões ao vivo.</p>
+                        <div class="jogador-personagens"><span>PERSONAGENS</span><p>Beatrice Portinari · Artemis Deordelin Rodrigues</p></div>
+                    </article>
+                    <article class="jogador-card">
+                        <img class="jogador-foto" src="public/assets/jogadores/felps.png" alt="Foto de Felps" loading="lazy">
+                        <h3>Felps</h3>
+                        <p class="jogador-nome">Felipe Zaghetti</p>
+                        <p>Streamer e youtuber conhecido por seus conteúdos de jogos e participações em projetos com outros criadores.</p>
+                        <div class="jogador-personagens"><span>PERSONAGEM</span><p>Rubens Naluti</p></div>
+                    </article>
+                </div>
+                <p class="nota-selecao">Aqui estão alguns dos jogadores que ajudaram a construir esse universo. A lista não inclui todo o elenco.</p>
+                <div class="galeria-jogadores" id="galeria-jogadores" hidden>
+                    <h3>Fotos dos jogadores</h3>
+                    <p class="jogadores-intro">Um espaço para conhecer as pessoas que fazem parte das campanhas.</p>
+                    <div class="grade-fotos-jogadores">
+                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/bagi.png" alt="Foto fornecida para o card de Bagi" loading="lazy"><figcaption>Bagi</figcaption></figure>
+                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/luba.png" alt="Foto do jogador no card 2" loading="lazy"><figcaption>Luba</figcaption></figure>
+                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/rakin.png" alt="Foto do jogador no card 3" loading="lazy"><figcaption>Rakin</figcaption></figure>
+                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/calango.png" alt="Foto do jogador no card 4" loading="lazy"><figcaption>Calango</figcaption></figure>
+                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/guaxinim.png" alt="Foto do jogador no card 5" loading="lazy"><figcaption>Guaxinim</figcaption></figure>
+                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/ljoga.png" alt="Foto do jogador no card 6" loading="lazy"><figcaption>LJoga</figcaption></figure>
+                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/kalera.png" alt="Foto do jogador no card 7" loading="lazy"><figcaption>Kalera</figcaption></figure>
+                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/triz-pariz.png" alt="Foto do jogador no card 8" loading="lazy"><figcaption>Triz Pariz</figcaption></figure>
+                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/felps.png" alt="Foto do jogador no card 9" loading="lazy"><figcaption>Felps</figcaption></figure>
+                    </div>
+                    <p class="nota-selecao">Imagens fornecidas para o projeto. Créditos originais a confirmar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE MIM: texto inicial baseado na justificativa do projeto; autor pode revisar. -->
+        <section class="bastidores-secao bastidores-fundo" id="sobre-mim">
+            <div class="container">
+                <p class="legenda">04 / QUEM FEZ ESTE SITE</p>
+                <h2>Sobre mim</h2>
+                <div class="sobre-mim-area">
+                    <div class="sobre-mim-foto" aria-label="Espaço reservado para foto do autor do site">
+                        <span>DAS</span>
+                        <!-- Para colocar sua foto, substitua este bloco por uma tag img. -->
+                    </div>
+                    <div class="sobre-mim-texto">
+                        <!-- Edite aqui as informações pessoais antes de publicar. -->
+                        <h3>Davi Almeida dos Santos</h3>
+                        <p class="criador-cargo">CRIADOR DO ARQUIVO PARANORMAL</p>
+                        <p>Sou fã de Ordem Paranormal e desenvolvi o Arquivo Paranormal como meu projeto individual. O que mais me interessa nesse universo é como as escolhas dos jogadores ajudam a construir a história e como os mistérios vão se conectando ao longo das campanhas.</p>
+                        <p>Escolhi esse tema porque queria fazer um projeto com algo que realmente me interessa. A ideia do site é servir tanto para apresentar o universo para quem está chegando agora quanto para ajudar quem já acompanha as campanhas.</p>
+                        <p>Durante o desenvolvimento, consegui aplicar HTML, CSS, JavaScript, banco de dados e APIs em um projeto que mistura programação com um tema que eu gosto de verdade.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bastidores-secao referencias">
+            <div class="container">
+                <p class="legenda">FONTES E CRÉDITOS</p>
+                <h2>Para conhecer mais</h2>
+                <p>Esta página é uma homenagem independente ao universo e aos criadores de Ordem Paranormal.</p>
+                <div class="links-referencias">
+                    <a href="https://ordemparanormal.com.br/" target="_blank" rel="noopener noreferrer">Site oficial de Ordem Paranormal ↗</a>
+                    <a href="https://ordemparanormal.fandom.com/wiki/Jogadores" target="_blank" rel="noopener noreferrer">Lista de jogadores na Wiki ↗</a>
+                </div>
+                <a class="botao" href="index.html">VOLTAR AO INÍCIO</a>
+            </div>
+        </section>
+    </main>
+
+    <footer><div class="container"><p>Arquivo Paranormal — Projeto acadêmico independente. Não afiliado aos criadores de Ordem Paranormal.</p></div></footer>
+    <script>
+        function mostrarJogadores(fotos) {
+            document.getElementById('perfis-jogadores').hidden = fotos;
+            document.getElementById('galeria-jogadores').hidden = !fotos;
+            document.getElementById('btn_jogadores').setAttribute('aria-pressed', !fotos);
+            document.getElementById('btn_fotos').setAttribute('aria-pressed', fotos);
+        }
+    </script>
+</body>
+</html>

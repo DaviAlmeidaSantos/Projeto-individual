@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | Arquivo Paranormal</title>
+    <link rel="stylesheet" href="./public/css/index.css">
+</head>
+
+<body>
+    <div class="header">
+        <a href="index.html" class="logo">ARQUIVO <span>PARANORMAL</span></a>
+        <div class="menu">
+            <a href="index.html">INÍCIO</a>
+            <a href="universo.html">UNIVERSO</a>
+            <a href="temporadas.html">TEMPORADAS</a>
+            <a href="por-tras-do-paranormal.html">POR TRÁS DO PARANORMAL</a>
+            <a href="diario-do-arnaldo.html">DIÁRIO DO ARNALDO</a>
+        </div>
+        <a href="login.html" class="botao-login">ENTRAR</a>
+    </div>
+
+    <section class="pagina-acesso">
+        <div class="acesso-imagem">
+            <p class="legenda">ACESSO AO ARQUIVO</p>
+            <h1>Faça parte<br>do arquivo.</h1>
+            <p>Crie sua conta para acompanhar suas temporadas, leituras e lista de desejos.</p>
+            <p class="acesso-frase">"O paranormal não vem para nossa realidade de maneira fácil."</p>
+        </div>
+
+        <div class="acesso-area-formulario">
+            <div class="acesso-formulario">
+                <p class="legenda">IDENTIFICAÇÃO / 02</p>
+                <h1>Cadastro</h1>
+                <p class="acesso-descricao">Preencha seus dados para criar sua conta e começar a salvar seu progresso.</p>
+
+                <div class="acesso-campo">
+                    <label for="ipt_nome">Nome de usuário</label>
+                    <input type="text" id="ipt_nome" placeholder="Como deseja ser chamado?">
+                </div>
+
+                <div class="acesso-campo">
+                    <label for="ipt_email_cadastro">E-mail</label>
+                    <input type="email" id="ipt_email_cadastro" placeholder="Digite seu e-mail">
+                </div>
+
+                <div class="acesso-campo">
+                    <label for="ipt_senha_cadastro">Senha</label>
+                    <input type="password" id="ipt_senha_cadastro" placeholder="Crie sua senha">
+                </div>
+
+                <div class="acesso-campo">
+                    <label for="ipt_confirmar_senha">Confirme a senha</label>
+                    <input type="password" id="ipt_confirmar_senha" placeholder="Digite a senha novamente">
+                </div>
+
+                <button type="button" class="botao acesso-botao" onclick="cadastrar()">CRIAR CADASTRO</button>
+                <p id="mensagem_cadastro" class="acesso-mensagem" role="status"></p>
+
+                <p class="acesso-alternativa">Já tem uma conta? <a href="login.html">Entre por aqui</a></p>
+                <p class="acesso-aviso">Sua senha é armazenada de forma protegida, nunca em texto simples.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container rodape-acesso">
+            <p>Arquivo Paranormal — Projeto acadêmico independente.</p>
+            <a href="index.html">VOLTAR AO INÍCIO</a>
+        </div>
+    </footer>
+
+    <script>
+        async function cadastrar() {
+            let nome = ipt_nome.value.trim();
+            let email = ipt_email_cadastro.value.trim();
+            let senha = ipt_senha_cadastro.value;
+            let confirmar = ipt_confirmar_senha.value;
+            if (!nome || !email || !senha || !confirmar) {
+                mensagem_cadastro.innerText = 'Preencha todos os campos.';
+                return;
+            }
+            if (senha != confirmar) {
+                mensagem_cadastro.innerText = 'As senhas não são iguais.';
+                return;
+            }
+            if (senha.length < 8) {
+                mensagem_cadastro.innerText = 'A senha deve ter pelo menos 8 caracteres.';
+                return;
+            }
+            try {
+                let resposta = await fetch('/usuarios/cadastrar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nomeServer: nome, emailServer: email, senhaServer: senha })
+                });
+                let dados = await resposta.json();
+                mensagem_cadastro.innerText = dados.mensagem || 'Não foi possível cadastrar.';
+                if (resposta.ok) {
+                    mensagem_cadastro.innerText += ' Redirecionando para o login...';
+                    setTimeout(function () { window.location.href = 'login.html'; }, 1000);
+                }
+            } catch (erro) {
+                mensagem_cadastro.innerText = 'Não foi possível conectar ao servidor. Tente novamente.';
+            }
+        }
+
+    </script>
+</body>
+
+</html>
