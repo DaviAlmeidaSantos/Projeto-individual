@@ -1,6 +1,6 @@
 # Arquivo Paranormal
 
-Projeto individual de Davi Almeida dos Santos. Wiki acadêmica independente sobre Ordem Paranormal, com acompanhamento pessoal de campanhas, leituras e lista de desejos. Projeto gratuito, não oficial, sem vínculo com os criadores. Contém material gerado por inteligência artificial.
+Projeto individual de Davi Almeida dos Santos. Wiki acadêmica independente sobre Ordem Paranormal, com acompanhamento pessoal de campanhas, leituras e lista de desejos. Projeto gratuito, não oficial, sem vínculo com os criadores. Consulte os [créditos e a licença](site/conheca.html#licenca).
 
 ## Funcionalidades
 - Páginas informativas: Universo, Temporadas, Conheça mais, Por trás do paranormal e Diário do Arnaldo.
