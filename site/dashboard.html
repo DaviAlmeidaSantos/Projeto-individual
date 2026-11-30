@@ -442,18 +442,24 @@
                 return;
             }
             let dados = calcularGraficos();
+            const estiloTema = getComputedStyle(document.documentElement);
+            const corTema = (nome,padrao) => estiloTema.getPropertyValue(nome).trim() || padrao;
+            const corAssistidos=corTema('--op-grafico-ativo','#91c7bf');
+            const corRestantes=corTema('--op-grafico-restante','#34494c');
+            const corTexto=corTema('--op-grafico-texto','#dcebe8');
+            const corGrade=corTema('--op-grafico-grade','#294044');
             document.getElementById('graficos_progresso').hidden = false;
             let pct = dados.total > 0 ? dados.concluidos / dados.total * 100 : 0;
             document.getElementById('texto_grafico_geral').textContent = dados.concluidos + ' de ' + dados.total + ' episódios (' + pct.toFixed(1).replace('.', ',') + '%)';
             if (graficoGeral) graficoGeral.destroy();
             if (graficoCampanhas) graficoCampanhas.destroy();
             graficoGeral = new Chart(document.getElementById('grafico_geral'), {
-                type: 'doughnut', data: {labels: ['Assistidos', 'Restantes'], datasets: [{data: [dados.concluidos, dados.total - dados.concluidos], backgroundColor: ['#91c7bf','#34494c'], borderWidth: 0}]},
-                options: {responsive: true, maintainAspectRatio: false, plugins: {legend: {labels: {color: '#dcebe8'}}}}
+                type: 'doughnut', data: {labels: ['Assistidos', 'Restantes'], datasets: [{data: [dados.concluidos, dados.total - dados.concluidos], backgroundColor: [corAssistidos,corRestantes], borderWidth: 0}]},
+                options: {responsive: true, maintainAspectRatio: false, plugins: {legend: {labels: {color: corTexto}}}}
             });
             graficoCampanhas = new Chart(document.getElementById('grafico_campanhas'), {
-                type: 'bar', data: {labels: dados.nomes, datasets: [{label: 'Assistidos', data: dados.vistos, backgroundColor: '#91c7bf'}, {label: 'Restantes', data: dados.restantes, backgroundColor: '#34494c'}]},
-                options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: {x: {stacked: true, ticks: {color: '#dcebe8', precision: 0}, grid: {color: '#294044'}}, y: {stacked: true, ticks: {color: '#dcebe8', font: {size: 10}}, grid: {display: false}}}, plugins: {legend: {labels: {color: '#dcebe8'}}}}
+                type: 'bar', data: {labels: dados.nomes, datasets: [{label: 'Assistidos', data: dados.vistos, backgroundColor: corAssistidos}, {label: 'Restantes', data: dados.restantes, backgroundColor: corRestantes}]},
+                options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: {x: {stacked: true, ticks: {color: corTexto, precision: 0}, grid: {color: corGrade}}, y: {stacked: true, ticks: {color: corTexto, font: {size: 10}}, grid: {display: false}}}, plugins: {legend: {labels: {color: corTexto}}}}
             });
         }
 

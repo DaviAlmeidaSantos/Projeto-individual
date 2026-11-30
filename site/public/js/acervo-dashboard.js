@@ -101,9 +101,9 @@ async function renderizarTemas(){
         const botao=document.createElement('button');
         botao.className='tema-opcao';botao.type='button';botao.setAttribute('aria-pressed',String(document.documentElement.dataset.tema===t.id));
         const amostra=document.createElement('span');amostra.className='tema-amostra';
-        for(const cor of [t.bg,t.accent,'#e5efee']){const faixa=document.createElement('span');faixa.style.backgroundColor=cor;amostra.appendChild(faixa);}
+        for(const cor of [t.bg,t.surface,t.accent,t.text]){const faixa=document.createElement('span');faixa.style.backgroundColor=cor;amostra.appendChild(faixa);}
         const titulo=document.createElement('strong');titulo.textContent=t.nome;
-        const nota=document.createElement('small');nota.textContent=t.id==='vigilia'?'Tema original do site':'Paleta inspirada na campanha';
+        const nota=document.createElement('small');nota.textContent=t.id==='vigilia'?'Tema original do site':t.descricao;
         botao.append(amostra,titulo,nota);
         botao.onclick=async()=>{const msg=document.getElementById('msg_temas');if(salvandoDados)return;salvandoDados=true;
             try{await window.salvarTemaArquivo(t.id);msg.textContent='Tema salvo: '+t.nome;await renderizarTemas();}catch(e){msg.textContent=e.message;}finally{salvandoDados=false;}
