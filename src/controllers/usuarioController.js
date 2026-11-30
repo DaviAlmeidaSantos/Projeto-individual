@@ -3,14 +3,15 @@ var util = require('util');
 var scrypt = util.promisify(crypto.scrypt);
 var usuarioModel = require('../models/usuarioModel');
 var autenticacao = require('../utils/autenticacao');
+var validacao = require('../utils/validacao');
 
 async function cadastrar(req, res) {
     var dados = req.body || {};
     var nome = String(dados.nomeServer || '').trim();
     var email = String(dados.emailServer || '').trim().toLowerCase();
     var senha = dados.senhaServer;
-    if (nome.length < 2 || nome.length > 60 || email.length > 150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || typeof senha != 'string' || senha.length < 8 || senha.length > 128) {
-        return res.status(400).json({ mensagem: 'Informe nome, e-mail válido e senha entre 8 e 128 caracteres.' });
+    if (nome.length < 2 || nome.length > 60 || email.length > 150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !validacao.senhaValida(senha)) {
+        return res.status(400).json({ mensagem: 'Informe nome, e-mail válido e senha de 8 a 128 caracteres, com número, caractere especial, maiúscula e minúscula.' });
     }
     try {
         var jaExiste = await usuarioModel.buscarPorEmail(email);

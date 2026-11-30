@@ -22,3 +22,8 @@ test('horarios inválidos são recusados', function () {
     assert.equal(validacao.tempoValido('12:3'), false);
     assert.equal(validacao.tempoValido(''), false);
 });
+
+test('senha do cadastro exige todos os requisitos', function () {
+    assert.equal(validacao.senhaValida('Abcd@123'), true);
+    for (const senha of ['Ab@1','abcdefgh','Abcdefgh','ABCD@123','abcd@123','Abcdefg1','Abcdefg@']) assert.equal(validacao.senhaValida(senha), false);
+});

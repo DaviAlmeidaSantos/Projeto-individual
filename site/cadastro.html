@@ -37,25 +37,32 @@
 
                 <div class="acesso-campo">
                     <label for="ipt_nome">Nome de usuário</label>
-                    <input type="text" id="ipt_nome" placeholder="Como deseja ser chamado?">
+                    <input type="text" id="ipt_nome" autocomplete="nickname" placeholder="Como deseja ser chamado?">
                 </div>
 
                 <div class="acesso-campo">
                     <label for="ipt_email_cadastro">E-mail</label>
-                    <input type="email" id="ipt_email_cadastro" placeholder="Digite seu e-mail">
+                    <input type="email" id="ipt_email_cadastro" autocomplete="email" placeholder="Digite seu e-mail">
                 </div>
 
                 <div class="acesso-campo">
                     <label for="ipt_senha_cadastro">Senha</label>
-                    <input type="password" id="ipt_senha_cadastro" placeholder="Crie sua senha">
+                    <input type="password" id="ipt_senha_cadastro" autocomplete="new-password" maxlength="128" aria-describedby="requisitos_senha" placeholder="Crie sua senha">
                 </div>
+                <ul id="requisitos_senha" class="requisitos-senha" aria-live="polite">
+                    <li id="req_tamanho">No mínimo 8 caracteres</li>
+                    <li id="req_numero">Pelo menos um número</li>
+                    <li id="req_especial">Pelo menos um caractere especial</li>
+                    <li id="req_maiuscula">Pelo menos uma letra maiúscula</li>
+                    <li id="req_minuscula">Pelo menos uma letra minúscula</li>
+                </ul>
 
                 <div class="acesso-campo">
                     <label for="ipt_confirmar_senha">Confirme a senha</label>
-                    <input type="password" id="ipt_confirmar_senha" placeholder="Digite a senha novamente">
+                    <input type="password" id="ipt_confirmar_senha" autocomplete="new-password" maxlength="128" placeholder="Digite a senha novamente">
                 </div>
 
-                <button type="button" class="botao acesso-botao" onclick="cadastrar()">CRIAR CADASTRO</button>
+                <button type="button" class="botao acesso-botao" id="btn_cadastrar" onclick="cadastrar()">CRIAR CADASTRO</button>
                 <p id="mensagem_cadastro" class="acesso-mensagem" role="status"></p>
 
                 <p class="acesso-alternativa">Já tem uma conta? <a href="login.html">Entre por aqui</a></p>
@@ -72,23 +79,68 @@
     </footer>
 
     <script>
+        function requisitosSenha(senha) {
+    return {
+        tamanho: senha.length >= 8 && senha.length <= 128,
+        numero: /[0-9]/.test(senha),
+        especial: /[^\p{L}\p{N}\s]/u.test(senha),
+        maiuscula: /\p{Lu}/u.test(senha),
+        minuscula: /\p{Ll}/u.test(senha)
+    };
+}
+        function atualizarRequisitos() {
+            let requisitos = requisitosSenha(ipt_senha_cadastro.value);
+            for (let item in requisitos) {
+                let linha = document.getElementById('req_' + item);
+                linha.classList.toggle('atendido', requisitos[item]);
+                linha.setAttribute('aria-label', (requisitos[item] ? 'Atendido: ' : 'Pendente: ') + linha.textContent);
+            }
+            return Object.values(requisitos).every(Boolean);
+        }
+        ipt_senha_cadastro.addEventListener('input', atualizarRequisitos);
+        atualizarRequisitos();
+
+        function mensagemCadastro(texto, erro) {
+            mensagem_cadastro.innerText = texto;
+            mensagem_cadastro.classList.toggle('mensagem-erro', erro);
+        }
+        function abrirLogin(email, senha) {
+            // Envio único por POST, sem senha na URL ou em armazenamento do navegador.
+            let formulario = document.createElement('form');
+            formulario.method = 'POST';
+            formulario.action = 'login.html';
+            for (let [nome, valor] of [['email', email], ['senha', senha]]) {
+                let campo = document.createElement('input');
+                campo.type = 'hidden';
+                campo.name = nome;
+                campo.value = valor;
+                formulario.appendChild(campo);
+            }
+            document.body.appendChild(formulario);
+            formulario.submit();
+        }
         async function cadastrar() {
             let nome = ipt_nome.value.trim();
             let email = ipt_email_cadastro.value.trim();
             let senha = ipt_senha_cadastro.value;
             let confirmar = ipt_confirmar_senha.value;
             if (!nome || !email || !senha || !confirmar) {
-                mensagem_cadastro.innerText = 'Preencha todos os campos.';
+                mensagemCadastro('Preencha todos os campos.', true);
+                return;
+            }
+            if (!ipt_email_cadastro.checkValidity()) {
+                mensagemCadastro('Informe um e-mail válido.', true);
+                return;
+            }
+            if (!atualizarRequisitos()) {
+                mensagemCadastro('A senha precisa atender a todos os requisitos.', true);
                 return;
             }
             if (senha != confirmar) {
-                mensagem_cadastro.innerText = 'As senhas não são iguais.';
+                mensagemCadastro('As senhas não são iguais.', true);
                 return;
             }
-            if (senha.length < 8) {
-                mensagem_cadastro.innerText = 'A senha deve ter pelo menos 8 caracteres.';
-                return;
-            }
+            btn_cadastrar.disabled = true;
             try {
                 let resposta = await fetch('/usuarios/cadastrar', {
                     method: 'POST',
@@ -96,16 +148,19 @@
                     body: JSON.stringify({ nomeServer: nome, emailServer: email, senhaServer: senha })
                 });
                 let dados = await resposta.json();
-                mensagem_cadastro.innerText = dados.mensagem || 'Não foi possível cadastrar.';
-                if (resposta.ok) {
-                    mensagem_cadastro.innerText += ' Redirecionando para o login...';
-                    setTimeout(function () { window.location.href = 'login.html'; }, 1000);
+                if (!resposta.ok) {
+                    mensagemCadastro(dados.mensagem || 'Não foi possível cadastrar.', true);
+                    return;
                 }
+                mensagemCadastro('Cadastro realizado com sucesso!', false);
+                alert('Cadastro realizado com sucesso!');
+                abrirLogin(email, senha);
             } catch (erro) {
-                mensagem_cadastro.innerText = 'Não foi possível conectar ao servidor. Tente novamente.';
+                mensagemCadastro('Não foi possível conectar ao servidor. Tente novamente.', true);
+            } finally {
+                btn_cadastrar.disabled = false;
             }
         }
-
     </script>
 </body>
 

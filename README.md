@@ -49,3 +49,6 @@ HTML, CSS, JavaScript, Node.js, Express, MySQL2, MySQL e Chart.js 4.4.7. O backe
 A VM, o teste de persistência com MySQL, a exportação nativa `.mwb`, a revisão da licença e a publicação final precisam de validação no ambiente do autor. O Sobre mim contém um texto inicial baseado na justificativa do projeto e um avatar com iniciais, sem foto pessoal. O Diário reúne prompts e resumos, não a transcrição integral das conversas.
 
 A publicação em GitHub Pages é adequada apenas à parte estática; a API precisa de um servidor Node.js e o MySQL precisa ficar em rede protegida. Nunca exponha `.env`, o banco ou credenciais.
+
+## Acesso demonstrativo sem MySQL
+No login, utilize o usuário público de demonstração `Verissimo` e a senha `Admin@123`. Essa conta não possui permissões administrativas, não recebe token da API e não consulta dados reais. A dashboard usa uma cópia local do catálogo e guarda apenas o progresso demonstrativo no navegador, sob uma chave independente. O cadastro de contas reais continua exigindo a API e o MySQL. O formulário valida a senha no navegador e no servidor. Depois de cadastrar, o login recebe os campos preenchidos por POST com resposta sem cache; não se grava a senha em armazenamento local nem na URL. Utilize HTTPS ao publicar a aplicação.

@@ -33,23 +33,23 @@
             <div class="acesso-formulario">
                 <p class="legenda">IDENTIFICAÇÃO / 01</p>
                 <h1>Entrar</h1>
-                <p class="acesso-descricao">Digite seu e-mail e sua senha para entrar.</p>
+                <p class="acesso-descricao">Digite seu e-mail e sua senha para entrar. Para testar sem banco, use a conta demonstrativa Verissimo.</p>
 
                 <div class="acesso-campo">
-                    <label for="ipt_email_login">E-mail</label>
-                    <input type="email" id="ipt_email_login" placeholder="Digite seu e-mail">
+                    <label for="ipt_email_login">E-mail ou usuário de demonstração</label>
+                    <input type="text" id="ipt_email_login" name="email" autocomplete="username" placeholder="Digite seu e-mail ou usuário">
                 </div>
 
                 <div class="acesso-campo">
                     <label for="ipt_senha_login">Senha</label>
-                    <input type="password" id="ipt_senha_login" placeholder="Digite sua senha">
+                    <input type="password" id="ipt_senha_login" name="senha" autocomplete="current-password" placeholder="Digite sua senha">
                 </div>
 
                 <button type="button" class="botao acesso-botao" onclick="entrar()">ENTRAR NO ARQUIVO</button>
-                <p id="mensagem_login" class="acesso-mensagem" role="status"></p>
+                <p id="mensagem_login" class="acesso-mensagem" role="alert"></p>
 
                 <p class="acesso-alternativa">Ainda não tem uma conta? <a href="cadastro.html">Crie seu cadastro</a></p>
-                <p class="acesso-aviso">Seu progresso fica vinculado à sua conta.</p>
+                <p class="acesso-aviso">Nas contas reais, o progresso fica vinculado ao cadastro. No modo demonstrativo, fica apenas neste navegador.</p>
             </div>
         </div>
     </section>
@@ -62,12 +62,30 @@
     </footer>
 
     <script>
+        function erroLogin(texto) {
+            mensagem_login.innerText = texto;
+            mensagem_login.classList.add('mensagem-erro');
+            alert(texto);
+        }
+
         async function entrar() {
             let email = ipt_email_login.value.trim();
             let senha = ipt_senha_login.value;
             mensagem_login.innerText = '';
+            mensagem_login.classList.remove('mensagem-erro');
             if (email == '' || senha == '') {
-                mensagem_login.innerText = 'Preencha o e-mail e a senha.';
+                erroLogin('Preencha o e-mail ou usuário e a senha.');
+                return;
+            }
+            // Conta pública de demonstração: não cria token nem acessa dados reais.
+            if (email.toLowerCase() == 'verissimo') {
+                if (senha !== 'Admin@123') {
+                    erroLogin('Usuário ou senha incorretos.');
+                    return;
+                }
+                sessionStorage.removeItem('arquivo_token');
+                sessionStorage.setItem('arquivo_demo', 'sim');
+                window.location.href = 'dashboard.html';
                 return;
             }
             try {
@@ -77,17 +95,20 @@
                     body: JSON.stringify({ emailServer: email, senhaServer: senha })
                 });
                 let dados = await resposta.json();
-                if (!resposta.ok) {
-                    mensagem_login.innerText = dados.mensagem || 'Não foi possível entrar.';
+                if (!resposta.ok || !dados.token) {
+                    erroLogin(dados.mensagem || 'E-mail ou senha incorretos.');
                     return;
                 }
+                sessionStorage.removeItem('arquivo_demo');
                 sessionStorage.setItem('arquivo_token', dados.token);
                 window.location.href = 'dashboard.html';
             } catch (erro) {
-                mensagem_login.innerText = 'Não foi possível conectar ao servidor. Tente novamente.';
+                erroLogin('Não foi possível conectar ao servidor. Tente novamente.');
             }
         }
-
+        ipt_senha_login.addEventListener('keydown', function(evento) {
+            if (evento.key === 'Enter') entrar();
+        });
     </script>
 </body>
 

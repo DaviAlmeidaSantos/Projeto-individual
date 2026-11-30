@@ -154,6 +154,7 @@
         <a href="index.html">VOLTAR AO SITE ↑</a>
     </footer>
 
+    <script src="public/js/catalogo-demo.js"></script>
     <script>
         // Catálogos e registros carregados pela API (Web Data Viz + MySQL).
         let campanhas = [];
@@ -166,6 +167,8 @@
         let ultimoEpisodio = -1;
         let abaAtual = 'visao';
         let token = sessionStorage.getItem('arquivo_token');
+        let modoDemo = !token && sessionStorage.getItem('arquivo_demo') === 'sim';
+        let registrosDemo = { episodios: [], materiais: [] };
         let salvandoDados = false;
         let graficoGeral = null;
         let graficoCampanhas = null;
@@ -173,10 +176,66 @@
 
         function sair() {
             sessionStorage.removeItem('arquivo_token');
+            sessionStorage.removeItem('arquivo_demo');
             window.location.href = 'login.html';
         }
 
+        function recuperarDemo() {
+            try {
+                let dados = JSON.parse(localStorage.getItem('arquivo_demo_progresso') || '{}');
+                if (Array.isArray(dados.episodios)) {
+                    registrosDemo.episodios = dados.episodios.filter(function(ep) {
+                        return ep && catalogoDemo.episodios.some(x => x.id === ep.episodioId) &&
+                            typeof ep.assistido === 'boolean' && typeof ep.favorito === 'boolean' &&
+                            Number.isInteger(ep.nota) && ep.nota >= 0 && ep.nota <= 5 &&
+                            typeof ep.tempo === 'string' && (ep.tempo === '' || tempoValido(ep.tempo));
+                    });
+                }
+                if (Array.isArray(dados.materiais)) {
+                    registrosDemo.materiais = dados.materiais.filter(function(mat) {
+                        return mat && catalogoDemo.materiais.some(x => x.id === mat.materialId) &&
+                            ['disponivel','lendo','lido','desejado'].includes(mat.status) &&
+                            Number.isInteger(mat.pagina) && mat.pagina >= 0 && mat.pagina <= 100000 &&
+                            (mat.posicaoDesejo === null || Number.isInteger(mat.posicaoDesejo));
+                    });
+                }
+            } catch (erro) { registrosDemo = { episodios: [], materiais: [] }; }
+        }
+        function guardarDemo() {
+            try { localStorage.setItem('arquivo_demo_progresso', JSON.stringify(registrosDemo)); }
+            catch (erro) { /* A demonstração continua funcionando nesta sessão. */ }
+        }
+        function consultarDemo(caminho, metodo, dados) {
+            if (caminho === '/usuarios/perfil') return { nome: 'Verissimo' };
+            if (caminho === '/api/catalogo') return catalogoDemo;
+            if (caminho === '/api/meus-dados') return registrosDemo;
+            if (metodo !== 'PUT') throw new Error('Rota de demonstração inválida.');
+            if (caminho.startsWith('/api/episodios/')) {
+                let id = Number(caminho.split('/').pop());
+                registrosDemo.episodios = registrosDemo.episodios.filter(x => x.episodioId !== id);
+                registrosDemo.episodios.unshift({ episodioId: id, assistido: dados.assistido, nota: dados.nota, favorito: dados.favorito, tempo: dados.tempo });
+            } else if (caminho.startsWith('/api/materiais/')) {
+                let id = Number(caminho.split('/').pop());
+                let anterior = registrosDemo.materiais.find(x => x.materialId === id);
+                let posicao = null;
+                if (dados.status === 'desejado') {
+                    posicao = anterior && anterior.status === 'desejado' ? anterior.posicaoDesejo :
+                        Math.max(0, ...registrosDemo.materiais.map(x => x.posicaoDesejo || 0)) + 1;
+                }
+                registrosDemo.materiais = registrosDemo.materiais.filter(x => x.materialId !== id);
+                registrosDemo.materiais.push({ materialId: id, status: dados.status, pagina: dados.pagina, posicaoDesejo: posicao });
+            } else if (caminho === '/api/desejos/ordenar') {
+                for (let i = 0; i < dados.ordem.length; i++) {
+                    let mat = registrosDemo.materiais.find(x => x.materialId === dados.ordem[i] && x.status === 'desejado');
+                    if (mat) mat.posicaoDesejo = i + 1;
+                }
+            } else throw new Error('Rota de demonstração inválida.');
+            guardarDemo();
+            return { mensagem: 'Progresso de demonstração salvo.' };
+        }
+
         async function consultarApi(caminho, metodo, dados) {
+            if (modoDemo) return consultarDemo(caminho, metodo, dados);
             let opcoes = {
                 method: metodo || 'GET',
                 headers: { 'Authorization': 'Bearer ' + token }
@@ -245,11 +304,12 @@
         }
 
         async function iniciarDashboard() {
-            if (!token) {
+            if (!token && !modoDemo) {
                 window.location.href = 'login.html';
                 return;
             }
             try {
+                if (modoDemo) recuperarDemo();
                 let perfil = await consultarApi('/usuarios/perfil');
                 document.getElementById('nome_usuario').innerText = perfil.nome;
                 let catalogo = await consultarApi('/api/catalogo');
@@ -309,7 +369,7 @@
                 for (let i = 0; i < desejos.length; i++) listaDesejos.push(desejos[i].indice);
 
                 dadosCarregados = true;
-                document.querySelector('.aviso-demonstracao').innerText = 'SEU PROGRESSO — Os dados da sua conta foram carregados.';
+                document.querySelector('.aviso-demonstracao').innerText = modoDemo ? 'MODO DEMONSTRAÇÃO — Verissimo. Progresso salvo somente neste navegador.' : 'SEU PROGRESSO — Os dados da sua conta foram carregados.';
                 let telaInicial = window.location.hash.replace('#', '');
                 if (telaInicial != 'campanhas' && telaInicial != 'biblioteca' && telaInicial != 'detalhes') telaInicial = 'visao';
                 mostrarTela(telaInicial);
