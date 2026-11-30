@@ -51,3 +51,6 @@ Revisar licença, selo e direito de uso dos materiais visuais antigos do site an
 - Capas alternativas locais em SVG representam livros, produtos e jogo caso as imagens externas falhem. As demais alternativas reutilizam capas já presentes no projeto. As imagens oficiais pertencem aos respectivos titulares.
 
 - Fotografias do acervo pessoal fornecidas pelo autor: `site/public/assets/conheca/acervo-livros.jpg` (Sobrevivendo ao Horror, O Jogo do Anfitrião e Espreitador e outras histórias) e `site/public/assets/conheca/acervo-produtos.jpg` (moletom). Fotos tiradas pelo autor, convertidas para JPEG e redimensionadas para uso no site, sem metadados originais. As imagens de divulgação anteriores foram mantidas.
+
+## Atualização das imagens em Conheça mais
+- Os cards de livros e loja utilizam somente as fotografias já incluídas em `site/public/assets/conheca/acervo-livros.jpg` e `acervo-produtos.jpg`. As fotografias foram fornecidas pelo autor do projeto; a imagem do moletom usa um recorte CSS para ocultar o fundo da fotografia original, sem transferir o arquivo editado. As legendas de autoria pessoal foram retiradas da página, mantendo os créditos gerais e o aviso de licença.
