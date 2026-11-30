@@ -12,6 +12,17 @@ function atualizarAcessoHeader() {
 
     botao.textContent = logado ? 'DASHBOARD' : 'ENTRAR';
     botao.href = logado ? 'dashboard.html' : 'login.html';
+    if (typeof document.querySelector === 'function') {
+        const menu = document.querySelector('.header .menu');
+        let personalizar = document.getElementById('link_personalizar');
+        if (logado && menu && !personalizar) {
+            personalizar = document.createElement('a');
+            personalizar.id = 'link_personalizar';
+            personalizar.href = 'dashboard.html#personalizar';
+            personalizar.textContent = 'PERSONALIZAR';
+            menu.appendChild(personalizar);
+        } else if (!logado && personalizar) personalizar.remove();
+    }
 }
 
 atualizarAcessoHeader();

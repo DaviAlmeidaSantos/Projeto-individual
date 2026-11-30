@@ -6,6 +6,9 @@
     <title>Dashboard | Arquivo Paranormal</title>
     <link rel="stylesheet" href="./public/css/dashboard.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="public/css/temas.css">
+    <script src="public/js/temas-catalogo.js"></script>
+    <script src="public/js/temas.js"></script>
 </head>
 <body>
 
@@ -21,6 +24,7 @@
             <button id="nav_biblioteca" onclick="mostrarTela('biblioteca')">BIBLIOTECA</button>
             <button id="nav_produtos" onclick="mostrarTela('produtos')">PRODUTOS</button>
             <button id="nav_desejos" onclick="mostrarTela('desejos')">DESEJOS</button>
+            <button id="nav_personalizar" onclick="mostrarTela('personalizar')">PERSONALIZAR</button>
             <button id="nav_detalhes" onclick="mostrarTela('detalhes')">VER EPISÓDIOS</button>
         </nav>
 
@@ -140,6 +144,11 @@
             <h2 class="titulo-secao">PRODUTOS</h2><div class="grade-livros" id="desejos_produtos"></div>
             <p class="mensagem" id="msg_desejos_gerais" role="status"></p>
         </section>
+        <section class="tela" id="tela_personalizar" hidden>
+            <p class="etiqueta">PREFERÊNCIAS / APARÊNCIA</p><h1>PERSONALIZAR O SITE</h1>
+            <p class="subtitulo">Escolha uma paleta inspirada nas campanhas. A Vigília é a aparência original.</p>
+            <div id="grade_temas" class="temas-grade"></div><p id="msg_temas" role="status" class="mensagem"></p>
+        </section>
         <!-- TELA 4: VER EPISÓDIOS -->
         <section class="tela" id="tela_detalhes" hidden>
             <p class="etiqueta">EPISÓDIOS / REGISTRO INDIVIDUAL</p>
@@ -198,6 +207,7 @@
         function sair() {
             sessionStorage.removeItem('arquivo_token');
             sessionStorage.removeItem('arquivo_demo');
+            sessionStorage.removeItem('arquivo_tema_sessao');
             window.location.href = 'login.html';
         }
 
@@ -394,7 +404,7 @@
                 dadosCarregados = true;
                 document.querySelector('.aviso-demonstracao').innerText = modoDemo ? 'MODO DEMONSTRAÇÃO — Verissimo. Progresso salvo somente neste navegador.' : 'SEU PROGRESSO — Os dados da sua conta foram carregados.';
                 let telaInicial = window.location.hash.replace('#', '');
-                if (telaInicial != 'campanhas' && telaInicial != 'biblioteca' && telaInicial != 'detalhes' && telaInicial != 'produtos' && telaInicial != 'desejos') telaInicial = 'visao';
+                if (telaInicial != 'campanhas' && telaInicial != 'biblioteca' && telaInicial != 'detalhes' && telaInicial != 'produtos' && telaInicial != 'desejos' && telaInicial != 'personalizar') telaInicial = 'visao';
                 mostrarTela(telaInicial);
             } catch (erro) {
                 document.querySelector('.aviso-demonstracao').innerText = 'Erro ao carregar seus dados: ' + erro.message + ' Confira se o MySQL e o servidor Node.js estão ativos.';
@@ -448,7 +458,7 @@
         }
 
         function mostrarTela(tela) {
-            let nomes = ['visao', 'campanhas', 'biblioteca', 'detalhes', 'produtos', 'desejos'];
+            let nomes = ['visao', 'campanhas', 'biblioteca', 'detalhes', 'produtos', 'desejos', 'personalizar'];
             for (let i = 0; i < nomes.length; i++) {
                 document.getElementById('tela_' + nomes[i]).hidden = nomes[i] != tela;
                 document.getElementById('nav_' + nomes[i]).className = nomes[i] == tela ? 'ativo' : '';
@@ -460,6 +470,7 @@
             if (tela == 'detalhes') renderizarDetalhes();
             if (tela == 'produtos') renderizarProdutos();
             if (tela == 'desejos') renderizarDesejosGerais();
+            if (tela == 'personalizar' && dadosCarregados) renderizarTemas();
             window.scrollTo(0, 0);
         }
 

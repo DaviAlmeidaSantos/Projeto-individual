@@ -89,6 +89,25 @@ function produtosDesejados(){
 function renderizarDesejosGerais(){
     const livros=listaDesejos.map(i=>({item:materiais[i],indice:i}));
     const produtos=produtosDesejados();
-    document.getElementById('desejos_livros').innerHTML=livros.map(({item,indice},pos)=>cardMaterial(indice,pos)).join('')||'<p class="vazio">Nenhuma leitura desejada.</p>';
+    document.getElementById('desejos_livros').innerHTML=livros.map(({item,indice},pos)=>'<article class="cartao cartao-livro"><div class="linha-livro">'+capaAcervo('livro',item.id)+'<div><h3>'+escaparAcervo(item.nome)+'</h3><p class="rotulo">'+(pos+1)+'º NA LISTA DE LEITURAS</p></div></div><div class="acoes-livro"><button onclick="moverDesejo('+pos+',-1)" '+(pos===0?'disabled':'')+'>↑ PRIORIDADE</button><button onclick="moverDesejo('+pos+',1)" '+(pos===livros.length-1?'disabled':'')+'>↓ PRIORIDADE</button><button onclick="alterarStatusMaterial('+indice+',\'lendo\')">COMEÇAR LEITURA</button><button onclick="alterarStatusMaterial('+indice+',\'disponivel\')">REMOVER</button></div></article>').join('')||'<p class="vazio">Nenhuma leitura desejada.</p>';
     document.getElementById('desejos_produtos').innerHTML=produtos.map(p=>'<article class="cartao cartao-livro"><div class="linha-livro">'+capaAcervo('produto',p.id)+'<div><h3>'+escaparAcervo(p.nome)+'</h3><p class="rotulo">QUERO COMPRAR</p></div></div><div class="acoes-livro"><button onclick="alterarProduto('+p.id+',\'comprado\')">JÁ COMPREI</button><button onclick="alterarProduto('+p.id+',\'disponivel\')">REMOVER</button></div></article>').join('')||'<p class="vazio">Nenhum produto desejado. Adicione na aba Produtos.</p>';
+}
+
+async function renderizarTemas(){
+    await window.temaPronto;
+    const grade=document.getElementById('grade_temas');
+    grade.innerHTML='';
+    for(const t of temasArquivo){
+        const botao=document.createElement('button');
+        botao.className='tema-opcao';botao.type='button';botao.setAttribute('aria-pressed',String(document.documentElement.dataset.tema===t.id));
+        const amostra=document.createElement('span');amostra.className='tema-amostra';
+        for(const cor of [t.bg,t.accent,'#e5efee']){const faixa=document.createElement('span');faixa.style.backgroundColor=cor;amostra.appendChild(faixa);}
+        const titulo=document.createElement('strong');titulo.textContent=t.nome;
+        const nota=document.createElement('small');nota.textContent=t.id==='vigilia'?'Tema original do site':'Paleta inspirada na campanha';
+        botao.append(amostra,titulo,nota);
+        botao.onclick=async()=>{const msg=document.getElementById('msg_temas');if(salvandoDados)return;salvandoDados=true;
+            try{await window.salvarTemaArquivo(t.id);msg.textContent='Tema salvo: '+t.nome;await renderizarTemas();}catch(e){msg.textContent=e.message;}finally{salvandoDados=false;}
+        };
+        grade.appendChild(botao);
+    }
 }
