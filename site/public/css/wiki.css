@@ -48,3 +48,13 @@
 .personagem-fonte{display:inline-block;margin-top:10px;font-size:11px;color:#9bd2cb;text-decoration:underline}
 @media(max-width:850px){.temporada-personagens .protagonistas-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.temporada-episodios .wiki-episodios,.temporada-personagens .protagonistas-lista{grid-template-columns:1fr}.temporada-conteudo{padding:16px}.personagem-retrato{aspect-ratio:4/3}}
+
+/* Retratos do RPG: sem cortes e sem reutilizar versões de outras campanhas. */
+.personagem-retrato img{object-fit:contain;object-position:center}
+.personagem-info p{line-height:1.65;font-size:14px}
+.personagem-sem-foto{padding:18px;text-align:center;max-width:90%}
+.temporada-personagens .joui-destaque{margin:18px 0 24px}
+
+/* Mostra somente o lado ilustrado das peças duplas de divulgação. */
+.personagem-retrato.personagem-divulgacao{aspect-ratio:390/422}
+.personagem-retrato.personagem-divulgacao img{width:192.3077%;height:100%;max-width:none;left:-92.3077%;object-fit:fill}
