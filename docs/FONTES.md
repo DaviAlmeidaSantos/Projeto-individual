@@ -54,3 +54,5 @@ Revisar licença, selo e direito de uso dos materiais visuais antigos do site an
 
 ## Atualização das imagens em Conheça mais
 - Os cards de livros e loja utilizam somente as fotografias já incluídas em `site/public/assets/conheca/acervo-livros.jpg` e `acervo-produtos.jpg`. As fotografias foram fornecidas pelo autor do projeto; a imagem do moletom usa um recorte CSS para ocultar o fundo da fotografia original, sem transferir o arquivo editado. As legendas de autoria pessoal foram retiradas da página, mantendo os créditos gerais e o aviso de licença.
+
+- Conheça mais — Wiki da comunidade: logotipo da Ordem Paranormal Wiki fornecido pelo autor do projeto, otimizado em PNG com transparência. Fonte de referência: https://ordemparanormal.fandom.com/wiki/Ordem_Paranormal_Wiki .
