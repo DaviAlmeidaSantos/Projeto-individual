@@ -13,4 +13,7 @@ router.put('/materiais/:id', controller.salvarMaterial);
 router.put('/desejos/ordenar', controller.ordenarDesejos);
 router.get('/acervo', controller.carregarAcervo);
 router.put('/acervo/:categoria/:id', controller.salvarAcervo);
+var preferencias = require('../controllers/preferenciasController');
+router.get('/preferencias/tema', preferencias.consultar);
+router.put('/preferencias/tema', preferencias.salvar);
 module.exports = router;

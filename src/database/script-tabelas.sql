@@ -270,3 +270,9 @@ UPDATE episodio SET imagem='https://i.ytimg.com/vi/K_c2VdmPuLg/hqdefault.jpg' WH
 UPDATE episodio SET imagem='https://i.ytimg.com/vi/-7prXUHT8OM/hqdefault.jpg' WHERE id=79;
 UPDATE episodio SET imagem='https://i.ytimg.com/vi/p5alZam12ss/hqdefault.jpg' WHERE id=80;
 UPDATE episodio SET imagem='https://i.ytimg.com/vi/g53ZfYHUQOw/hqdefault.jpg' WHERE id=81;
+
+CREATE TABLE IF NOT EXISTS usuario_preferencia (
+ fk_usuario INT PRIMARY KEY,
+ tema VARCHAR(30) NOT NULL DEFAULT 'vigilia',
+ CONSTRAINT fk_preferencia_usuario FOREIGN KEY (fk_usuario) REFERENCES usuario(id) ON DELETE CASCADE
+);

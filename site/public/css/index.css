@@ -11,8 +11,8 @@ html {
 }
 
 body {
-    background-color: #0c191c;
-    color: #e5efee;
+    background-color: var(--op-0c191c, #0c191c);
+    color: var(--op-e5efee, #e5efee);
     font-family: 'DM Sans', Arial, sans-serif;
 }
 
@@ -47,7 +47,7 @@ p {
 }
 
 .legenda {
-    color: #9bd2cb;
+    color: var(--op-9bd2cb, #9bd2cb);
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 1px;
@@ -55,7 +55,7 @@ p {
 }
 
 .inicio {
-    background-image: linear-gradient(to right, rgba(4, 15, 17, 0.85), rgba(4, 15, 17, 0.15)), url('../assets/vigilia-bg.png');
+    background-image: linear-gradient(to right, var(--op-040f11-a850, rgba(4, 15, 17, 0.85)), var(--op-040f11-a150, rgba(4, 15, 17, 0.15))), url('../assets/vigilia-bg.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -68,7 +68,7 @@ p {
     position: sticky;
     top: 0;
     z-index: 10;
-    background-color: rgba(5, 17, 19, 0.9);
+    background-color: var(--op-051113-a900, rgba(5, 17, 19, 0.9));
     min-height: 75px;
     padding: 20px 5%;
     display: flex;
@@ -85,7 +85,7 @@ p {
 }
 
 .logo span {
-    color: #9bd2cb;
+    color: var(--op-9bd2cb, #9bd2cb);
 }
 
 .menu {
@@ -104,8 +104,8 @@ p {
 }
 
 .botao-login {
-    background-color: #9bd2cb;
-    color: #071315;
+    background-color: var(--op-9bd2cb, #9bd2cb);
+    color: var(--op-071315, #071315);
     padding: 11px 21px;
     font-size: 12px;
     font-weight: bold;
@@ -113,7 +113,7 @@ p {
 }
 
 .botao-login:hover {
-    background-color: #c6ebe6;
+    background-color: var(--op-c6ebe6, #c6ebe6);
 }
 
 .inicio-texto {
@@ -138,15 +138,15 @@ p {
 .botao {
     display: inline-block;
     margin-top: 24px;
-    background-color: #9bd2cb;
-    color: #071315;
+    background-color: var(--op-9bd2cb, #9bd2cb);
+    color: var(--op-071315, #071315);
     padding: 14px 22px;
     font-size: 12px;
     font-weight: bold;
 }
 
 .botao:hover {
-    background-color: #c6ebe6;
+    background-color: var(--op-c6ebe6, #c6ebe6);
 }
 
 .universo, .conheca, .temporadas, .links, .progresso {
@@ -154,7 +154,7 @@ p {
 }
 
 .universo {
-    background-color: #0c191c;
+    background-color: var(--op-0c191c, #0c191c);
 }
 
 .posicao-universo {
@@ -172,7 +172,7 @@ p {
 }
 
 .texto-universo b, .link {
-    color: #a4dbd5;
+    color: var(--op-a4dbd5, #a4dbd5);
 }
 
 .link {
@@ -184,13 +184,13 @@ p {
 
 .conceitos {
     width: 40%;
-    background-color: #17373b;
+    background-color: var(--op-17373b, #17373b);
     padding: 12px 25px;
 }
 
 .conceitos div {
     padding: 15px 0;
-    border-bottom: 1px solid #3d6769;
+    border-bottom: 1px solid var(--op-3d6769, #3d6769);
 }
 
 .conceitos p {
@@ -198,7 +198,7 @@ p {
 }
 
 .conheca {
-    background-color: #13292d;
+    background-color: var(--op-13292d, #13292d);
 }
 
 .posicao-cartoes {
@@ -210,9 +210,9 @@ p {
 .cartao, .cartao-link {
     width: 33.33%;
     min-height: 245px;
-    background-color: #1c3b3f;
+    background-color: var(--op-1c3b3f, #1c3b3f);
     padding: 25px;
-    border: 1px solid #467579;
+    border: 1px solid var(--op-467579, #467579);
 }
 
 .cartao p, .cartao-link p {
@@ -224,7 +224,7 @@ p {
 }
 
 .cartao:hover, .cartao-link:hover {
-    background-color: #295056;
+    background-color: var(--op-295056, #295056);
 }
 
 .posicao-temporadas {
@@ -235,8 +235,8 @@ p {
 
 .cartao-temporada {
     width: 25%;
-    background-color: #132b2f;
-    border: 1px solid #3b6366;
+    background-color: var(--op-132b2f, #132b2f);
+    border: 1px solid var(--op-3b6366, #3b6366);
     padding: 16px;
 }
 
@@ -244,7 +244,7 @@ p {
     width: 100%;
     height: 105px;
     object-fit: contain;
-    background-color: #09191c;
+    background-color: var(--op-09191c, #09191c);
     padding: 9px;
     margin-bottom: 15px;
 }
@@ -258,22 +258,22 @@ p {
     display: block;
     margin-top: 12px;
     padding-top: 12px;
-    border-top: 1px solid #34595b;
-    color: #a5d9d3;
+    border-top: 1px solid var(--op-34595b, #34595b);
+    color: var(--op-a5d9d3, #a5d9d3);
     font-size: 12px;
 }
 
 .links {
-    background-color: #17373b;
+    background-color: var(--op-17373b, #17373b);
 }
 
 .cartao-link {
-    background-color: #0e2529;
+    background-color: var(--op-0e2529, #0e2529);
 }
 
 .progresso {
     padding: 55px 0;
-    background-color: #091619;
+    background-color: var(--op-091619, #091619);
 }
 
 .progresso h1 {
@@ -296,7 +296,7 @@ p {
     align-items: center;
     gap: 15px;
     padding: 12px 0;
-    border-bottom: 1px solid #355357;
+    border-bottom: 1px solid var(--op-355357, #355357);
 }
 
 .botoes-contador {
@@ -304,9 +304,9 @@ p {
 }
 
 .botoes-contador button {
-    background-color: #285057;
+    background-color: var(--op-285057, #285057);
     color: white;
-    border: 1px solid #648a8c;
+    border: 1px solid var(--op-648a8c, #648a8c);
     width: 32px;
     height: 32px;
     margin: 0 7px;
@@ -316,7 +316,7 @@ p {
 
 .resumo {
     width: 35%;
-    background-color: #153034;
+    background-color: var(--op-153034, #153034);
     padding: 22px;
 }
 
@@ -326,26 +326,26 @@ p {
 
 .resumo h3 {
     font-size: 28px;
-    color: #a4dbd5;
+    color: var(--op-a4dbd5, #a4dbd5);
     margin-bottom: 12px;
 }
 
 .aviso {
     font-size: 12px;
-    color: #a9c1be;
+    color: var(--op-a9c1be, #a9c1be);
     margin-top: 14px;
 }
 
 .aviso a {
-    color: #a4dbd5;
+    color: var(--op-a4dbd5, #a4dbd5);
     text-decoration: underline;
 }
 
 footer {
-    background-color: #061113;
+    background-color: var(--op-061113, #061113);
     padding: 45px 0 20px;
     font-size: 12px;
-    color: #b1c7c5;
+    color: var(--op-b1c7c5, #b1c7c5);
 }
 
 .posicao-footer {
@@ -361,11 +361,11 @@ footer {
 
 .coluna-footer h2 {
     font-size: 24px;
-    color: #e5efee;
+    color: var(--op-e5efee, #e5efee);
 }
 
 .coluna-footer h2 span {
-    color: #9bd2cb;
+    color: var(--op-9bd2cb, #9bd2cb);
 }
 
 .coluna-footer a {
@@ -374,11 +374,11 @@ footer {
 }
 
 .coluna-footer a:hover, .footer-final a:hover {
-    color: #a4dbd5;
+    color: var(--op-a4dbd5, #a4dbd5);
 }
 
 .footer-final {
-    border-top: 1px solid #315257;
+    border-top: 1px solid var(--op-315257, #315257);
     padding-top: 20px;
     display: flex;
     justify-content: space-between;
@@ -392,7 +392,7 @@ footer {
 .pagina-em-construcao {
     min-height: 70vh;
     padding: 110px 5%;
-    background-color: #0c191c;
+    background-color: var(--op-0c191c, #0c191c);
 }
 
 .pagina-em-construcao p {
@@ -463,13 +463,13 @@ footer {
 }
 
 .texto-criador b {
-    color: #b4e0da;
+    color: var(--op-b4e0da, #b4e0da);
 }
 
 .destaque-criador {
     width: 40%;
-    background-color: #0e2529;
-    border: 1px solid #467579;
+    background-color: var(--op-0e2529, #0e2529);
+    border: 1px solid var(--op-467579, #467579);
     padding: 25px;
 }
 
@@ -488,8 +488,8 @@ footer {
 }
 
 .bloco-diario {
-    background-color: #143034;
-    border: 1px solid #3b6366;
+    background-color: var(--op-143034, #143034);
+    border: 1px solid var(--op-3b6366, #3b6366);
     padding: 25px;
     margin: 25px 0;
 }
@@ -522,13 +522,13 @@ footer {
 .pagina-acesso {
     min-height: 670px;
     display: flex;
-    background-color: #0c191c;
+    background-color: var(--op-0c191c, #0c191c);
 }
 
 .acesso-imagem {
     width: 50%;
     padding: 85px 7%;
-    background-image: linear-gradient(to right, rgba(4, 15, 17, 0.86), rgba(4, 15, 17, 0.44)), url('../assets/vigilia-bg.png');
+    background-image: linear-gradient(to right, var(--op-040f11-a860, rgba(4, 15, 17, 0.86)), var(--op-040f11-a440, rgba(4, 15, 17, 0.44))), url('../assets/vigilia-bg.png');
     background-position: center;
     background-size: cover;
 }
@@ -540,13 +540,13 @@ footer {
 }
 
 .acesso-imagem > p:not(.legenda) {
-    color: #d0dedc;
+    color: var(--op-d0dedc, #d0dedc);
     max-width: 400px;
 }
 
 .acesso-imagem .acesso-frase {
-    color: #a7dcd5;
-    border-left: 2px solid #9bd2cb;
+    color: var(--op-a7dcd5, #a7dcd5);
+    border-left: 2px solid var(--op-9bd2cb, #9bd2cb);
     padding-left: 15px;
     margin-top: 55px;
 }
@@ -570,7 +570,7 @@ footer {
 }
 
 .acesso-descricao {
-    color: #aabfbd;
+    color: var(--op-aabfbd, #aabfbd);
     margin-bottom: 28px;
     font-size: 14px;
 }
@@ -583,27 +583,27 @@ footer {
     display: block;
     font-size: 13px;
     font-weight: bold;
-    color: #dbe9e7;
+    color: var(--op-dbe9e7, #dbe9e7);
     margin-bottom: 9px;
 }
 
 .acesso-campo input {
     width: 100%;
     padding: 14px;
-    background-color: #153034;
-    border: 1px solid #477579;
-    color: #e5efee;
+    background-color: var(--op-153034, #153034);
+    border: 1px solid var(--op-477579, #477579);
+    color: var(--op-e5efee, #e5efee);
     font-family: 'DM Sans', Arial, sans-serif;
     font-size: 14px;
 }
 
 .acesso-campo input:focus {
-    outline: 1px solid #9bd2cb;
-    border-color: #9bd2cb;
+    outline: 1px solid var(--op-9bd2cb, #9bd2cb);
+    border-color: var(--op-9bd2cb, #9bd2cb);
 }
 
 .acesso-campo input::placeholder {
-    color: #9bb3b1;
+    color: var(--op-9bb3b1, #9bb3b1);
 }
 
 .acesso-botao {
@@ -615,7 +615,7 @@ footer {
 }
 
 .acesso-mensagem {
-    color: #b9e1dd;
+    color: var(--op-b9e1dd, #b9e1dd);
     margin-top: 15px;
     font-size: 13px;
 }
@@ -623,11 +623,11 @@ footer {
 .acesso-alternativa {
     margin-top: 25px;
     font-size: 13px;
-    color: #c2d2d0;
+    color: var(--op-c2d2d0, #c2d2d0);
 }
 
 .acesso-alternativa a {
-    color: #a4dbd5;
+    color: var(--op-a4dbd5, #a4dbd5);
     font-weight: bold;
     text-decoration: underline;
 }
@@ -635,10 +635,10 @@ footer {
 .acesso-aviso {
     margin-top: 20px;
     padding: 12px;
-    background-color: #142c30;
-    border-left: 2px solid #82b9b3;
+    background-color: var(--op-142c30, #142c30);
+    border-left: 2px solid var(--op-82b9b3, #82b9b3);
     font-size: 12px;
-    color: #b8d3d0;
+    color: var(--op-b8d3d0, #b8d3d0);
 }
 
 .rodape-acesso {
@@ -649,7 +649,7 @@ footer {
 }
 
 .rodape-acesso a {
-    color: #9bd2cb;
+    color: var(--op-9bd2cb, #9bd2cb);
     font-size: 12px;
     font-weight: bold;
 }
@@ -677,7 +677,7 @@ footer {
 
 
 /* Ajustes desta revisão: capas das temporadas mais próximas das artes enviadas. */
-.cartao-temporada img { width: 100%; height: 120px; object-fit: cover; display: block; border: 1px solid rgba(155, 210, 203, 0.18); background: #102024; }
+.cartao-temporada img { width: 100%; height: 120px; object-fit: cover; display: block; border: 1px solid var(--op-9bd2cb-a180, rgba(155, 210, 203, 0.18)); background: var(--op-102024, #102024); }
 
 /* Cabeçalho acima da capa da Vigília. */
 .pagina-home .inicio{min-height:calc(100vh - 75px);min-height:calc(100svh - 75px)}
@@ -691,4 +691,4 @@ footer {
 .acesso-botao:disabled{opacity:.55;cursor:wait}
 
 /* Imagens dos conceitos de universo na página inicial. */
-.conceitos .conceito-imagem { display:block; width:100%; height:145px; object-fit:contain; object-position:center; background:#091719; border-radius:6px; margin-bottom:12px; }
+.conceitos .conceito-imagem { display:block; width:100%; height:145px; object-fit:contain; object-position:center; background:var(--op-091719, #091719); border-radius:6px; margin-bottom:12px; }

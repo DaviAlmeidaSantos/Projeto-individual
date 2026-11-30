@@ -1,13 +1,13 @@
- .wiki{padding:70px 0 90px}.wiki-intro{max-width:850px;margin-bottom:35px;color:#b9cecc}.wiki-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:30px}.wiki-card{border:1px solid #365254;background:#132629;border-radius:10px;overflow:hidden}.wiki-capa{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.wiki-card-body,.wiki-text{padding:24px}.wiki-card h2{margin:0 0 12px}.wiki-card p{color:#c7d7d6}.wiki-contagem{margin:12px 0;font-weight:bold;color:#9bd2cb!important}.wiki-card details{margin-top:15px;border-top:1px solid #365254;padding-top:14px}.wiki-card summary{cursor:pointer;color:#9bd2cb;font-weight:bold}.wiki-episodios{list-style:none;margin:12px 0 0}.wiki-episodios li{padding:10px 0;border-top:1px solid #365254}.wiki-episodios a{font-weight:bold}.wiki-episodios p{font-size:14px}.wiki-link,.wiki-fonte a{color:#9bd2cb;text-decoration:underline;text-underline-offset:4px}.wiki-link{display:inline-block;margin-top:15px;font-size:13px;font-weight:bold}.wiki-fonte{margin:24px 0;color:#a8bfbd;font-size:13px}.wiki-titulo{margin-top:32px}.diario-registro{margin-bottom:18px}.diario-registro p{margin:10px 0}.elementos{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}@media(max-width:720px){.wiki-grid{grid-template-columns:1fr}.wiki{padding:40px 0}.wiki-card-body,.wiki-text{padding:18px}}
+ .wiki{padding:70px 0 90px}.wiki-intro{max-width:850px;margin-bottom:35px;color:var(--op-b9cecc, #b9cecc)}.wiki-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:30px}.wiki-card{border:1px solid var(--op-365254, #365254);background:var(--op-132629, #132629);border-radius:10px;overflow:hidden}.wiki-capa{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.wiki-card-body,.wiki-text{padding:24px}.wiki-card h2{margin:0 0 12px}.wiki-card p{color:var(--op-c7d7d6, #c7d7d6)}.wiki-contagem{margin:12px 0;font-weight:bold;color:var(--op-9bd2cb, #9bd2cb)!important}.wiki-card details{margin-top:15px;border-top:1px solid var(--op-365254, #365254);padding-top:14px}.wiki-card summary{cursor:pointer;color:var(--op-9bd2cb, #9bd2cb);font-weight:bold}.wiki-episodios{list-style:none;margin:12px 0 0}.wiki-episodios li{padding:10px 0;border-top:1px solid var(--op-365254, #365254)}.wiki-episodios a{font-weight:bold}.wiki-episodios p{font-size:14px}.wiki-link,.wiki-fonte a{color:var(--op-9bd2cb, #9bd2cb);text-decoration:underline;text-underline-offset:4px}.wiki-link{display:inline-block;margin-top:15px;font-size:13px;font-weight:bold}.wiki-fonte{margin:24px 0;color:var(--op-a8bfbd, #a8bfbd);font-size:13px}.wiki-titulo{margin-top:32px}.diario-registro{margin-bottom:18px}.diario-registro p{margin:10px 0}.elementos{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}@media(max-width:720px){.wiki-grid{grid-template-columns:1fr}.wiki{padding:40px 0}.wiki-card-body,.wiki-text{padding:18px}}
 
 /* Protagonistas das campanhas */
 .protagonistas-lista{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
-.protagonistas-lista li{background:#102124;border-left:2px solid #547f7b;padding:12px 14px}
-.protagonistas-lista strong{display:block;color:#dbe9e7;font-size:15px;margin-bottom:4px}
+.protagonistas-lista li{background:var(--op-102124, #102124);border-left:2px solid var(--op-547f7b, #547f7b);padding:12px 14px}
+.protagonistas-lista strong{display:block;color:var(--op-dbe9e7, #dbe9e7);font-size:15px;margin-bottom:4px}
 .protagonistas-lista p{font-size:14px;line-height:1.5;margin:0}
-.protagonistas-grupo{font-size:17px;color:#9bd2cb;margin-top:18px}
+.protagonistas-grupo{font-size:17px;color:var(--op-9bd2cb, #9bd2cb);margin-top:18px}
 .protagonistas-fonte{font-size:12px;margin-top:10px}
-.protagonistas-fonte a{color:#9bd2cb;text-decoration:underline}
+.protagonistas-fonte a{color:var(--op-9bd2cb, #9bd2cb);text-decoration:underline}
 
 /* Campanhas expansíveis: a área aberta ocupa toda a largura. */
 .temporadas-grade{align-items:start}
@@ -15,29 +15,29 @@
 .temporada-card .temporada-expansivel{margin:0;padding:0;border:0}
 .temporada-resumo{display:block;list-style:none;cursor:pointer;color:inherit!important}
 .temporada-resumo::-webkit-details-marker{display:none}
-.temporada-resumo:focus-visible{outline:3px solid #9bd2cb;outline-offset:-4px}
+.temporada-resumo:focus-visible{outline:3px solid var(--op-9bd2cb, #9bd2cb);outline-offset:-4px}
 .temporada-resumo .wiki-capa{aspect-ratio:16/9;object-fit:cover}
-.temporada-expansivel[open] .temporada-resumo .wiki-capa{max-height:360px;object-fit:contain;background:#091719}
-.temporada-acao{display:block;color:#9bd2cb;font-size:14px;padding-top:12px;border-top:1px solid #365254}
+.temporada-expansivel[open] .temporada-resumo .wiki-capa{max-height:360px;object-fit:contain;background:var(--op-091719, #091719)}
+.temporada-acao{display:block;color:var(--op-9bd2cb, #9bd2cb);font-size:14px;padding-top:12px;border-top:1px solid var(--op-365254, #365254)}
 .quando-aberta{display:none}
 .temporada-expansivel[open] .quando-fechada{display:none}
 .temporada-expansivel[open] .quando-aberta{display:inline}
-.temporada-conteudo{padding:24px;border-top:1px solid #365254}
-.temporada-conteudo h3{font-size:26px;color:#9bd2cb}
+.temporada-conteudo{padding:24px;border-top:1px solid var(--op-365254, #365254)}
+.temporada-conteudo h3{font-size:26px;color:var(--op-9bd2cb, #9bd2cb)}
 .temporada-conteudo .protagonistas-grupo{font-size:20px;margin-top:24px}
 .temporada-nota{font-size:13px;margin:8px 0 18px}
 .temporada-episodios .wiki-episodios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.temporada-episodios .wiki-episodios li{padding:15px;background:#102124;border:1px solid #365254;border-radius:6px}
+.temporada-episodios .wiki-episodios li{padding:15px;background:var(--op-102124, #102124);border:1px solid var(--op-365254, #365254);border-radius:6px}
 .temporada-episodios .wiki-episodios p{margin-top:6px;line-height:1.65}
 .temporada-personagens{margin-top:32px}
 .temporada-personagens .protagonistas-lista{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.temporada-personagens .personagem-card{border:1px solid #365254;border-radius:8px;padding:0;overflow:hidden}
-.personagem-retrato{position:relative;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:#091719;color:#829d9a;overflow:hidden;font-size:12px}
+.temporada-personagens .personagem-card{border:1px solid var(--op-365254, #365254);border-radius:8px;padding:0;overflow:hidden}
+.personagem-retrato{position:relative;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:var(--op-091719, #091719);color:var(--op-829d9a, #829d9a);overflow:hidden;font-size:12px}
 .personagem-retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .personagem-retrato.com-foto .personagem-sem-foto{display:none}
 .personagem-divulgacao img{width:200%;max-width:none;object-fit:cover;left:-100%;object-position:right center}
 .personagem-info{padding:14px}
-.personagem-fonte{display:inline-block;margin-top:10px;font-size:11px;color:#9bd2cb;text-decoration:underline}
+.personagem-fonte{display:inline-block;margin-top:10px;font-size:11px;color:var(--op-9bd2cb, #9bd2cb);text-decoration:underline}
 @media(max-width:850px){.temporada-personagens .protagonistas-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.temporada-episodios .wiki-episodios,.temporada-personagens .protagonistas-lista{grid-template-columns:1fr}.temporada-conteudo{padding:16px}.personagem-retrato{aspect-ratio:4/3}}
 
@@ -53,31 +53,31 @@
 
 /* Conheça mais: capas para os links externos, sem alterar as outras páginas. */
 .conheca-grade .conheca-card{display:flex;flex-direction:column}
-.conheca-imagem{display:block;aspect-ratio:16/9;overflow:hidden;background:#091719;border-bottom:1px solid #365254}
+.conheca-imagem{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--op-091719, #091719);border-bottom:1px solid var(--op-365254, #365254)}
 .conheca-imagem img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .25s ease}
 .conheca-imagem:hover img{transform:scale(1.035)}
 .conheca-imagem.conheca-simbolo img,.conheca-imagem.conheca-produto img{object-fit:contain}
 .conheca-imagem.conheca-personagem img{object-fit:cover;object-position:center 25%}
 .conheca-card .wiki-card-body{display:flex;flex-direction:column;flex:1}
 .conheca-card .wiki-link{align-self:flex-start;margin-top:auto;padding-top:15px}
-.conheca-imagem:focus-visible{outline:3px solid #9bd2cb;outline-offset:-3px}
+.conheca-imagem:focus-visible{outline:3px solid var(--op-9bd2cb, #9bd2cb);outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){.conheca-imagem img{transition:none}}
 
 
 /* Fotografias nos cards de Conheça mais. */
-.conheca-creditos{color:#a8bfbd;font-size:13px;max-width:850px;margin:14px 0}
+.conheca-creditos{color:var(--op-a8bfbd, #a8bfbd);font-size:13px;max-width:850px;margin:14px 0}
 .conheca-imagem.conheca-livros img{object-fit:contain}
 .conheca-imagem.conheca-moletom{display:flex;align-items:center;justify-content:center}
 .conheca-imagem.conheca-moletom img{width:auto;height:100%;max-width:100%;aspect-ratio:3/4;object-fit:fill;clip-path:polygon(46.83% 14.88%,44% 15%,40.83% 15.88%,37.83% 17.75%,35.67% 21%,35.33% 25.37%,35.83% 26.88%,33.33% 27.75%,31.17% 29.75%,29% 30.38%,27.5% 31.75%,27.5% 32.75%,26.33% 32.88%,25.5% 34.12%,22.5% 34.88%,20% 35.12%,17% 36%,12% 40.12%,10.33% 42.12%,9.5% 43.88%,9.17% 45.88%,10% 48.12%,9.17% 50.38%,6.33% 62.12%,5.83% 63%,5.5% 70.88%,6.17% 74.12%,7% 76%,8.17% 76.75%,10.17% 77%,10% 79.62%,11.33% 82.75%,12% 83.12%,12.83% 83.12%,14.5% 84.12%,16.5% 84.12%,18.17% 83.38%,18.67% 83.5%,19.17% 93.88%,17.33% 100%,26.5% 100%,29.1% 96%,32% 92.3%,34.67% 88.75%,36.5% 91%,38.5% 94.5%,40.5% 100%,54.67% 100%,55.67% 91.5%,56.17% 89.88%,56% 79.75%,57.83% 78.62%,59% 76.12%,59% 74.25%,55.83% 66.62%,55.83% 62%,56.5% 61%,57.67% 61%,60.67% 63.88%,63.83% 64.88%,68.83% 66.12%,78.5% 67.38%,81.17% 66.88%,82.5% 65.75%,83.67% 65.5%,84.17% 64.5%,85% 64.5%,87% 63.25%,91.33% 62.88%,94.83% 60.75%,95.33% 59.5%,94.83% 57.88%,93.83% 57.75%,93.33% 57.38%,92.83% 57.38%,92.5% 58.13%,91.83% 58.5%,89.83% 58%,89.83% 59.13%,89.5% 59.38%,88% 59%,82.83% 59.75%,81.5% 59.25%,77.17% 59.38%,76.33% 59.62%,74.83% 58.25%,73.17% 57.63%,68.5% 52.88%,66.33% 49.75%,64.83% 48.25%,64.33% 47.12%,62.67% 45.38%,62.5% 44.38%,60.83% 40.88%,58.17% 38.88%,55.5% 37.75%,55.67% 37%,56.67% 35.88%,56.83% 33.62%,54.67% 32%,56.33% 30.12%,54.33% 28.75%,54.33% 27.25%,55% 25.12%,55.5% 24.62%,56.17% 24.62%,57.17% 23.62%,56.83% 21.5%,55.83% 21%,55.67% 20.25%,52.5% 18%,51.83% 17.12%,50% 16.5%,48% 15.12%)}
 
 /* Logotipo da wiki: preservar proporção e contraste. */
-.conheca-imagem.conheca-wiki{display:flex;align-items:center;justify-content:center;background:#c8d8d6}
+.conheca-imagem.conheca-wiki{display:flex;align-items:center;justify-content:center;background:var(--op-c8d8d6, #c8d8d6)}
 .conheca-imagem.conheca-wiki img{width:85%;max-width:325px;height:auto;object-fit:contain}
 
 /* Ilustrações conceituais da página Universo. */
-.universo-card .wiki-capa{background:#091719;object-fit:contain}
+.universo-card .wiki-capa{background:var(--op-091719, #091719);object-fit:contain}
 .elemento-universo .wiki-card-body{padding:16px}
 .elemento-universo .wiki-capa{aspect-ratio:16/10}
 
 /* Capas dos conceitos: preservar a composição original. */
-.universo-card .conceito-capa { width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; object-position:center; border-bottom:1px solid #365254; }
+.universo-card .conceito-capa { width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; object-position:center; border-bottom:1px solid var(--op-365254, #365254); }
