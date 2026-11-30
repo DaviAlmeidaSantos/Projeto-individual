@@ -62,3 +62,10 @@
 .conheca-card .wiki-link{align-self:flex-start;margin-top:auto;padding-top:15px}
 .conheca-imagem:focus-visible{outline:3px solid #9bd2cb;outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){.conheca-imagem img{transition:none}}
+
+/* Fotografias do acervo pessoal em Conheça mais. */
+.conheca-acervo{margin:18px 0 8px;border:1px solid #365254;border-radius:8px;overflow:hidden;background:#091719}
+.conheca-acervo img{display:block;width:100%;height:240px;object-fit:contain;background:#091719}
+.conheca-acervo figcaption{padding:9px 12px;color:#a8bfbd;font-size:12px}
+.conheca-creditos{color:#a8bfbd;font-size:13px;max-width:850px;margin:14px 0}
+@media(max-width:540px){.conheca-acervo img{height:auto;max-height:340px}}

@@ -49,3 +49,5 @@ Revisar licença, selo e direito de uso dos materiais visuais antigos do site an
 - Livros e quadrinhos: imagem da seção da Jambô no site oficial; loja: fotografia da camiseta Ordo em https://ordostudios.com/products/camiseta-oversized-ordo . A disponibilidade de ambos os arquivos externos não pôde ser confirmada no ambiente de desenvolvimento.
 - Wiki: arte de Balu em Calamidade fornecida pelo autor, usada como exemplo do conteúdo sobre personagens, não como captura da Wiki.
 - Capas alternativas locais em SVG representam livros, produtos e jogo caso as imagens externas falhem. As demais alternativas reutilizam capas já presentes no projeto. As imagens oficiais pertencem aos respectivos titulares.
+
+- Fotografias do acervo pessoal fornecidas pelo autor: `site/public/assets/conheca/acervo-livros.jpg` (Sobrevivendo ao Horror, O Jogo do Anfitrião e Espreitador e outras histórias) e `site/public/assets/conheca/acervo-produtos.jpg` (moletom). Fotos tiradas pelo autor, convertidas para JPEG e redimensionadas para uso no site, sem metadados originais. As imagens de divulgação anteriores foram mantidas.
