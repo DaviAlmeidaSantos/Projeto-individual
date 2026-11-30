@@ -689,3 +689,6 @@ footer {
 .requisitos-senha li.atendido::before{content:'✓';color:#a4dbb0}
 .acesso-mensagem.mensagem-erro{color:#ffb0b0}
 .acesso-botao:disabled{opacity:.55;cursor:wait}
+
+/* Imagens dos conceitos de universo na página inicial. */
+.conceitos .conceito-imagem { display:block; width:100%; height:145px; object-fit:contain; object-position:center; background:#091719; border-radius:6px; margin-bottom:12px; }

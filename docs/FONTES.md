@@ -61,3 +61,9 @@ Revisar licença, selo e direito de uso dos materiais visuais antigos do site an
 - Escriptas: https://ordemparanormal.fandom.com/wiki/Escriptas
 - Elementos: https://ordemparanormal.fandom.com/wiki/Elementos_do_Outro_Lado
 - Os nove SVGs em `site/public/assets/universo/` são ilustrações conceituais próprias, não reproduções dos símbolos oficiais.
+
+## Referências visuais do Universo
+- realidade: [Cena de Enigma do Medo — Combo Infinito](https://www.comboinfinito.com.br/principal/ordem-paranormal-enigma-do-medo-produtor-revela-processo-de-colaboracao-com-cellbit-desafios-e-inspiracoes-por-tras-do-jogo/). Fonte externa, imagem ilustrativa; direitos dos respectivos titulares.
+- membrana: [Arte de divulgação de Enigma do Medo — Wiki](https://ordemparanormal.fandom.com/wiki/Enigma_do_Medo). Fonte externa, imagem ilustrativa; direitos dos respectivos titulares.
+- ordo-realitas: [Emblema da Ordo Realitas — reprodução de referência](https://pt.pinterest.com/pin/882846333205704393/). Fonte externa, imagem ilustrativa; direitos dos respectivos titulares.
+- escriptas: [Representação de Gal — referência visual da comunidade](https://br.pinterest.com/pin/773845148474758209/). Fonte externa, imagem ilustrativa; direitos dos respectivos titulares.

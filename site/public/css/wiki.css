@@ -78,3 +78,6 @@
 .universo-card .wiki-capa{background:#091719;object-fit:contain}
 .elemento-universo .wiki-card-body{padding:16px}
 .elemento-universo .wiki-capa{aspect-ratio:16/10}
+
+/* Capas dos conceitos: preservar a composição original. */
+.universo-card .conceito-capa { width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; object-position:center; border-bottom:1px solid #365254; }
