@@ -50,3 +50,15 @@
 .personagem-retrato.personagem-divulgacao{aspect-ratio:390/422}
 .personagem-retrato.personagem-divulgacao img{width:192.3077%;height:100%;max-width:none;left:-92.3077%;object-fit:fill}
 
+
+/* Conheça mais: capas para os links externos, sem alterar as outras páginas. */
+.conheca-grade .conheca-card{display:flex;flex-direction:column}
+.conheca-imagem{display:block;aspect-ratio:16/9;overflow:hidden;background:#091719;border-bottom:1px solid #365254}
+.conheca-imagem img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .25s ease}
+.conheca-imagem:hover img{transform:scale(1.035)}
+.conheca-imagem.conheca-simbolo img,.conheca-imagem.conheca-produto img{object-fit:contain}
+.conheca-imagem.conheca-personagem img{object-fit:cover;object-position:center 25%}
+.conheca-card .wiki-card-body{display:flex;flex-direction:column;flex:1}
+.conheca-card .wiki-link{align-self:flex-start;margin-top:auto;padding-top:15px}
+.conheca-imagem:focus-visible{outline:3px solid #9bd2cb;outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.conheca-imagem img{transition:none}}

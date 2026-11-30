@@ -43,3 +43,9 @@ Revisar licença, selo e direito de uso dos materiais visuais antigos do site an
 - As artes são de seus respectivos titulares. A Wiki informa que as imagens e artes de propriedade de Cellbit não estão abrangidas pela licença geral CC-BY-SA: https://ordemparanormal.fandom.com/wiki/Ordem_Paranormal_Wiki:Sobre . Conferir autorização antes de publicar o conteúdo visual.
 
 - Balu em Calamidade: arte fornecida pelo autor, armazenada em `site/public/assets/personagens/balu-calamidade.jpg` (JPEG, 720 × 1280 px); crédito original a confirmar.
+
+## Imagens da página Conheça mais
+- Site oficial, ilustração do RPG e imagem de Enigma do Medo: https://ordemparanormal.com.br/ (arquivos de divulgação referenciados diretamente).
+- Livros e quadrinhos: imagem da seção da Jambô no site oficial; loja: fotografia da camiseta Ordo em https://ordostudios.com/products/camiseta-oversized-ordo . A disponibilidade de ambos os arquivos externos não pôde ser confirmada no ambiente de desenvolvimento.
+- Wiki: arte de Balu em Calamidade fornecida pelo autor, usada como exemplo do conteúdo sobre personagens, não como captura da Wiki.
+- Capas alternativas locais em SVG representam livros, produtos e jogo caso as imagens externas falhem. As demais alternativas reutilizam capas já presentes no projeto. As imagens oficiais pertencem aos respectivos titulares.
