@@ -2,7 +2,7 @@
 require('dotenv').config();
 const assert = require('node:assert/strict');
 const mysql = require('mysql2/promise');
-const base = process.env.TEST_BASE_URL || 'http://localhost:3333';
+const base = process.env.TEST_BASE_URL || ('http://localhost:' + (process.env.APP_PORT || 3333));
 async function pedir(rota, metodo, dados, token) {
     const headers = {'Content-Type':'application/json'};
     if(token) headers.Authorization = 'Bearer ' + token;

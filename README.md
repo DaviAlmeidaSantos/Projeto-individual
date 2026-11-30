@@ -33,8 +33,8 @@ HTML, CSS, JavaScript, Node.js, Express, MySQL2, MySQL e Chart.js 4.4.7. O backe
 1. Instale Node.js 20+ e MySQL 8.0.16+ (CHECK precisa ser aplicado pelo servidor).
 2. Execute `src/database/script-tabelas.sql` no MySQL. Ele cria o catálogo e atualiza os títulos mantendo os IDs; não remove registros pessoais.
 3. Copie `.env.example` para `.env`, configure os dados do banco e um AUTH_SECRET longo e exclusivo.
-4. Execute `npm install`, depois `npm start`. Acesse `http://localhost:3333`.
-5. Confira `http://localhost:3333/api/saude`. A biblioteca Chart.js é carregada via CDN; se estiver indisponível, os contadores continuam funcionando.
+4. Execute `npm install`, `npm run check:db` e `npm start`. Acesse `http://localhost:8080` (ou a porta configurada em APP_PORT).
+5. Confira `http://localhost:8080/api/saude`. A biblioteca Chart.js é carregada via CDN; se estiver indisponível, os contadores continuam funcionando.
 
 ## Banco, infraestrutura e testes
 - `src/database/consultas.sql`: 10 consultas demonstrativas (configure @usuario).
@@ -52,3 +52,7 @@ A publicação em GitHub Pages é adequada apenas à parte estática; a API prec
 
 ## Acesso demonstrativo sem MySQL
 No login, utilize o usuário público de demonstração `Verissimo` e a senha `Admin@123`. Essa conta não possui permissões administrativas, não recebe token da API e não consulta dados reais. A dashboard usa uma cópia local do catálogo e guarda apenas o progresso demonstrativo no navegador, sob uma chave independente. O cadastro de contas reais continua exigindo a API e o MySQL. O formulário valida a senha no navegador e no servidor. Depois de cadastrar, o login recebe os campos preenchidos por POST com resposta sem cache; não se grava a senha em armazenamento local nem na URL. Utilize HTTPS ao publicar a aplicação.
+
+## Conexão com a VM
+
+Consulte [o guia CMD](docs/CONEXAO-VM-CMD.md). `npm run check:db` verifica a autenticação e as oito tabelas sem alterar dados; `npm start` usa `.env` (VM, porta 3307). Para MySQL local, copie `.env.dev.example` para `.env.dev` e use `npm run check:db:local` e `npm run start:local`. A porta local padrão do MySQL é 3306. A porta HTTP dos exemplos é 8080. Preencha as credenciais apenas nos arquivos locais ignorados pelo Git.

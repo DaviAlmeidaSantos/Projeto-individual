@@ -1,4 +1,4 @@
-require('dotenv').config();
+var arquivoEnv = require('./src/utils/ambiente');
 var express = require('express');
 var path = require('path');
 var fs = require('fs');
@@ -52,5 +52,6 @@ app.use(function (erro, req, res, next) {
     res.status(500).json({ mensagem: 'Não foi possível concluir a operação.' });
 });
 app.listen(porta, function () {
+    console.log('Ambiente: ' + arquivoEnv + ' | MySQL: ' + process.env.DB_HOST + ':' + process.env.DB_PORT + ' | Banco: ' + process.env.DB_DATABASE);
     console.log('Arquivo Paranormal em http://' + (process.env.APP_HOST || 'localhost') + ':' + porta);
 });
