@@ -19,7 +19,7 @@
             <a href="por-tras-do-paranormal.html" aria-current="page">POR TRÁS DO PARANORMAL</a>
             <a href="diario-do-arnaldo.html">DIÁRIO DO ARNALDO</a>
         </nav>
-        <a href="login.html" class="botao-login">ENTRAR</a>
+        <a href="login.html" class="botao-login" id="acesso_header">ENTRAR</a>
     </div>
 
     <main>
@@ -92,10 +92,6 @@
                 <h2>Jogadores de Ordem Paranormal</h2>
                 <p class="jogadores-intro">Além do mestre, quem dá vida ao universo são os jogadores. Aqui eu deixei alguns nomes importantes das campanhas, com uma apresentação rápida e sem entrar em spoilers sobre os personagens.</p>
 
-                <div class="abas-jogadores" aria-label="Visualização dos jogadores">
-                    <button type="button" id="btn_jogadores" aria-pressed="true" onclick="mostrarJogadores(false)">JOGADORES E PERSONAGENS</button>
-                    <button type="button" id="btn_fotos" aria-pressed="false" onclick="mostrarJogadores(true)">FOTOS DOS JOGADORES</button>
-                </div>
                 <div class="grade-jogadores" id="perfis-jogadores">
                     <article class="jogador-card">
                         <img class="jogador-foto" src="public/assets/jogadores/bagi.png" alt="Foto de Bagi" loading="lazy">
@@ -162,22 +158,6 @@
                     </article>
                 </div>
                 <p class="nota-selecao">Aqui estão alguns dos jogadores que ajudaram a construir esse universo. A lista não inclui todo o elenco.</p>
-                <div class="galeria-jogadores" id="galeria-jogadores" hidden>
-                    <h3>Fotos dos jogadores</h3>
-                    <p class="jogadores-intro">Um espaço para conhecer as pessoas que fazem parte das campanhas.</p>
-                    <div class="grade-fotos-jogadores">
-                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/bagi.png" alt="Foto fornecida para o card de Bagi" loading="lazy"><figcaption>Bagi</figcaption></figure>
-                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/luba.png" alt="Foto do jogador no card 2" loading="lazy"><figcaption>Luba</figcaption></figure>
-                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/rakin.png" alt="Foto do jogador no card 3" loading="lazy"><figcaption>Rakin</figcaption></figure>
-                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/calango.png" alt="Foto do jogador no card 4" loading="lazy"><figcaption>Calango</figcaption></figure>
-                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/guaxinim.png" alt="Foto do jogador no card 5" loading="lazy"><figcaption>Guaxinim</figcaption></figure>
-                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/ljoga.png" alt="Foto do jogador no card 6" loading="lazy"><figcaption>LJoga</figcaption></figure>
-                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/kalera.png" alt="Foto do jogador no card 7" loading="lazy"><figcaption>Kalera</figcaption></figure>
-                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/triz-pariz.png" alt="Foto do jogador no card 8" loading="lazy"><figcaption>Triz Pariz</figcaption></figure>
-                        <figure class="foto-jogador-card"><img src="public/assets/jogadores/felps.png" alt="Foto do jogador no card 9" loading="lazy"><figcaption>Felps</figcaption></figure>
-                    </div>
-                    <p class="nota-selecao">Imagens fornecidas para o projeto. Créditos originais a confirmar.</p>
-                </div>
             </div>
         </section>
 
@@ -218,13 +198,6 @@
     </main>
 
     <footer><div class="container"><p>Arquivo Paranormal — Projeto acadêmico independente. Não afiliado aos criadores de Ordem Paranormal.</p></div></footer>
-    <script>
-        function mostrarJogadores(fotos) {
-            document.getElementById('perfis-jogadores').hidden = fotos;
-            document.getElementById('galeria-jogadores').hidden = !fotos;
-            document.getElementById('btn_jogadores').setAttribute('aria-pressed', !fotos);
-            document.getElementById('btn_fotos').setAttribute('aria-pressed', fotos);
-        }
-    </script>
+    <script src="public/js/header.js"></script>
 </body>
 </html>
