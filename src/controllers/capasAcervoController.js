@@ -13,7 +13,7 @@ function imagemSegura(url) {
     try { var u=new URL(url); return u.protocol==='https:' && (u.hostname==='jamboeditora.com.br'||u.hostname.endsWith('.jamboeditora.com.br')||u.hostname==='cdn.shopify.com'||u.hostname==='ordostudios.com')?u.href:null; } catch(e){return null;}
 }
 async function carregar() {
-    var resultado={livro:{},produto:{}};
+    var resultado={livro:{},produto:Object.fromEntries(acervo.produtos.filter(p=>p.imagem).map(p=>[p.id,p.imagem]))};
     var consultas=acervo.livros.map(async livro=>{
         try {
             var items=await json('https://jamboeditora.com.br/wp-json/wc/store/v1/products?per_page=20&search='+encodeURIComponent(livro.busca));
@@ -24,11 +24,11 @@ async function carregar() {
     });
     consultas.push((async()=>{
         try {
-            var data=await json('https://ordostudios.com/collections/todos-os-produtos/products.json?limit=100');
+            var data=await json('https://ordostudios.com/collections/all/products.json?limit=100');
             for(var p of acervo.produtos){
                 var item=data.products.find(x=>normalizar(x.title)===normalizar(p.nome));
                 var img=imagemSegura(item?.images?.[0]?.src);
-                if(img)resultado.produto[p.id]=img;
+                if(img && !resultado.produto[p.id])resultado.produto[p.id]=img;
             }
         } catch(e){}
     })());

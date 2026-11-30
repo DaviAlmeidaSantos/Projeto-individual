@@ -178,92 +178,128 @@ const acervoCatalogo = {
     {
       "id": 1,
       "nome": "Moletom Boxy Hoodie Zip - Instinto",
-      "tipo": "Moletom"
+      "tipo": "Moletom",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0004.jpg?v=1794517902&width=1946",
+      "fonte": "https://ordostudios.com/products/moletom-boxy-hoodie-zip-instinto"
     },
     {
       "id": 2,
       "nome": "Moletom Crewneck - Instinto",
-      "tipo": "Moletom"
+      "tipo": "Moletom",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0014.jpg?v=1794517951&width=1946",
+      "fonte": "https://ordostudios.com/products/moletom-crewneck-instinto"
     },
     {
       "id": 3,
       "nome": "Camiseta Street - Instinto I",
-      "tipo": "Camiseta"
+      "tipo": "Camiseta",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0028.jpg?v=1794515093&width=1946",
+      "fonte": "https://ordostudios.com/products/camiseta-street-instinto-i"
     },
     {
       "id": 4,
       "nome": "Camiseta Street - Instinto II",
-      "tipo": "Camiseta"
+      "tipo": "Camiseta",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0030.jpg?v=1794515059&width=1946",
+      "fonte": "https://ordostudios.com/products/camiseta-street-instinto-ii"
     },
     {
       "id": 5,
       "nome": "Moletom Boxy Hoodie - Gnose",
-      "tipo": "Moletom"
+      "tipo": "Moletom",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0009.jpg?v=1794518334&width=1946",
+      "fonte": "https://ordostudios.com/products/moletom-boxy-hoodie-gnose"
     },
     {
       "id": 6,
       "nome": "Moletom Crewneck - Gnose",
-      "tipo": "Moletom"
+      "tipo": "Moletom",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0020.jpg?v=1794518369&width=1946",
+      "fonte": "https://ordostudios.com/products/moletom-crewneck-gnose"
     },
     {
       "id": 7,
       "nome": "Camiseta Street - Gnose II",
-      "tipo": "Camiseta"
+      "tipo": "Camiseta",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0026.jpg?v=1794515265&width=1946",
+      "fonte": "https://ordostudios.com/products/camiseta-conhecimento-minimal-347779400"
     },
     {
       "id": 8,
       "nome": "Camiseta Street - Gnose I",
-      "tipo": "Camiseta"
+      "tipo": "Camiseta",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0036.jpg?v=1794515281&width=1946",
+      "fonte": "https://ordostudios.com/products/camiseta-street-gnose-i"
     },
     {
       "id": 9,
       "nome": "Moletom Boxy Hoodie Zip - Caos",
-      "tipo": "Moletom"
+      "tipo": "Moletom",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0006.jpg?v=1794518207&width=1946",
+      "fonte": "https://ordostudios.com/products/moletom-boxy-hoodie-zip-caos"
     },
     {
       "id": 10,
       "nome": "Moletom Crewneck - Caos",
-      "tipo": "Moletom"
+      "tipo": "Moletom",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0018.jpg?v=1794518157&width=1946",
+      "fonte": "https://ordostudios.com/products/moletom-crewneck-caos"
     },
     {
       "id": 11,
       "nome": "Camiseta Street - Caos II",
-      "tipo": "Camiseta"
+      "tipo": "Camiseta",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0024_b87d5bed-2b25-4e02-bff2-e5696589d931.jpg?v=1794515729&width=1946",
+      "fonte": "https://ordostudios.com/products/camiseta-street-caos-ii"
     },
     {
       "id": 12,
       "nome": "Camiseta Street - Caos I",
-      "tipo": "Camiseta"
+      "tipo": "Camiseta",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0022_ad110d26-050c-4a05-ad52-c0bd50061e29.jpg?v=1794515758&width=1946",
+      "fonte": "https://ordostudios.com/products/camiseta-street-caos-i"
     },
     {
       "id": 13,
       "nome": "Moletom Boxy Hoodie Zip - Espiral",
-      "tipo": "Moletom"
+      "tipo": "Moletom",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0002.jpg?v=1794518425&width=1946",
+      "fonte": "https://ordostudios.com/products/moletom-boxy-hoodie-zip-espiral"
     },
     {
       "id": 14,
       "nome": "Moletom Crewneck - Espiral",
-      "tipo": "Moletom"
+      "tipo": "Moletom",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_5.jpg?v=1794844306&width=1946",
+      "fonte": "https://ordostudios.com/products/moletom-crewneck-espiral"
     },
     {
       "id": 15,
       "nome": "Camiseta Street - Espiral I",
-      "tipo": "Camiseta"
+      "tipo": "Camiseta",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_1.jpg?v=1794844475&width=1946",
+      "fonte": "https://ordostudios.com/products/camiseta-street-espiral-i"
     },
     {
       "id": 16,
       "nome": "Camiseta Street - Espiral II",
-      "tipo": "Camiseta"
+      "tipo": "Camiseta",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0038.jpg?v=1794515120&width=1946",
+      "fonte": "https://ordostudios.com/products/camiseta-street-espiral-ii"
     },
     {
       "id": 17,
       "nome": "Moletom Boxy Hoodie Zip - Ordo",
-      "tipo": "Moletom"
+      "tipo": "Moletom",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_3.jpg?v=1794844368&width=1946",
+      "fonte": "https://ordostudios.com/products/moletom-boxy-hoodie-zip-ordo"
     },
     {
       "id": 18,
       "nome": "Camiseta Oversized - Ordo",
-      "tipo": "Camiseta"
+      "tipo": "Camiseta",
+      "imagem": "https://ordostudios.com/cdn/shop/files/ordo_15163_st_0034.jpg?v=1794515241&width=1946",
+      "fonte": "https://ordostudios.com/products/camiseta-oversized-ordo"
     },
     {
       "id": 19,

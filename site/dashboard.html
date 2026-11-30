@@ -20,6 +20,7 @@
             <button id="nav_campanhas" onclick="mostrarTela('campanhas')">EPISÓDIOS</button>
             <button id="nav_biblioteca" onclick="mostrarTela('biblioteca')">BIBLIOTECA</button>
             <button id="nav_produtos" onclick="mostrarTela('produtos')">PRODUTOS</button>
+            <button id="nav_desejos" onclick="mostrarTela('desejos')">DESEJOS</button>
             <button id="nav_detalhes" onclick="mostrarTela('detalhes')">VER EPISÓDIOS</button>
         </nav>
 
@@ -75,7 +76,7 @@
                     <p id="kpi_desejo_tipo" class="valor-destaque">—</p>
                     <p class="rotulo">POSIÇÃO NA LISTA</p>
                     <p id="kpi_desejo_posicao" class="valor-menor">Adicione um material</p>
-                    <button class="botao-acao" onclick="mostrarTela('biblioteca')">VER LISTA DE DESEJOS</button>
+                    <button class="botao-acao" onclick="mostrarTela('desejos')">VER LISTA DE DESEJOS</button>
                 </article>
             </div>
             <p class="observacao">Os cards são atualizados conforme você marca seus episódios, leituras e desejos.</p>
@@ -132,6 +133,13 @@
             <p id="msg_produtos" class="mensagem" role="status" aria-live="polite"></p>
         </section>
 
+        <section class="tela" id="tela_desejos" hidden>
+            <p class="etiqueta">ACOMPANHAMENTO PESSOAL</p><h1>MINHA LISTA DE DESEJOS</h1>
+            <p class="subtitulo">Livros que quero ler e produtos que quero comprar, sincronizados com Biblioteca e Produtos.</p>
+            <h2 class="titulo-secao">LIVROS E MATERIAIS</h2><div class="grade-livros" id="desejos_livros"></div>
+            <h2 class="titulo-secao">PRODUTOS</h2><div class="grade-livros" id="desejos_produtos"></div>
+            <p class="mensagem" id="msg_desejos_gerais" role="status"></p>
+        </section>
         <!-- TELA 4: VER EPISÓDIOS -->
         <section class="tela" id="tela_detalhes" hidden>
             <p class="etiqueta">EPISÓDIOS / REGISTRO INDIVIDUAL</p>
@@ -386,7 +394,7 @@
                 dadosCarregados = true;
                 document.querySelector('.aviso-demonstracao').innerText = modoDemo ? 'MODO DEMONSTRAÇÃO — Verissimo. Progresso salvo somente neste navegador.' : 'SEU PROGRESSO — Os dados da sua conta foram carregados.';
                 let telaInicial = window.location.hash.replace('#', '');
-                if (telaInicial != 'campanhas' && telaInicial != 'biblioteca' && telaInicial != 'detalhes' && telaInicial != 'produtos') telaInicial = 'visao';
+                if (telaInicial != 'campanhas' && telaInicial != 'biblioteca' && telaInicial != 'detalhes' && telaInicial != 'produtos' && telaInicial != 'desejos') telaInicial = 'visao';
                 mostrarTela(telaInicial);
             } catch (erro) {
                 document.querySelector('.aviso-demonstracao').innerText = 'Erro ao carregar seus dados: ' + erro.message + ' Confira se o MySQL e o servidor Node.js estão ativos.';
@@ -440,7 +448,7 @@
         }
 
         function mostrarTela(tela) {
-            let nomes = ['visao', 'campanhas', 'biblioteca', 'detalhes', 'produtos'];
+            let nomes = ['visao', 'campanhas', 'biblioteca', 'detalhes', 'produtos', 'desejos'];
             for (let i = 0; i < nomes.length; i++) {
                 document.getElementById('tela_' + nomes[i]).hidden = nomes[i] != tela;
                 document.getElementById('nav_' + nomes[i]).className = nomes[i] == tela ? 'ativo' : '';
@@ -451,6 +459,7 @@
             if (tela == 'biblioteca') renderizarBiblioteca();
             if (tela == 'detalhes') renderizarDetalhes();
             if (tela == 'produtos') renderizarProdutos();
+            if (tela == 'desejos') renderizarDesejosGerais();
             window.scrollTo(0, 0);
         }
 
@@ -490,11 +499,12 @@
                 document.getElementById('kpi_leitura_status').innerText = 'Escolha uma leitura';
             }
 
-            if (listaDesejos.length > 0) {
-                let proximo = materiais[listaDesejos[0]];
+            let produtosNaLista = produtosDesejados();
+            if (listaDesejos.length > 0 || produtosNaLista.length > 0) {
+                let proximo = listaDesejos.length ? materiais[listaDesejos[0]] : produtosNaLista[0];
                 document.getElementById('kpi_desejo').innerText = proximo.nome;
                 document.getElementById('kpi_desejo_tipo').innerText = proximo.tipo;
-                document.getElementById('kpi_desejo_posicao').innerText = '1º da lista';
+                document.getElementById('kpi_desejo_posicao').innerText = (listaDesejos.length + produtosNaLista.length) + ' item(ns) na lista';
             } else {
                 document.getElementById('kpi_desejo').innerText = 'Sua lista está vazia';
                 document.getElementById('kpi_desejo_tipo').innerText = '—';
@@ -801,6 +811,7 @@
             document.getElementById('lista_lendo').innerHTML = lendo || '<p class="vazio">Nenhuma leitura em andamento.</p>';
             document.getElementById('lista_desejos').innerHTML = desejos || '<p class="vazio">Sua lista de desejos está vazia.</p>';
             document.getElementById('material_novo').innerHTML = opcoes;
+            if (abaAtual === 'desejos') renderizarDesejosGerais();
         }
 
         // Aguarda o catálogo, o login e os registros pessoais vindos do MySQL.

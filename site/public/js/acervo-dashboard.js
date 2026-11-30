@@ -1,6 +1,6 @@
 
 let anotacoesAcervo = [];
-let imagensAcervo = {livro:{},produto:{}};
+let imagensAcervo = {livro:{},produto:Object.fromEntries(acervoCatalogo.produtos.filter(p=>p.imagem).map(p=>[p.id,p.imagem]))};
 function escaparAcervo(valor) {
     return String(valor ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
@@ -17,7 +17,7 @@ async function iniciarAcervo() {
     // As capas são consultadas no catálogo público da editora/loja; não são baixadas para o repositório.
     fetch('/api/capas-acervo').then(r=>r.ok?r.json():null).then(r=>{
         if(!r)return;
-        imagensAcervo=r;
+        imagensAcervo={livro:{...imagensAcervo.livro,...r.livro},produto:{...r.produto,...imagensAcervo.produto}};
         document.querySelectorAll('[data-capa-acervo]').forEach(img=>{
             const [cat,id]=img.dataset.capaAcervo.split(':');
             const capa=imagensAcervo[cat]?.[id];
@@ -57,12 +57,14 @@ async function salvarComentarioAcervo(categoria,id) {
     } catch(e) { retorno.textContent='Não foi possível salvar: '+e.message; }
 }
 async function alterarProduto(id,status) {
-    const anterior=registroAcervo('produto',id), msg=document.getElementById('msg_produtos');
+    const anterior=registroAcervo('produto',id), msg=document.getElementById(abaAtual==='desejos'?'msg_desejos_gerais':'msg_produtos');
+    if (salvandoDados) return;
     if(anterior.status==='possui' && status!=='possui' && anterior.comentario && !confirm('Mudar o status removerá o comentário deste produto. Continuar?')) {renderizarProdutos();return;}
+    salvandoDados=true;
     try {
         await gravarAcervo({...anterior,status,comentario:status==='possui'?anterior.comentario:'',nota:0});
-        renderizarProdutos();msg.textContent='Produto atualizado.';
-    } catch(e) {renderizarProdutos();msg.textContent='Não foi possível salvar: '+e.message;}
+        renderizarProdutos();atualizarVisaoGeral();msg.textContent='Produto atualizado.';
+    } catch(e) {renderizarProdutos();msg.textContent='Não foi possível salvar: '+e.message;} finally {salvandoDados=false; if(abaAtual==='desejos')renderizarDesejosGerais();}
 }
 function renderizarProdutos() {
     const grupos={disponivel:'CATÁLOGO',desejado:'QUERO COMPRAR',comprado:'JÁ COMPREI / AGUARDANDO',possui:'MINHA COLEÇÃO / JÁ TENHO'};
@@ -79,4 +81,14 @@ function renderizarProdutos() {
         html+='<h2 class="titulo-secao">'+grupos[status]+'</h2><div class="grade-livros">'+(cards||'<p class="vazio">Nenhum produto nesta lista.</p>')+'</div>';
     }
     document.getElementById('colecao_produtos').innerHTML=html;
+}
+
+function produtosDesejados(){
+    return acervoCatalogo.produtos.filter(p=>registroAcervo('produto',p.id).status==='desejado');
+}
+function renderizarDesejosGerais(){
+    const livros=listaDesejos.map(i=>({item:materiais[i],indice:i}));
+    const produtos=produtosDesejados();
+    document.getElementById('desejos_livros').innerHTML=livros.map(({item,indice},pos)=>cardMaterial(indice,pos)).join('')||'<p class="vazio">Nenhuma leitura desejada.</p>';
+    document.getElementById('desejos_produtos').innerHTML=produtos.map(p=>'<article class="cartao cartao-livro"><div class="linha-livro">'+capaAcervo('produto',p.id)+'<div><h3>'+escaparAcervo(p.nome)+'</h3><p class="rotulo">QUERO COMPRAR</p></div></div><div class="acoes-livro"><button onclick="alterarProduto('+p.id+',\'comprado\')">JÁ COMPREI</button><button onclick="alterarProduto('+p.id+',\'disponivel\')">REMOVER</button></div></article>').join('')||'<p class="vazio">Nenhum produto desejado. Adicione na aba Produtos.</p>';
 }
