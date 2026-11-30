@@ -67,3 +67,6 @@ Revisar licença, selo e direito de uso dos materiais visuais antigos do site an
 - membrana: [Arte de divulgação de Enigma do Medo — Wiki](https://ordemparanormal.fandom.com/wiki/Enigma_do_Medo). Fonte externa, imagem ilustrativa; direitos dos respectivos titulares.
 - ordo-realitas: [Emblema da Ordo Realitas — reprodução de referência](https://pt.pinterest.com/pin/882846333205704393/). Fonte externa, imagem ilustrativa; direitos dos respectivos titulares.
 - escriptas: [Representação de Gal — referência visual da comunidade](https://br.pinterest.com/pin/773845148474758209/). Fonte externa, imagem ilustrativa; direitos dos respectivos titulares.
+
+## Artes de grupo selecionadas para Universo
+- Ordo Realitas e Escriptas: artes fornecidas pelo autor do projeto. Caminhos previstos: `site/public/assets/universo/ordo-realitas-grupo.jpg` e `site/public/assets/universo/escriptas-grupo.jpg`. Créditos originais a confirmar. Os arquivos precisam ser adicionados ao repositório; a página usa alternativas enquanto não estiverem presentes.
