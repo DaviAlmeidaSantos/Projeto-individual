@@ -39,3 +39,12 @@ function ordenarDesejos(usuarioId, ordem) {
     return database.executar(sql, parametros);
 }
 module.exports = { campanhas, episodios, materiais, progressoEpisodios, progressoMateriais, existeEpisodio, existeMaterial, salvarEpisodio, materialAtual, proximaPosicao, salvarMaterial, ordenarDesejos };
+
+function registrosAcervo(usuarioId) {
+    return database.executar('SELECT categoria, item_id AS itemId, nota, comentario, status FROM usuario_acervo WHERE fk_usuario = ?', [usuarioId]);
+}
+function salvarAcervo(usuarioId, categoria, id, nota, comentario, status) {
+    return database.executar('INSERT INTO usuario_acervo (fk_usuario,categoria,item_id,nota,comentario,status) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE nota=VALUES(nota), comentario=VALUES(comentario), status=VALUES(status)', [usuarioId,categoria,id,nota,comentario,status]);
+}
+module.exports.registrosAcervo = registrosAcervo;
+module.exports.salvarAcervo = salvarAcervo;

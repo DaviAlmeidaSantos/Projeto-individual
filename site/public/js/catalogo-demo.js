@@ -1,4 +1,3 @@
-/* Catálogo de demonstração, baseado no script SQL do projeto. */
 const catalogoDemo = {
   "campanhas": [
     {
@@ -79,7 +78,7 @@ const catalogoDemo = {
       "numero": 1,
       "titulo": "Episódio 1",
       "descricao": "Início da investigação dos detetives.",
-      "imagem": "public/assets/episodios/01.svg"
+      "imagem": "https://i.ytimg.com/vi/uplnCYc0fDg/hqdefault.jpg"
     },
     {
       "id": 2,
@@ -87,7 +86,7 @@ const catalogoDemo = {
       "numero": 2,
       "titulo": "Episódio 2",
       "descricao": "Novas pistas ampliam o mistério.",
-      "imagem": "public/assets/episodios/02.svg"
+      "imagem": "https://i.ytimg.com/vi/4Ud5QQ2IEgU/hqdefault.jpg"
     },
     {
       "id": 3,
@@ -95,7 +94,7 @@ const catalogoDemo = {
       "numero": 3,
       "titulo": "Episódio Final",
       "descricao": "Conclusão do primeiro caso.",
-      "imagem": "public/assets/episodios/03.svg"
+      "imagem": "https://i.ytimg.com/vi/dtcsHSAEik8/hqdefault.jpg"
     },
     {
       "id": 4,
@@ -103,7 +102,7 @@ const catalogoDemo = {
       "numero": 1,
       "titulo": "Equipe Kelvin",
       "descricao": "Missão em Carpazinha.",
-      "imagem": "public/assets/episodios/04.svg"
+      "imagem": "https://i.ytimg.com/vi/23z-tCHgMGI/hqdefault.jpg"
     },
     {
       "id": 5,
@@ -111,7 +110,7 @@ const catalogoDemo = {
       "numero": 2,
       "titulo": "O Sanatório",
       "descricao": "Investigação do sanatório.",
-      "imagem": "public/assets/episodios/05.svg"
+      "imagem": "https://i.ytimg.com/vi/sq37bBDs8vk/hqdefault.jpg"
     },
     {
       "id": 6,
@@ -119,7 +118,7 @@ const catalogoDemo = {
       "numero": 3,
       "titulo": "Aracnofobia",
       "descricao": "Pistas no Suvaco Seco.",
-      "imagem": "public/assets/episodios/06.svg"
+      "imagem": "https://i.ytimg.com/vi/qzUD-387XhM/hqdefault.jpg"
     },
     {
       "id": 7,
@@ -127,7 +126,7 @@ const catalogoDemo = {
       "numero": 4,
       "titulo": "Despedida",
       "descricao": "Uma despedida marca a equipe.",
-      "imagem": "public/assets/episodios/07.svg"
+      "imagem": "https://i.ytimg.com/vi/NhhnGF1Lpx4/hqdefault.jpg"
     },
     {
       "id": 8,
@@ -135,7 +134,7 @@ const catalogoDemo = {
       "numero": 5,
       "titulo": "A Casa",
       "descricao": "Exploração da casa na floresta.",
-      "imagem": "public/assets/episodios/08.svg"
+      "imagem": "https://i.ytimg.com/vi/mtXiwMX0K-c/hqdefault.jpg"
     },
     {
       "id": 9,
@@ -143,7 +142,7 @@ const catalogoDemo = {
       "numero": 6,
       "titulo": "Virgulino",
       "descricao": "Imprevistos durante a investigação.",
-      "imagem": "public/assets/episodios/09.svg"
+      "imagem": "https://i.ytimg.com/vi/03Led-EYcA8/hqdefault.jpg"
     },
     {
       "id": 10,
@@ -151,7 +150,7 @@ const catalogoDemo = {
       "numero": 7,
       "titulo": "Cemitério",
       "descricao": "Busca no cemitério.",
-      "imagem": "public/assets/episodios/10.svg"
+      "imagem": "https://i.ytimg.com/vi/VldAD6_DMgw/hqdefault.jpg"
     },
     {
       "id": 11,
@@ -159,7 +158,7 @@ const catalogoDemo = {
       "numero": 8,
       "titulo": "O Segredo",
       "descricao": "O mistério começa a se esclarecer.",
-      "imagem": "public/assets/episodios/11.svg"
+      "imagem": "https://i.ytimg.com/vi/gYdRp7eohyQ/hqdefault.jpg"
     },
     {
       "id": 12,
@@ -167,7 +166,7 @@ const catalogoDemo = {
       "numero": 9,
       "titulo": "Santo Berço",
       "descricao": "Chegada a Santo Berço.",
-      "imagem": "public/assets/episodios/12.svg"
+      "imagem": "https://i.ytimg.com/vi/En2JC9n66bo/hqdefault.jpg"
     },
     {
       "id": 13,
@@ -175,7 +174,7 @@ const catalogoDemo = {
       "numero": 10,
       "titulo": "Hotel",
       "descricao": "Uma noite de investigação.",
-      "imagem": "public/assets/episodios/13.svg"
+      "imagem": "https://i.ytimg.com/vi/ZCY9Ez6gzfY/hqdefault.jpg"
     },
     {
       "id": 14,
@@ -183,7 +182,7 @@ const catalogoDemo = {
       "numero": 11,
       "titulo": "Símbolo",
       "descricao": "Símbolos e novas pistas.",
-      "imagem": "public/assets/episodios/14.svg"
+      "imagem": "https://i.ytimg.com/vi/lPEH0PmDA9M/hqdefault.jpg"
     },
     {
       "id": 15,
@@ -191,7 +190,7 @@ const catalogoDemo = {
       "numero": 12,
       "titulo": "Torre",
       "descricao": "A torre ganha importância.",
-      "imagem": "public/assets/episodios/15.svg"
+      "imagem": "https://i.ytimg.com/vi/Rjkt4KpNpBM/hqdefault.jpg"
     },
     {
       "id": 16,
@@ -199,7 +198,7 @@ const catalogoDemo = {
       "numero": 13,
       "titulo": "A Caverna",
       "descricao": "Exploração de uma caverna.",
-      "imagem": "public/assets/episodios/16.svg"
+      "imagem": "https://i.ytimg.com/vi/cOTLH2R_iiE/hqdefault.jpg"
     },
     {
       "id": 17,
@@ -207,7 +206,7 @@ const catalogoDemo = {
       "numero": 14,
       "titulo": "A Porta",
       "descricao": "Uma descoberta exige escolhas.",
-      "imagem": "public/assets/episodios/17.svg"
+      "imagem": "https://i.ytimg.com/vi/jVJkjOOFIyw/hqdefault.jpg"
     },
     {
       "id": 18,
@@ -215,7 +214,7 @@ const catalogoDemo = {
       "numero": 15,
       "titulo": "Manancial",
       "descricao": "Retorno à história da Equipe Kelvin.",
-      "imagem": "public/assets/episodios/18.svg"
+      "imagem": "https://i.ytimg.com/vi/o6_N14zB80s/hqdefault.jpg"
     },
     {
       "id": 19,
@@ -223,7 +222,7 @@ const catalogoDemo = {
       "numero": 16,
       "titulo": "Equipe E",
       "descricao": "Encerramento da investigação.",
-      "imagem": "public/assets/episodios/19.svg"
+      "imagem": "https://i.ytimg.com/vi/BH-yFQo882w/hqdefault.jpg"
     },
     {
       "id": 20,
@@ -231,7 +230,7 @@ const catalogoDemo = {
       "numero": 1,
       "titulo": "Ordo Realitas",
       "descricao": "Uma nova missão de resgate.",
-      "imagem": "public/assets/episodios/20.svg"
+      "imagem": "https://i.ytimg.com/vi/b7PvLWZR6pg/hqdefault.jpg"
     },
     {
       "id": 21,
@@ -239,7 +238,7 @@ const catalogoDemo = {
       "numero": 2,
       "titulo": "Sangue",
       "descricao": "Investigação de um prédio suspeito.",
-      "imagem": "public/assets/episodios/21.svg"
+      "imagem": "https://i.ytimg.com/vi/NWcpezJHlb8/hqdefault.jpg"
     },
     {
       "id": 22,
@@ -247,7 +246,7 @@ const catalogoDemo = {
       "numero": 3,
       "titulo": "Transcender",
       "descricao": "Descobertas sobre a transcendência.",
-      "imagem": "public/assets/episodios/22.svg"
+      "imagem": "https://i.ytimg.com/vi/NDq5ETNosdA/hqdefault.jpg"
     },
     {
       "id": 23,
@@ -255,7 +254,7 @@ const catalogoDemo = {
       "numero": 4,
       "titulo": "Orfanato",
       "descricao": "Pistas levam a um orfanato.",
-      "imagem": "public/assets/episodios/23.svg"
+      "imagem": "https://i.ytimg.com/vi/sn4B_3KyzYw/hqdefault.jpg"
     },
     {
       "id": 24,
@@ -263,7 +262,7 @@ const catalogoDemo = {
       "numero": 5,
       "titulo": "Escriptas",
       "descricao": "Busca pela célula ocultista.",
-      "imagem": "public/assets/episodios/24.svg"
+      "imagem": "https://i.ytimg.com/vi/3XoyEwGk_MA/hqdefault.jpg"
     },
     {
       "id": 25,
@@ -271,7 +270,7 @@ const catalogoDemo = {
       "numero": 6,
       "titulo": "Elizabeth",
       "descricao": "A investigação de Elizabeth avança.",
-      "imagem": "public/assets/episodios/25.svg"
+      "imagem": "https://i.ytimg.com/vi/LepK245_uUw/hqdefault.jpg"
     },
     {
       "id": 26,
@@ -279,7 +278,7 @@ const catalogoDemo = {
       "numero": 7,
       "titulo": "Anfitrião",
       "descricao": "Um jogo desafia os agentes.",
-      "imagem": "public/assets/episodios/26.svg"
+      "imagem": "https://i.ytimg.com/vi/Bi0KoBhpeCw/hqdefault.jpg"
     },
     {
       "id": 27,
@@ -287,7 +286,7 @@ const catalogoDemo = {
       "numero": 8,
       "titulo": "Reunião",
       "descricao": "A Ordem reorganiza seus planos.",
-      "imagem": "public/assets/episodios/27.svg"
+      "imagem": "https://i.ytimg.com/vi/mrJvp64_tL4/hqdefault.jpg"
     },
     {
       "id": 28,
@@ -295,7 +294,7 @@ const catalogoDemo = {
       "numero": 9,
       "titulo": "Mansão Endiabrada",
       "descricao": "Exploração de uma mansão.",
-      "imagem": "public/assets/episodios/28.svg"
+      "imagem": "https://i.ytimg.com/vi/N0jF0svrc7w/hqdefault.jpg"
     },
     {
       "id": 29,
@@ -303,7 +302,7 @@ const catalogoDemo = {
       "numero": 10,
       "titulo": "Fotografias",
       "descricao": "Fotografias ampliam o mistério.",
-      "imagem": "public/assets/episodios/29.svg"
+      "imagem": "https://i.ytimg.com/vi/epdl81SKm6o/hqdefault.jpg"
     },
     {
       "id": 30,
@@ -311,7 +310,7 @@ const catalogoDemo = {
       "numero": 11,
       "titulo": "Lembrar",
       "descricao": "Memórias e decisões.",
-      "imagem": "public/assets/episodios/30.svg"
+      "imagem": "https://i.ytimg.com/vi/lkjp80bSj2g/hqdefault.jpg"
     },
     {
       "id": 31,
@@ -319,7 +318,7 @@ const catalogoDemo = {
       "numero": 12,
       "titulo": "Mudança",
       "descricao": "Mudanças na equipe.",
-      "imagem": "public/assets/episodios/31.svg"
+      "imagem": "https://i.ytimg.com/vi/7Nticvm0PbM/hqdefault.jpg"
     },
     {
       "id": 32,
@@ -327,7 +326,7 @@ const catalogoDemo = {
       "numero": 13,
       "titulo": "Bruxa Arrependida",
       "descricao": "A história da mansão ganha contexto.",
-      "imagem": "public/assets/episodios/32.svg"
+      "imagem": "https://i.ytimg.com/vi/e7UDrn-wDks/hqdefault.jpg"
     },
     {
       "id": 33,
@@ -335,7 +334,7 @@ const catalogoDemo = {
       "numero": 14,
       "titulo": "O Espreitador",
       "descricao": "Preparativos diante do desconhecido.",
-      "imagem": "public/assets/episodios/33.svg"
+      "imagem": "https://i.ytimg.com/vi/g9i8d-bSWRA/hqdefault.jpg"
     },
     {
       "id": 34,
@@ -343,7 +342,7 @@ const catalogoDemo = {
       "numero": 15,
       "titulo": "Divina Comédia",
       "descricao": "Retorno à base e recuperação.",
-      "imagem": "public/assets/episodios/34.svg"
+      "imagem": "https://i.ytimg.com/vi/ta4x_cV5OJw/hqdefault.jpg"
     },
     {
       "id": 35,
@@ -351,7 +350,7 @@ const catalogoDemo = {
       "numero": 16,
       "titulo": "Melodia",
       "descricao": "A missão é retomada.",
-      "imagem": "public/assets/episodios/35.svg"
+      "imagem": "https://i.ytimg.com/vi/kqF7svnqhy0/hqdefault.jpg"
     },
     {
       "id": 36,
@@ -359,7 +358,7 @@ const catalogoDemo = {
       "numero": 17,
       "titulo": "Sacrifício",
       "descricao": "Preparação para a etapa final.",
-      "imagem": "public/assets/episodios/36.svg"
+      "imagem": "https://i.ytimg.com/vi/nAqPmCAuWxo/hqdefault.jpg"
     },
     {
       "id": 37,
@@ -367,7 +366,7 @@ const catalogoDemo = {
       "numero": 18,
       "titulo": "Enpap",
       "descricao": "A Desconjuração se aproxima.",
-      "imagem": "public/assets/episodios/37.svg"
+      "imagem": "https://i.ytimg.com/vi/ZEpMspaVfDw/hqdefault.jpg"
     },
     {
       "id": 38,
@@ -375,7 +374,7 @@ const catalogoDemo = {
       "numero": 19,
       "titulo": "Tirigan",
       "descricao": "O grupo tenta impedir o evento.",
-      "imagem": "public/assets/episodios/38.svg"
+      "imagem": "https://i.ytimg.com/vi/reGd6QjPc9s/hqdefault.jpg"
     },
     {
       "id": 39,
@@ -383,7 +382,7 @@ const catalogoDemo = {
       "numero": 20,
       "titulo": "Kian",
       "descricao": "Conclusão da missão contra Kian.",
-      "imagem": "public/assets/episodios/39.svg"
+      "imagem": "https://i.ytimg.com/vi/oTCZaA_cHcs/hqdefault.jpg"
     },
     {
       "id": 40,
@@ -391,7 +390,7 @@ const catalogoDemo = {
       "numero": 1,
       "titulo": "O Começo do Fim",
       "descricao": "Uma pista conduz os agentes à Itália.",
-      "imagem": "public/assets/episodios/40.svg"
+      "imagem": "https://i.ytimg.com/vi/TRSlNehdWzs/hqdefault.jpg"
     },
     {
       "id": 41,
@@ -399,7 +398,7 @@ const catalogoDemo = {
       "numero": 2,
       "titulo": "Vingança",
       "descricao": "A investigação sob outra perspectiva.",
-      "imagem": "public/assets/episodios/41.svg"
+      "imagem": "https://i.ytimg.com/vi/YN4QATSyahs/hqdefault.jpg"
     },
     {
       "id": 42,
@@ -407,7 +406,7 @@ const catalogoDemo = {
       "numero": 3,
       "titulo": "Pacto",
       "descricao": "Mistérios da Família Leone.",
-      "imagem": "public/assets/episodios/42.svg"
+      "imagem": "https://i.ytimg.com/vi/P6Bc3pJ1qrY/hqdefault.jpg"
     },
     {
       "id": 43,
@@ -415,7 +414,7 @@ const catalogoDemo = {
       "numero": 4,
       "titulo": "Anfiteatro",
       "descricao": "O Coliseu torna-se central.",
-      "imagem": "public/assets/episodios/43.svg"
+      "imagem": "https://i.ytimg.com/vi/OsWeJVcojjg/hqdefault.jpg"
     },
     {
       "id": 44,
@@ -423,7 +422,7 @@ const catalogoDemo = {
       "numero": 5,
       "titulo": "Ordo Calamitas",
       "descricao": "Memórias da antiga ordem.",
-      "imagem": "public/assets/episodios/44.svg"
+      "imagem": "https://i.ytimg.com/vi/2sxn1WyqMq0/hqdefault.jpg"
     },
     {
       "id": 45,
@@ -431,7 +430,7 @@ const catalogoDemo = {
       "numero": 6,
       "titulo": "Jogos",
       "descricao": "Desafios ligados às Relíquias.",
-      "imagem": "public/assets/episodios/45.svg"
+      "imagem": "https://i.ytimg.com/vi/ev5YLg7AJqY/hqdefault.jpg"
     },
     {
       "id": 46,
@@ -439,7 +438,7 @@ const catalogoDemo = {
       "numero": 7,
       "titulo": "Traição",
       "descricao": "Os Escriptas exploram novas ruínas.",
-      "imagem": "public/assets/episodios/46.svg"
+      "imagem": "https://i.ytimg.com/vi/VtElALnxnF0/hqdefault.jpg"
     },
     {
       "id": 47,
@@ -447,7 +446,7 @@ const catalogoDemo = {
       "numero": 8,
       "titulo": "Escolha",
       "descricao": "A equipe avalia alianças.",
-      "imagem": "public/assets/episodios/47.svg"
+      "imagem": "https://i.ytimg.com/vi/Dh1sYN68vOE/hqdefault.jpg"
     },
     {
       "id": 48,
@@ -455,7 +454,7 @@ const catalogoDemo = {
       "numero": 9,
       "titulo": "Síntese",
       "descricao": "Os agentes revisam suas descobertas.",
-      "imagem": "public/assets/episodios/48.svg"
+      "imagem": "https://i.ytimg.com/vi/dcYEBL45Pdw/hqdefault.jpg"
     },
     {
       "id": 49,
@@ -463,7 +462,7 @@ const catalogoDemo = {
       "numero": 10,
       "titulo": "Tempo",
       "descricao": "A mansão volta ao centro da missão.",
-      "imagem": "public/assets/episodios/49.svg"
+      "imagem": "https://i.ytimg.com/vi/gxjhNekQ0l4/hqdefault.jpg"
     },
     {
       "id": 50,
@@ -471,7 +470,7 @@ const catalogoDemo = {
       "numero": 11,
       "titulo": "Guerreiro",
       "descricao": "O conflito decisivo se aproxima.",
-      "imagem": "public/assets/episodios/50.svg"
+      "imagem": "https://i.ytimg.com/vi/9TGMsocV_bw/hqdefault.jpg"
     },
     {
       "id": 51,
@@ -479,7 +478,7 @@ const catalogoDemo = {
       "numero": 12,
       "titulo": "Olhos",
       "descricao": "O confronto final abre novas questões.",
-      "imagem": "public/assets/episodios/51.svg"
+      "imagem": "https://i.ytimg.com/vi/tdb8jng7qwQ/hqdefault.jpg"
     },
     {
       "id": 52,
@@ -487,7 +486,7 @@ const catalogoDemo = {
       "numero": 1,
       "titulo": "Tipora",
       "descricao": "Chegada à ilha e à mansão.",
-      "imagem": "public/assets/episodios/52.svg"
+      "imagem": "https://i.ytimg.com/vi/Pf4HzTdA2WE/hqdefault.jpg"
     },
     {
       "id": 53,
@@ -495,7 +494,7 @@ const catalogoDemo = {
       "numero": 2,
       "titulo": "Praia",
       "descricao": "Um passeio revela estranhezas.",
-      "imagem": "public/assets/episodios/53.svg"
+      "imagem": "https://i.ytimg.com/vi/wiGlOf3mCVM/hqdefault.jpg"
     },
     {
       "id": 54,
@@ -503,7 +502,7 @@ const catalogoDemo = {
       "numero": 3,
       "titulo": "Pavor",
       "descricao": "Desaparecimentos levantam dúvidas.",
-      "imagem": "public/assets/episodios/54.svg"
+      "imagem": "https://i.ytimg.com/vi/hxhsZeREpok/hqdefault.jpg"
     },
     {
       "id": 55,
@@ -511,7 +510,7 @@ const catalogoDemo = {
       "numero": 4,
       "titulo": "Pesadelo",
       "descricao": "Pistas ligam acontecimentos às pinturas.",
-      "imagem": "public/assets/episodios/55.svg"
+      "imagem": "https://i.ytimg.com/vi/b0Rr9RPUnQ4/hqdefault.jpg"
     },
     {
       "id": 56,
@@ -519,7 +518,7 @@ const catalogoDemo = {
       "numero": 5,
       "titulo": "Exórdio",
       "descricao": "A investigação chega à delegacia.",
-      "imagem": "public/assets/episodios/56.svg"
+      "imagem": "https://i.ytimg.com/vi/6yHpP3dsaws/hqdefault.jpg"
     },
     {
       "id": 57,
@@ -527,7 +526,7 @@ const catalogoDemo = {
       "numero": 6,
       "titulo": "Profecia",
       "descricao": "A tensão aumenta em Tipora.",
-      "imagem": "public/assets/episodios/57.svg"
+      "imagem": "https://i.ytimg.com/vi/-ucsTx0u4Lo/hqdefault.jpg"
     },
     {
       "id": 58,
@@ -535,7 +534,7 @@ const catalogoDemo = {
       "numero": 7,
       "titulo": "Prosopagnosia",
       "descricao": "Exploração do terceiro andar.",
-      "imagem": "public/assets/episodios/58.svg"
+      "imagem": "https://i.ytimg.com/vi/pVTvxcBJzzU/hqdefault.jpg"
     },
     {
       "id": 59,
@@ -543,7 +542,7 @@ const catalogoDemo = {
       "numero": 8,
       "titulo": "Florence",
       "descricao": "Desfecho do mistério dos Florence.",
-      "imagem": "public/assets/episodios/59.svg"
+      "imagem": "https://i.ytimg.com/vi/jo426LkONNc/hqdefault.jpg"
     },
     {
       "id": 60,
@@ -551,7 +550,7 @@ const catalogoDemo = {
       "numero": 1,
       "titulo": "Alheios",
       "descricao": "Busca pelo mentor desaparecido.",
-      "imagem": "public/assets/episodios/60.svg"
+      "imagem": "https://i.ytimg.com/vi/k5y48mQTdpE/hqdefault.jpg"
     },
     {
       "id": 61,
@@ -559,7 +558,7 @@ const catalogoDemo = {
       "numero": 2,
       "titulo": "Parasita",
       "descricao": "Novas evidências em Varminho.",
-      "imagem": "public/assets/episodios/61.svg"
+      "imagem": "https://i.ytimg.com/vi/ouAWcImB1WY/hqdefault.jpg"
     },
     {
       "id": 62,
@@ -567,7 +566,7 @@ const catalogoDemo = {
       "numero": 3,
       "titulo": "Ainda Eu",
       "descricao": "Sinais levam à granja.",
-      "imagem": "public/assets/episodios/62.svg"
+      "imagem": "https://i.ytimg.com/vi/O24CGT-acoU/hqdefault.jpg"
     },
     {
       "id": 63,
@@ -575,7 +574,7 @@ const catalogoDemo = {
       "numero": 4,
       "titulo": "Escolhida",
       "descricao": "O grupo enfrenta fenômenos incomuns.",
-      "imagem": "public/assets/episodios/63.svg"
+      "imagem": "https://i.ytimg.com/vi/uQSyXm1oMKw/hqdefault.jpg"
     },
     {
       "id": 64,
@@ -583,7 +582,7 @@ const catalogoDemo = {
       "numero": 5,
       "titulo": "Os Quatro",
       "descricao": "Uma ausência misteriosa.",
-      "imagem": "public/assets/episodios/64.svg"
+      "imagem": "https://i.ytimg.com/vi/eQ4t1ABNTrs/hqdefault.jpg"
     },
     {
       "id": 65,
@@ -591,7 +590,7 @@ const catalogoDemo = {
       "numero": 6,
       "titulo": "TV Varminho",
       "descricao": "Investigação da torre de televisão.",
-      "imagem": "public/assets/episodios/65.svg"
+      "imagem": "https://i.ytimg.com/vi/hqLilZQJA2M/hqdefault.jpg"
     },
     {
       "id": 66,
@@ -599,7 +598,7 @@ const catalogoDemo = {
       "numero": 7,
       "titulo": "Transmissão",
       "descricao": "Última etapa da busca.",
-      "imagem": "public/assets/episodios/66.svg"
+      "imagem": "https://i.ytimg.com/vi/kZPUmedtdf8/hqdefault.jpg"
     },
     {
       "id": 67,
@@ -607,7 +606,7 @@ const catalogoDemo = {
       "numero": 1,
       "titulo": "Parte 1",
       "descricao": "Participantes chegam às instalações da Panacea.",
-      "imagem": "public/assets/episodios/67.svg"
+      "imagem": "https://i.ytimg.com/vi/3lt1XHoYiBM/hqdefault.jpg"
     },
     {
       "id": 68,
@@ -615,7 +614,7 @@ const catalogoDemo = {
       "numero": 2,
       "titulo": "Parte 2",
       "descricao": "O grupo investiga o local isolado.",
-      "imagem": "public/assets/episodios/68.svg"
+      "imagem": "https://i.ytimg.com/vi/smuUqb7mbLY/hqdefault.jpg"
     },
     {
       "id": 69,
@@ -623,7 +622,7 @@ const catalogoDemo = {
       "numero": 1,
       "titulo": "Parte 1",
       "descricao": "Uma viagem de fim de ano.",
-      "imagem": "public/assets/episodios/69.svg"
+      "imagem": "https://i.ytimg.com/vi/YrEdL71DYpY/hqdefault.jpg"
     },
     {
       "id": 70,
@@ -631,7 +630,7 @@ const catalogoDemo = {
       "numero": 2,
       "titulo": "Parte 2",
       "descricao": "Novas perspectivas do acampamento.",
-      "imagem": "public/assets/episodios/70.svg"
+      "imagem": "https://i.ytimg.com/vi/zgaZoMswQG4/hqdefault.jpg"
     },
     {
       "id": 71,
@@ -639,7 +638,7 @@ const catalogoDemo = {
       "numero": 3,
       "titulo": "Parte 3",
       "descricao": "Desfecho do especial natalino.",
-      "imagem": "public/assets/episodios/71.svg"
+      "imagem": "https://i.ytimg.com/vi/ipVRX1GeUU/hqdefault.jpg"
     },
     {
       "id": 72,
@@ -647,7 +646,7 @@ const catalogoDemo = {
       "numero": 1,
       "titulo": "Receptáculo",
       "descricao": "Apresentação dos receptáculos.",
-      "imagem": "public/assets/episodios/72.svg"
+      "imagem": "https://i.ytimg.com/vi/DMzwnM6gwBY/hqdefault.jpg"
     },
     {
       "id": 73,
@@ -655,7 +654,7 @@ const catalogoDemo = {
       "numero": 2,
       "titulo": "Portal",
       "descricao": "Descobertas sobre identidades e missão.",
-      "imagem": "public/assets/episodios/73.svg"
+      "imagem": "https://i.ytimg.com/vi/OOLM72CU84w/hqdefault.jpg"
     },
     {
       "id": 74,
@@ -663,7 +662,7 @@ const catalogoDemo = {
       "numero": 3,
       "titulo": "Um Novo Começo",
       "descricao": "Começo do evento.",
-      "imagem": "public/assets/episodios/74.svg"
+      "imagem": "https://i.ytimg.com/vi/trLRev31rQ8/hqdefault.jpg"
     },
     {
       "id": 75,
@@ -671,7 +670,7 @@ const catalogoDemo = {
       "numero": 4,
       "titulo": "Máscara",
       "descricao": "Preparativos e alianças.",
-      "imagem": "public/assets/episodios/75.svg"
+      "imagem": "https://i.ytimg.com/vi/yh_J363Ork4/hqdefault.jpg"
     },
     {
       "id": 76,
@@ -679,7 +678,7 @@ const catalogoDemo = {
       "numero": 5,
       "titulo": "Encontro",
       "descricao": "Encontros entre grupos rivais.",
-      "imagem": "public/assets/episodios/76.svg"
+      "imagem": "https://i.ytimg.com/vi/zsOSZ_r9mhg/hqdefault.jpg"
     },
     {
       "id": 77,
@@ -687,7 +686,7 @@ const catalogoDemo = {
       "numero": 6,
       "titulo": "Decisão",
       "descricao": "Uma decisão divide a equipe.",
-      "imagem": "public/assets/episodios/77.svg"
+      "imagem": "https://i.ytimg.com/vi/J55mRb1n5L4/hqdefault.jpg"
     },
     {
       "id": 78,
@@ -695,7 +694,7 @@ const catalogoDemo = {
       "numero": 7,
       "titulo": "Consequências",
       "descricao": "As escolhas produzem consequências.",
-      "imagem": "public/assets/episodios/78.svg"
+      "imagem": "https://i.ytimg.com/vi/K_c2VdmPuLg/hqdefault.jpg"
     },
     {
       "id": 79,
@@ -703,7 +702,7 @@ const catalogoDemo = {
       "numero": 8,
       "titulo": "Culpa",
       "descricao": "Dilemas e novas descobertas.",
-      "imagem": "public/assets/episodios/79.svg"
+      "imagem": "https://i.ytimg.com/vi/-7prXUHT8OM/hqdefault.jpg"
     },
     {
       "id": 80,
@@ -711,7 +710,7 @@ const catalogoDemo = {
       "numero": 9,
       "titulo": "Banho de Sangue",
       "descricao": "A tensão do evento cresce.",
-      "imagem": "public/assets/episodios/80.svg"
+      "imagem": "https://i.ytimg.com/vi/p5alZam12ss/hqdefault.jpg"
     },
     {
       "id": 81,
@@ -719,7 +718,7 @@ const catalogoDemo = {
       "numero": 10,
       "titulo": "Renascimento",
       "descricao": "Conclusão do Hexatombe.",
-      "imagem": "public/assets/episodios/81.svg"
+      "imagem": "https://i.ytimg.com/vi/g53ZfYHUQOw/hqdefault.jpg"
     },
     {
       "id": 82,
@@ -771,6 +770,46 @@ const catalogoDemo = {
       "id": 5,
       "nome": "Enigma do Medo",
       "tipo": "Jogo"
+    },
+    {
+      "id": 6,
+      "nome": "O Segredo na Floresta — Parte 2",
+      "tipo": "HQ"
+    },
+    {
+      "id": 7,
+      "nome": "Desconjuração — Parte 1",
+      "tipo": "HQ"
+    },
+    {
+      "id": 8,
+      "nome": "Desconjuração — Parte 2",
+      "tipo": "HQ"
+    },
+    {
+      "id": 9,
+      "nome": "Vendeta Oculta",
+      "tipo": "Livro de missões"
+    },
+    {
+      "id": 10,
+      "nome": "Vendeta Oculta 2",
+      "tipo": "Livro de missões"
+    },
+    {
+      "id": 11,
+      "nome": "Casos Paranormais",
+      "tipo": "Livro de missões"
+    },
+    {
+      "id": 12,
+      "nome": "O Espreitador e Outras Histórias",
+      "tipo": "Livro"
+    },
+    {
+      "id": 13,
+      "nome": "O Jogo do Anfitrião",
+      "tipo": "Livro-jogo"
     }
   ]
 };

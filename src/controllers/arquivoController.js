@@ -69,3 +69,28 @@ async function ordenarDesejos(req, res) {
     } catch (erro) { console.error(erro.message); res.status(500).json({ mensagem: 'Erro ao alterar prioridades.' }); }
 }
 module.exports = { saude: saude, catalogo: catalogo, meusDados: meusDados, salvarEpisodio: salvarEpisodio, salvarMaterial: salvarMaterial, ordenarDesejos: ordenarDesejos, tempoValido: tempoValido };
+
+var acervo = require('../../site/public/js/acervo-catalogo');
+async function carregarAcervo(req,res) {
+    try { res.json(await model.registrosAcervo(req.usuarioId)); }
+    catch (erro) { console.error(erro.message); res.status(500).json({mensagem:'Erro ao carregar anotações.'}); }
+}
+async function salvarAcervo(req,res) {
+    var categoria=req.params.categoria, id=Number(req.params.id), b=req.body || {};
+    if (!['episodio','livro','produto'].includes(categoria) || !inteiroPositivo(id) ||
+        !Number.isInteger(b.nota) || b.nota<0 || b.nota>5 || typeof b.comentario!=='string' ||
+        b.comentario.length>2000 || !['disponivel','desejado','comprado','possui'].includes(b.status) ||
+        (categoria!=='produto' && b.status!=='disponivel') ||
+        (categoria==='produto' && b.status!=='possui' && (b.comentario!=='' || b.nota!==0))) {
+        return res.status(400).json({mensagem:'Dados do registro inválidos.'});
+    }
+    try {
+        var existe = categoria==='produto' ? acervo.produtos.some(p=>p.id===id) :
+            (await (categoria==='episodio'?model.existeEpisodio(id):model.existeMaterial(id))).length>0;
+        if (!existe) return res.status(404).json({mensagem:'Item não encontrado.'});
+        await model.salvarAcervo(req.usuarioId,categoria,id,b.nota,b.comentario.trim(),b.status);
+        res.json({mensagem:'Registro salvo.'});
+    } catch(erro) { console.error(erro.message); res.status(500).json({mensagem:'Erro ao salvar registro.'}); }
+}
+module.exports.carregarAcervo=carregarAcervo;
+module.exports.salvarAcervo=salvarAcervo;

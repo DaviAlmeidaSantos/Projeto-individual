@@ -176,3 +176,12 @@ h1, h2, h3, h4 { font-family: 'Barlow Condensed', Arial, sans-serif; }
 .grade-graficos{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(340px,1.4fr);gap:18px;margin:20px 0 30px}.grade-graficos[hidden]{display:none}.grafico-cartao{padding:20px;min-width:0}.grafico-cartao h2{font-size:20px}.grafico-rosca{height:290px}.grafico-barras{height:365px}.imagem-episodio img{aspect-ratio:16/9;object-fit:contain;width:100%}@media(max-width:850px){.grade-graficos{grid-template-columns:1fr}}
 
 .capa-campanha { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; margin-bottom:14px; border:1px solid #38595b; border-radius:4px; }
+
+/* Acervo pessoal */
+.capa-acervo{width:92px;height:122px;object-fit:contain;background:#0b191b;border:1px solid #365254;border-radius:6px;flex-shrink:0}
+.anotacao-acervo{margin-top:15px;border-top:1px solid #365254;padding-top:12px}
+.anotacao-acervo summary{cursor:pointer;color:#9bd2cb;font-weight:bold;font-size:13px}
+.anotacao-acervo label,#colecao_produtos label{display:block;font-size:12px;margin:12px 0 6px}
+.anotacao-acervo textarea,.anotacao-acervo select,#colecao_produtos select{display:block;width:100%;box-sizing:border-box;background:#0b191b;color:#dce9e8;border:1px solid #365254;border-radius:5px;padding:10px;font:inherit}
+.anotacao-acervo textarea{resize:vertical;min-height:90px}
+.anotacao-acervo button{margin-top:10px;background:#9bd2cb;color:#102024;border:0;border-radius:4px;padding:10px;cursor:pointer;font-weight:bold}

@@ -19,6 +19,7 @@
             <button id="nav_visao" onclick="mostrarTela('visao')">VISÃO GERAL</button>
             <button id="nav_campanhas" onclick="mostrarTela('campanhas')">EPISÓDIOS</button>
             <button id="nav_biblioteca" onclick="mostrarTela('biblioteca')">BIBLIOTECA</button>
+            <button id="nav_produtos" onclick="mostrarTela('produtos')">PRODUTOS</button>
             <button id="nav_detalhes" onclick="mostrarTela('detalhes')">VER EPISÓDIOS</button>
         </nav>
 
@@ -103,6 +104,8 @@
             <h1>MINHA BIBLIOTECA PARANORMAL</h1>
             <p class="subtitulo">Organize seus livros, HQs e os materiais que ainda quer conhecer.</p>
 
+            <h2 class="titulo-secao">CATÁLOGO DE LIVROS</h2>
+            <div id="lista_disponiveis" class="grade-livros"></div>
             <h2 class="titulo-secao">LIDOS</h2>
             <div id="lista_lidos" class="grade-livros"></div>
 
@@ -119,6 +122,14 @@
             </div>
             <div id="lista_desejos" class="grade-livros"></div>
             <p id="msg_biblioteca" class="mensagem" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="tela" id="tela_produtos" hidden>
+            <p class="etiqueta">PRODUTOS / MINHA COLEÇÃO</p>
+            <h1>MINHA COLEÇÃO PARANORMAL</h1>
+            <p class="subtitulo">Organize o que quer comprar, o que já comprou e os itens que já recebeu. Os comentários são privados.</p>
+            <div id="colecao_produtos"></div>
+            <p id="msg_produtos" class="mensagem" role="status" aria-live="polite"></p>
         </section>
 
         <!-- TELA 4: VER EPISÓDIOS -->
@@ -155,6 +166,8 @@
     </footer>
 
     <script src="public/js/catalogo-demo.js"></script>
+    <script src="public/js/acervo-catalogo.js"></script>
+    <script src="public/js/acervo-dashboard.js"></script>
     <script>
         // Catálogos e registros carregados pela API (Web Data Viz + MySQL).
         let campanhas = [];
@@ -314,10 +327,12 @@
                 document.getElementById('nome_usuario').innerText = perfil.nome;
                 let catalogo = await consultarApi('/api/catalogo');
                 let registros = await consultarApi('/api/meus-dados');
+                await iniciarAcervo();
                 campanhas = catalogo.campanhas;
 
                 for (let i = 0; i < catalogo.episodios.length; i++) {
                     let original = catalogo.episodios[i];
+                    let video = acervoCatalogo.videos[original.campanhaId - 1]?.[original.numero - 1];
                     let campanhaIndice = -1;
                     for (let j = 0; j < campanhas.length; j++) {
                         if (campanhas[j].id == original.campanhaId) campanhaIndice = j;
@@ -328,7 +343,7 @@
                         numero: original.numero,
                         titulo: original.titulo,
                         descricao: original.descricao || 'Descrição ainda não cadastrada.',
-                        imagem: original.imagem || campanhas[campanhaIndice].imagem,
+                        imagem: video ? "https://i.ytimg.com/vi/" + video + "/hqdefault.jpg" : (original.imagem || campanhas[campanhaIndice].imagem), video: video,
                         assistido: false, nota: 0, favorito: false, tempo: ''
                     });
                 }
@@ -371,7 +386,7 @@
                 dadosCarregados = true;
                 document.querySelector('.aviso-demonstracao').innerText = modoDemo ? 'MODO DEMONSTRAÇÃO — Verissimo. Progresso salvo somente neste navegador.' : 'SEU PROGRESSO — Os dados da sua conta foram carregados.';
                 let telaInicial = window.location.hash.replace('#', '');
-                if (telaInicial != 'campanhas' && telaInicial != 'biblioteca' && telaInicial != 'detalhes') telaInicial = 'visao';
+                if (telaInicial != 'campanhas' && telaInicial != 'biblioteca' && telaInicial != 'detalhes' && telaInicial != 'produtos') telaInicial = 'visao';
                 mostrarTela(telaInicial);
             } catch (erro) {
                 document.querySelector('.aviso-demonstracao').innerText = 'Erro ao carregar seus dados: ' + erro.message + ' Confira se o MySQL e o servidor Node.js estão ativos.';
@@ -425,7 +440,7 @@
         }
 
         function mostrarTela(tela) {
-            let nomes = ['visao', 'campanhas', 'biblioteca', 'detalhes'];
+            let nomes = ['visao', 'campanhas', 'biblioteca', 'detalhes', 'produtos'];
             for (let i = 0; i < nomes.length; i++) {
                 document.getElementById('tela_' + nomes[i]).hidden = nomes[i] != tela;
                 document.getElementById('nav_' + nomes[i]).className = nomes[i] == tela ? 'ativo' : '';
@@ -435,6 +450,7 @@
             if (tela == 'campanhas') { renderizarCampanhas(); atualizarGraficos(); }
             if (tela == 'biblioteca') renderizarBiblioteca();
             if (tela == 'detalhes') renderizarDetalhes();
+            if (tela == 'produtos') renderizarProdutos();
             window.scrollTo(0, 0);
         }
 
@@ -592,13 +608,13 @@
                     (ep.assistido ? '' : 'disabled ') + 'title="Alternar favorito" aria-label="Favoritar episódio">' +
                     (ep.favorito ? '♥' : '♡') + '</button></div></div>' +
                     '<div class="detalhes-expandidos" id="detalhes_' + i + '" style="display:' + (i == episodioAberto ? 'block' : 'none') + '">' +
-                    '<div class="conteudo-expandido"><div class="imagem-episodio"><img src="' + ep.imagem + '" alt="Arte ilustrativa de ' + campanhas[ep.campanha].nome + '"><p>Capa editorial do Arquivo Paranormal; não é a thumbnail oficial.</p></div>' +
+                    '<div class="conteudo-expandido"><div class="imagem-episodio"><img src="' + escaparAcervo(ep.imagem) + '" alt="Capa do episódio" loading="lazy" onerror="this.onerror=null;this.src=\'public/assets/episodios/01.svg\'"><p>' + (ep.video ? '<a href="https://www.youtube.com/watch?v=' + ep.video + '" target="_blank" rel="noopener noreferrer">ASSISTIR AO EPISÓDIO ORIGINAL ↗</a>' : 'Capa original ainda não localizada.') + '</p></div>' +
                     '<div class="informacoes-episodio"><h4>' + ep.titulo + '</h4><p>' + ep.descricao + '</p>' +
                     '<label for="tempo_' + i + '">ONDE PAREI (MM:SS ou HH:MM:SS)</label>' +
                     '<div class="campo-progresso"><input type="text" id="tempo_' + i + '" value="' + ep.tempo + '" placeholder="Ex.: 01:25:30" maxlength="8">' +
                     '<button onclick="salvarTempo(' + i + ')">SALVAR</button></div>' +
                     '<button class="botao-assistido" onclick="marcarAssistido(' + i + ')">' + (ep.assistido ? 'DESMARCAR ASSISTIDO' : 'MARCAR COMO ASSISTIDO') + '</button>' +
-                    '</div></div></div></div>';
+                    formularioAcervo('episodio', ep.id, false) + '</div></div></div></div>';
             }
             document.getElementById('lista_episodios').innerHTML = html;
         }
@@ -734,9 +750,9 @@
         function cardMaterial(indice, posicao) {
             let material = materiais[indice];
             let html = '<article class="cartao cartao-livro"><div class="linha-livro">' +
-                '<div class="icone-livro">▤</div><div class="dados-livro"><h3>' + material.nome + '</h3>' +
+                capaAcervo('livro', material.id) + '<div class="dados-livro"><h3>' + escaparAcervo(material.nome) + '</h3>' +
                 '<p class="rotulo">' + material.tipo + '</p><span class="status ' + material.status + '">' +
-                (material.status == 'lido' ? 'LIDO' : material.status == 'lendo' ? 'LENDO' : 'QUERO LER') +
+                (material.status == 'lido' ? 'LIDO' : material.status == 'lendo' ? 'LENDO' : material.status == 'disponivel' ? 'CATÁLOGO' : 'QUERO LER') +
                 '</span></div></div><div class="acoes-livro">';
             if (material.status == 'lido') {
                 html += '<button onclick="alterarStatusMaterial(' + indice + ',\'lendo\')">LER NOVAMENTE</button>' +
@@ -747,6 +763,10 @@
                     '<button onclick="salvarPagina(' + indice + ')">SALVAR PÁGINA</button></div>' +
                     '<button onclick="alterarStatusMaterial(' + indice + ',\'lido\')">MARCAR COMO LIDO</button>' +
                     '<button onclick="alterarStatusMaterial(' + indice + ',\'desejado\')">QUERO LER DEPOIS</button>';
+             } else if (material.status == 'disponivel') {
+                html += '<button onclick="alterarStatusMaterial(' + indice + ',\'lendo\')">COMEÇAR LEITURA</button>' +
+                    '<button onclick="alterarStatusMaterial(' + indice + ',\'lido\')">JÁ LI</button>' +
+                    '<button onclick="alterarStatusMaterial(' + indice + ',\'desejado\')">QUERO LER</button>';
             } else {
                 html += '<span class="posicao-desejo">' + (posicao + 1) + 'º NA LISTA</span>' +
                     '<button onclick="moverDesejo(' + posicao + ',-1)" ' + (posicao == 0 ? 'disabled' : '') + '>↑ PRIORIDADE</button>' +
@@ -754,10 +774,11 @@
                     '<button onclick="alterarStatusMaterial(' + indice + ',\'lendo\')">COMEÇAR LEITURA</button>' +
                     '<button onclick="alterarStatusMaterial(' + indice + ',\'disponivel\')">REMOVER</button>';
             }
-            return html + '</div></article>';
+            return html + '</div>' + formularioAcervo('livro', material.id, true) + '</article>';
         }
 
         function renderizarBiblioteca() {
+            let disponiveis = '';
             let lidos = '';
             let lendo = '';
             let desejos = '';
@@ -767,6 +788,7 @@
                 if (materiais[i].status == 'lido') lidos += cardMaterial(i, -1);
                 if (materiais[i].status == 'lendo') lendo += cardMaterial(i, -1);
                 if (materiais[i].status == 'disponivel') {
+                    disponiveis += cardMaterial(i, -1);
                     opcoes += '<option value="' + i + '">' + materiais[i].nome + '</option>';
                 }
             }
@@ -774,6 +796,7 @@
                 desejos += cardMaterial(listaDesejos[i], i);
             }
 
+            document.getElementById('lista_disponiveis').innerHTML = disponiveis || '<p class="vazio">Todos os materiais estão na sua lista.</p>';
             document.getElementById('lista_lidos').innerHTML = lidos || '<p class="vazio">Ainda não há materiais marcados como lidos.</p>';
             document.getElementById('lista_lendo').innerHTML = lendo || '<p class="vazio">Nenhuma leitura em andamento.</p>';
             document.getElementById('lista_desejos').innerHTML = desejos || '<p class="vazio">Sua lista de desejos está vazia.</p>';

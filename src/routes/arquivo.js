@@ -4,10 +4,13 @@ var controller = require('../controllers/arquivoController');
 var autenticar = require('../utils/autenticacao').obrigatoria;
 // Teste público de conexão; as informações pessoais continuam protegidas.
 router.get('/saude', controller.saude);
+router.get('/capas-acervo', require('../controllers/capasAcervoController').capas);
 router.use(autenticar);
 router.get('/catalogo', controller.catalogo);
 router.get('/meus-dados', controller.meusDados);
 router.put('/episodios/:id', controller.salvarEpisodio);
 router.put('/materiais/:id', controller.salvarMaterial);
 router.put('/desejos/ordenar', controller.ordenarDesejos);
+router.get('/acervo', controller.carregarAcervo);
+router.put('/acervo/:categoria/:id', controller.salvarAcervo);
 module.exports = router;
