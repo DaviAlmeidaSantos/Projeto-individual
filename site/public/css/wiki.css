@@ -58,3 +58,11 @@
 /* Mostra somente o lado ilustrado das peças duplas de divulgação. */
 .personagem-retrato.personagem-divulgacao{aspect-ratio:390/422}
 .personagem-retrato.personagem-divulgacao img{width:192.3077%;height:100%;max-width:none;left:-92.3077%;object-fit:fill}
+
+/* Card de Joui em Calamidade: mesmo tamanho dos demais, com destaque vermelho. */
+.temporada-personagens .personagem-joui{background:#2b171b;border-color:#a44950}
+.personagem-joui .personagem-retrato{background:#301c20}
+.personagem-joui .personagem-info strong{color:#f0c1c1}
+.personagem-joui blockquote{margin:10px 0 0;display:grid;gap:8px;color:#f1dddd;font-family:Georgia,serif;font-style:italic;line-height:1.45}
+.personagem-joui blockquote span:first-child{font-size:21px;font-weight:bold;color:#ffd4d4}
+.personagem-joui blockquote span:not(:first-child){font-size:15px}
